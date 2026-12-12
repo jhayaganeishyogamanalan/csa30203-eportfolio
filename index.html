@@ -5,21 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jhayaganeish | CSA30203 Network Security E-Portfolio</title>
   <style>
-    :root { --bg: #0f172a; --card: #1e293b; --accent: #38bdf8; --text: #f8fafc; --muted: #94a3b8; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; }
-    nav { position: sticky; top: 0; background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(8px); padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; z-index: 100; }
-    nav a { color: var(--muted); text-decoration: none; margin-left: 1.2rem; font-size: 0.9rem; font-weight: 500; }
+    :root { --bg: #0f172a; --card: #1e293b; --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.12); --text: #f8fafc; --muted: #94a3b8; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); line-height: 1.65; }
+    nav { position: sticky; top: 0; background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(8px); padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; z-index: 100; flex-wrap: wrap; gap: 0.5rem; }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 1rem; font-size: 0.88rem; font-weight: 500; transition: color 0.2s; }
     nav a:hover { color: var(--accent); }
-    .container { max-width: 1050px; margin: 0 auto; padding: 3rem 1.5rem; }
-    section { background: var(--card); border: 1px solid #334155; border-radius: 12px; padding: 2rem; margin-bottom: 2rem; }
-    h1, h2 { color: var(--accent); margin-bottom: 1rem; }
-    h3 { color: #e2e8f0; margin: 1.2rem 0 0.5rem; }
-    p, li { color: #cbd5e1; margin-bottom: 0.6rem; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+    section { background: var(--card); border: 1px solid #334155; border-radius: 14px; padding: 2.2rem; margin-bottom: 2rem; scroll-margin-top: 80px; box-shadow: 0 4px 20px rgba(0,0,0,0.25); }
+    h1 { font-size: 2rem; color: #f8fafc; margin-bottom: 0.3rem; }
+    h2 { color: var(--accent); margin-bottom: 1.1rem; font-size: 1.4rem; border-bottom: 1px solid #334155; padding-bottom: 0.5rem; }
+    h3 { color: #e2e8f0; margin: 1.3rem 0 0.5rem; font-size: 1.08rem; }
+    p, li { color: #cbd5e1; margin-bottom: 0.65rem; }
     ul { padding-left: 1.4rem; }
-    table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.92rem; }
-    th, td { border: 1px solid #334155; padding: 0.75rem; text-align: left; vertical-align: top; }
-    th { background: #0f172a; color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.9rem; }
+    th, td { border: 1px solid #334155; padding: 0.8rem; text-align: left; vertical-align: top; }
+    th { background: #0f172a; color: var(--accent); font-weight: 600; }
+    tr:nth-child(even) td { background: rgba(15, 23, 42, 0.35); }
+    .badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.78rem; font-weight: 600; }
+    .gap-min { background: rgba(34, 197, 94, 0.15); color: #4ade80; border: 1px solid #22c55e; }
+    .gap-mod { background: rgba(250, 204, 21, 0.15); color: #facc15; border: 1px solid #eab308; }
+    .gap-maj { background: rgba(248, 113, 113, 0.15); color: #f87171; border: 1px solid #ef4444; }
+    .hero-tag { display: inline-block; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.8rem; }
+    .evidence-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.2rem; margin-top: 1rem; }
+    .evidence-card { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 1.1rem; }
+    .evidence-card img { width: 100%; height: 180px; object-fit: cover; border-radius: 6px; border: 1px solid #334155; margin-bottom: 0.75rem; background: #1e293b; }
+    .evidence-card h4 { color: var(--accent); margin-bottom: 0.35rem; font-size: 0.98rem; }
+    .btn { display: inline-block; background: var(--accent); color: #0f172a; font-weight: 700; padding: 0.6rem 1.2rem; border-radius: 8px; text-decoration: none; font-size: 0.9rem; margin-right: 0.6rem; margin-top: 0.5rem; }
+    .btn-outline { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+    footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 1.5rem 0 2.5rem; }
   </style>
 </head>
 <body>
@@ -30,7 +44,7 @@
       <a href="#sec-b">Careers</a>
       <a href="#sec-c">Selected Role</a>
       <a href="#sec-d">Future</a>
-      <a href="#sec-e">Skills & Gaps</a>
+      <a href="#sec-e">Skills &amp; Gaps</a>
       <a href="#sec-f">Plan</a>
       <a href="#sec-g">Reflection</a>
       <a href="#sec-h">Evidence</a>
@@ -38,25 +52,115 @@
   </nav>
 
   <div class="container">
-    <!-- STEP 2 WILL GO HERE (SECTION A) -->
-    <section id="sec-a"><h2>a) Academic Background, Interests & Career Direction</h2><p>Loading Step 2...</p></section>
+    <!-- SECTION A -->
+    <section id="sec-a">
+      <span class="hero-tag">CSA30203 Special Topics in Computer Network Security &bull; Individual E-Portfolio</span>
+      <h1>Jhayaganeish A/L Yogamanalan</h1>
+      <p style="color:#38bdf8; font-weight:600; margin-bottom:1.2rem;">Bachelor of Computer Science (Hons.) | Universiti Sultan Zainal Abidin (UniSZA) &bull; Aspiring Application Security Engineer (FinTech)</p>
+      
+      <h2>a) My Academic Background, Interests and Career Direction</h2>
+      
+      <h3>1. Current Academic Background</h3>
+      <p>I am an undergraduate Bachelor of Computer Science student at the Faculty of Informatics and Computing (FIK), <strong>Universiti Sultan Zainal Abidin (UniSZA)</strong>. My core coursework spans <em>Computer Network Security (CSA30203)</em>, <em>Cybersecurity</em>, <em>Distributed Systems</em>, <em>Operating Systems</em>, <em>Database Systems</em>, <em>Mobile Application Development</em>, and <em>Algorithm Design and Analysis</em>.</p>
 
-    <!-- STEP 3 WILL GO HERE (SECTION B) -->
-    <section id="sec-b"><h2>b) Career Exploration</h2><p>Loading Step 3...</p></section>
+      <h3>2. Computing Areas That Interest Me</h3>
+      <ul>
+        <li><strong>Financial Technology (FinTech) &amp; Secure Web/Mobile Applications:</strong> Building reliable payment, currency exchange, and digital banking platforms protected against transaction tampering and API abuse.</li>
+        <li><strong>Online Gaming Infrastructure &amp; Real-Time Systems:</strong> Understanding how multiplayer architectures, low-latency networking, and anti-cheat validation protect fair gameplay and player accounts.</li>
+        <li><strong>Internet of Things (IoT) &amp; Embedded Systems:</strong> Designing autonomous hardware-software systems with edge AI and real-time network telemetry.</li>
+      </ul>
 
-    <!-- STEP 4 WILL GO HERE (SECTION C & D) -->
-    <section id="sec-c"><h2>c) My Selected Career & Relevance to Network Security</h2><p>Loading Step 4...</p></section>
-    <section id="sec-d"><h2>d) Future Prospects & Emerging Developments</h2><p>Loading Step 4...</p></section>
+      <h3>3. Existing Technical and Personal Skills</h3>
+      <ul>
+        <li><strong>Technical Skills:</strong> Mobile &amp; Web Development (Flutter/Dart, PHP with Laravel, Java, XML/REST APIs), Scripting &amp; Embedded Programming (Python, Arduino C++), Relational Database Modeling (SQL, ERD), and Distributed Node Simulation.</li>
+        <li><strong>Personal &amp; Professional Skills:</strong> Structured analytical troubleshooting, technical documentation, team project coordination, and presenting technical solutions under deadlines.</li>
+      </ul>
 
-    <!-- STEP 5 WILL GO HERE (SECTION E & F) -->
-    <section id="sec-e"><h2>e) Transferable Skills & Competency Gaps</h2><p>Loading Step 5...</p></section>
-    <section id="sec-f"><h2>f) Personal Career Development Plan</h2><p>Loading Step 5...</p></section>
+      <h3>4. Type of Work That Interests Me</h3>
+      <p>I thrive in hands-on engineering environments where I can build functional software systems, analyze how data flows across networks and APIs, and proactively harden applications against real-world exploits rather than treating security as an afterthought.</p>
 
-    <!-- STEP 6 WILL GO HERE (SECTION G) -->
-    <section id="sec-g"><h2>g) Personal Reflection</h2><p>Loading Step 6...</p></section>
+      <h3>5. Initial Career Aspiration</h3>
+      <p>My primary career aspiration is to become an <strong>Application Security (AppSec) Engineer</strong> within the <strong>FinTech and digital banking sector</strong>, safeguarding high-value financial applications, payment APIs, and user authentication pipelines.</p>
+    </section>
 
-    <!-- STEP 7 WILL GO HERE (SECTION H) -->
-    <section id="sec-h"><h2>h) Supporting Evidence & References</h2><p>Loading Step 7...</p></section>
-  </div>
-</body>
-</html>
+    <!-- SECTION B -->
+    <section id="sec-b">
+      <h2>b) Career Exploration</h2>
+      <p>Below is a comparative exploration of three security-focused computing career pathways aligned with my interests in financial technology, online gaming infrastructure, and embedded IoT systems.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%;">Criterion</th>
+            <th style="width:27%;">Career 1: Application Security (AppSec) Engineer (FinTech)</th>
+            <th style="width:27%;">Career 2: Game Security &amp; Anti-Cheat Engineer</th>
+            <th style="width:28%;">Career 3: IoT Security Engineer</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Main Responsibilities</strong></td>
+            <td>Perform secure code reviews, API security testing, threat modeling, and vulnerability remediation across banking web/mobile apps and payment gateways.</td>
+            <td>Protect multiplayer game servers against DDoS attacks, prevent packet spoofing and memory tampering, secure player accounts/virtual economies, and engineer anti-cheat detection.</td>
+            <td>Secure embedded device firmware, hardware interfaces, edge-to-cloud telemetry protocols (MQTT/TLS), and wireless networks against physical and remote attacks.</td>
+          </tr>
+          <tr>
+            <td><strong>Technical Skills</strong></td>
+            <td>Web/Mobile stacks (Java, PHP/Laravel, Flutter/Dart), REST/XML APIs, OWASP Top 10 &amp; MASVS, OAuth2/JWT, TLS/HTTPS, Burp Suite, SAST/DAST tools.</td>
+            <td>C++, Python, UDP/TCP network protocol analysis, reverse engineering, memory protection, DDoS mitigation, server-side validation, cryptography.</td>
+            <td>Embedded C/C++, Python, RTOS/Linux, TCP/IP, Wi-Fi/BLE/MQTT protocols, X.509 certificate authentication, firmware auditing, hardware debugging.</td>
+          </tr>
+          <tr>
+            <td><strong>Personal / Professional Skills</strong></td>
+            <td>Clear communication with software developers, risk prioritization, regulatory awareness, and structured analytical problem-solving.</td>
+            <td>Adversarial thinking, rapid incident response under live-game pressure, attention to low-latency performance trade-offs, and teamwork.</td>
+            <td>Cross-disciplinary collaboration (hardware + software), meticulous troubleshooting under resource constraints, and technical documentation.</td>
+          </tr>
+          <tr>
+            <td><strong>Qualifications &amp; Certifications</strong></td>
+            <td>B.Sc. in Computer Science / Software Engineering; CompTIA Security+, Certified Secure Software Lifecycle Professional (CSSLP), Burp Suite Certified Practitioner (BSCP).</td>
+            <td>B.Sc. in Computer Science / Game Development; CompTIA Security+, GIAC Reverse Engineering Malware (GREM), Offensive Security Certified Professional (OSCP).</td>
+            <td>B.Sc. in Computer Science / Embedded Systems; CompTIA Security+, Certified IoT Security Practitioner (CIoTSP), GIAC Global Industrial Cyber Security Professional (GICSP).</td>
+          </tr>
+          <tr>
+            <td><strong>Possible Industries</strong></td>
+            <td>Digital banking, e-wallets, payment gateways, FinTech startups, insurance tech, e-commerce platforms.</td>
+            <td>AAA &amp; mobile game studios, esports platforms, cloud gaming providers, online digital storefronts.</td>
+            <td>Smart manufacturing (Industry 4.0), robotics, smart home/building automation, healthcare devices, automotive.</td>
+          </tr>
+          <tr>
+            <td><strong>Career Progression</strong></td>
+            <td>Software Developer &rarr; Junior AppSec Engineer &rarr; Senior AppSec Engineer &rarr; Product Security Architect / CISO track.</td>
+            <td>Game Network Programmer &rarr; Anti-Cheat / Game Security Engineer &rarr; Lead Game Security Architect &rarr; Director of Trust &amp; Safety.</td>
+            <td>Embedded / IoT Developer &rarr; IoT Security Engineer &rarr; Senior CPS / IoT Security Architect &rarr; Principal Hardware Security Lead.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SECTION C -->
+    <section id="sec-c">
+      <h2>c) My Selected Career and Its Relevance to Network Security</h2>
+      <p><strong>Selected Career Pathway:</strong> Application Security (AppSec) Engineer (FinTech &amp; Financial Systems)</p>
+
+      <h3>Why I Selected This Career &amp; Connection to My Interests</h3>
+      <p>I selected <strong>Application Security Engineering</strong> because it sits directly at the intersection of software development, network defense, and high-stakes financial systems. Money-based platforms—such as digital banks, e-wallets, and cross-border currency exchange services—are prime targets for cybercriminals. Securing these platforms allows me to combine my passion for building responsive web and mobile software with the analytical rigor of protecting financial transactions.</p>
+
+      <h3>How It Relates to My Academic Background</h3>
+      <p>My Bachelor of Computer Science coursework at UniSZA provides a direct foundation for this role. Developing a <strong>Currency Exchange Web Application</strong> using live XML exchange-rate feeds taught me the importance of strict input validation and network error handling when consuming external financial data. Similarly, building mobile apps in <strong>Flutter</strong> (<em>Jhaya Travel Agency</em>, <em>LABTEST</em>), designing relational databases (<em>Seri Mawar Wedding Hall ERD</em>), and simulating node consistency and fault recovery in my <strong>Java Distributed Library Management System</strong> gave me hands-on insight into how modern client-server applications fail—and how to harden them.</p>
+
+      <h3>Relevance to Network Security &amp; Key Security Responsibilities</h3>
+      <ul>
+        <li><strong>Secure Communication &amp; Transport Layer Protection:</strong> Enforcing strong TLS 1.3 configurations, HTTPS, and certificate pinning in mobile banking apps to prevent Man-in-the-Middle (MitM) interception over untrusted public Wi-Fi networks.</li>
+        <li><strong>API Security &amp; Data Integrity:</strong> Protecting REST and XML financial APIs against injection attacks, replay attacks, and parameter tampering using cryptographic message signing (HMAC) and strict schema validation.</li>
+        <li><strong>Authentication &amp; Session Management:</strong> Implementing multi-factor authentication (MFA), short-lived OAuth 2.0 / OpenID Connect tokens, and secure session handling to block credential stuffing and account takeovers.</li>
+        <li><strong>Application Vulnerability Remediation:</strong> Auditing codebases against the <em>OWASP Top 10</em> and <em>OWASP Mobile Application Security Verification Standard (MASVS)</em> to eliminate SQL injection, Cross-Site Scripting (XSS), and Broken Object Level Authorization (BOLA).</li>
+        <li><strong>Sensitive Data Protection:</strong> Ensuring personally identifiable information (PII) and payment credentials are encrypted both in transit and at rest, complying with financial frameworks such as Bank Negara Malaysia's Risk Management in Technology (RMiT) and PCI-DSS.</li>
+      </ul>
+    </section>
+
+    <!-- SECTION D -->
+    <section id="sec-d">
+      <h2>d) Future Prospects and Emerging Developments</h2>
+
+      <h3>1. AI-Driven Cyber Threats &amp; Automated Application Security</h3>
