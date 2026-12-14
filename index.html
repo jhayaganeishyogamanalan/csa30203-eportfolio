@@ -17,22 +17,21 @@
 
   <style>
     :root {
-      /* Rich Warm White, Beige & Cyberpunk-Hinted Gradient Palette */
-      --bg-white: #ffffff;
-      --bg-beige: #f6efe2;
-      --bg-champagne: #fdf6e7;
-      --glass-bg: rgba(255, 253, 248, 0.84);
+      /* Deep Twilight Indigo, Lagoon Blue & Chandelier Rose-Gold Palette (Zero White Background) */
+      --bg-deep: #0b1026;
+      --bg-mid: #141c3d;
+      --bg-plum: #23183d;
+      --glass-card: rgba(15, 22, 50, 0.82);
 
-      --crimson-red: #dc2626;
-      --cyber-magenta: #e11d74;
-      --cyber-cyan: #0891b2;
-      --cyber-violet: #7c3aed;
-      --warm-gold: #d97706;
+      --accent-rose: #fb7185;
+      --accent-gold: #fbbf24;
+      --accent-cyan: #38bdf8;
+      --accent-lavender: #c084fc;
 
-      --text-main: #111827;
-      --text-body: #334155;
-      --text-muted: #64748b;
-      --border-subtle: rgba(220, 38, 38, 0.2);
+      --text-main: #f8fafc;
+      --text-body: #e2e8f0;
+      --text-muted: #cbd5e1;
+      --border-glow: rgba(251, 191, 36, 0.32);
 
       --font-display: 'Orbitron', sans-serif;
       --font-body: 'Space Grotesk', sans-serif;
@@ -42,24 +41,49 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     html {
-      background-color: var(--bg-champagne);
+      background-color: var(--bg-deep);
       color: var(--text-main);
       font-family: var(--font-body);
       overflow-x: hidden;
     }
 
     body {
-      /* Layered White, Warm Beige, Soft Gold & Subtle Cyberpunk Cyan/Magenta/Violet Iridescent Mesh */
       background:
-        radial-gradient(circle at 14% 12%, rgba(254, 240, 138, 0.52) 0%, transparent 40%),
-        radial-gradient(circle at 86% 16%, rgba(165, 243, 252, 0.36) 0%, transparent 42%),
-        radial-gradient(circle at 82% 48%, rgba(251, 207, 232, 0.38) 0%, transparent 45%),
-        radial-gradient(circle at 16% 68%, rgba(221, 214, 254, 0.36) 0%, transparent 46%),
-        radial-gradient(circle at 55% 90%, rgba(254, 215, 170, 0.44) 0%, transparent 48%),
-        linear-gradient(160deg, #ffffff 0%, #fbf5e8 32%, #f4ebe0 66%, #fcf7ec 100%);
+        radial-gradient(circle at 18% 14%, rgba(251, 113, 133, 0.22) 0%, transparent 44%),
+        radial-gradient(circle at 82% 16%, rgba(56, 189, 248, 0.24) 0%, transparent 46%),
+        radial-gradient(circle at 76% 52%, rgba(251, 191, 36, 0.16) 0%, transparent 48%),
+        radial-gradient(circle at 22% 76%, rgba(192, 132, 252, 0.22) 0%, transparent 48%),
+        linear-gradient(175deg, #0b1026 0%, #162147 42%, #241942 76%, #0d132e 100%);
       min-height: 100vh;
       overflow-x: hidden;
       cursor: none;
+      transition: background 0.6s ease;
+    }
+
+    body.theme-lagoon {
+      --glass-card: rgba(8, 34, 48, 0.84);
+      --accent-rose: #38bdf8;
+      --accent-gold: #fde047;
+      --accent-cyan: #2dd4bf;
+      --accent-lavender: #818cf8;
+      --border-glow: rgba(56, 189, 248, 0.35);
+      background:
+        radial-gradient(circle at 20% 15%, rgba(45, 212, 191, 0.26) 0%, transparent 45%),
+        radial-gradient(circle at 82% 22%, rgba(253, 224, 71, 0.18) 0%, transparent 46%),
+        linear-gradient(175deg, #051b2c 0%, #0a344c 48%, #072238 100%);
+    }
+
+    body.theme-ballroom {
+      --glass-card: rgba(34, 15, 36, 0.84);
+      --accent-rose: #f472b6;
+      --accent-gold: #fbbf24;
+      --accent-cyan: #fda4af;
+      --accent-lavender: #e879f9;
+      --border-glow: rgba(244, 114, 182, 0.36);
+      background:
+        radial-gradient(circle at 22% 16%, rgba(244, 114, 182, 0.26) 0%, transparent 45%),
+        radial-gradient(circle at 78% 24%, rgba(251, 191, 36, 0.22) 0%, transparent 46%),
+        linear-gradient(175deg, #1b0b21 0%, #331438 48%, #180a22 100%);
     }
 
     @media (pointer: coarse) {
@@ -76,20 +100,7 @@
       }
     }
 
-    /* Subtle Tech Micro-Grid Overlay on Warm Beige/White */
-    .cyber-mesh-grid {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      background-image:
-        linear-gradient(to right, rgba(220, 38, 38, 0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(8, 145, 178, 0.035) 1px, transparent 1px);
-      background-size: 58px 58px;
-      mask-image: radial-gradient(ellipse at center, black 35%, transparent 88%);
-    }
-
-    /* Full-Viewport Three.js Self-Spinning 3D Loop Canvas */
+    /* Layer 1: Self-Spinning 3D TorusKnot Loop */
     #webgl-canvas {
       position: fixed;
       inset: 0;
@@ -97,19 +108,19 @@
       pointer-events: none;
     }
 
-    /* Falling Floral Petals Canvas */
-    #leaves-canvas {
+    /* Layer 2: Passing Clouds, Falling Leaves, Colorful Falling Flowers & Tiny Sparkles */
+    #sky-garden-canvas {
       position: fixed;
       inset: 0;
       z-index: 2;
       pointer-events: none;
     }
 
-    /* Multi-Species Scroll-Blooming Botanical Garden Canvas */
-    #flowers-canvas {
+    /* Layer 6: Large Glowing Lotus Flowers Across the Screen + Butterflies & Honeybees */
+    #flowers-creatures-canvas {
       position: fixed;
       inset: 0;
-      z-index: 5;
+      z-index: 6;
       pointer-events: none;
     }
 
@@ -119,15 +130,15 @@
       border-radius: 50%;
       pointer-events: none;
       z-index: 890;
-      border: 1.5px solid var(--crimson-red);
-      box-shadow: 0 0 14px rgba(225, 29, 116, 0.3), inset 0 0 12px rgba(8, 145, 178, 0.25);
+      border: 2px solid var(--accent-gold);
+      box-shadow: 0 0 20px rgba(251, 113, 133, 0.45), inset 0 0 14px rgba(56, 189, 248, 0.35);
       transform: translate(-50%, -50%) scale(0);
-      animation: rippleExpand 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: rippleExpand 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     @keyframes rippleExpand {
-      0% { width: 14px; height: 14px; opacity: 0.9; transform: translate(-50%, -50%) scale(0.2); }
-      100% { width: 260px; height: 260px; opacity: 0; transform: translate(-50%, -50%) scale(1); }
+      0% { width: 14px; height: 14px; opacity: 0.95; transform: translate(-50%, -50%) scale(0.2); }
+      100% { width: 250px; height: 250px; opacity: 0; transform: translate(-50%, -50%) scale(1); }
     }
 
     /* Custom Cursor */
@@ -144,26 +155,26 @@
     .cursor-dot {
       width: 7px;
       height: 7px;
-      background: var(--crimson-red);
-      box-shadow: 0 0 10px rgba(220, 38, 38, 0.65);
+      background: var(--accent-gold);
+      box-shadow: 0 0 14px var(--accent-gold);
     }
 
     .cursor-ring {
       width: 38px;
       height: 38px;
-      border: 1.5px solid var(--crimson-red);
-      background: rgba(254, 240, 138, 0.16);
+      border: 1.5px solid var(--accent-rose);
+      background: rgba(251, 191, 36, 0.12);
       transition: width 0.22s ease, height 0.22s ease, border-color 0.22s ease, background 0.22s ease;
     }
 
     .cursor-ring.hovered {
       width: 56px;
       height: 56px;
-      border-color: var(--cyber-cyan);
-      background: rgba(8, 145, 178, 0.1);
+      border-color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.14);
     }
 
-    /* Top Frosted White-Beige HUD Navigation */
+    /* Top Frosted Twilight HUD Navigation */
     header.hud-nav {
       position: fixed;
       top: 0;
@@ -175,11 +186,11 @@
       justify-content: space-between;
       align-items: center;
       gap: 0.75rem;
-      background: rgba(255, 252, 245, 0.86);
+      background: rgba(13, 19, 44, 0.86);
       backdrop-filter: blur(18px);
-      border-bottom: 1.5px solid transparent;
-      border-image: linear-gradient(90deg, var(--crimson-red), var(--warm-gold), var(--cyber-magenta), var(--cyber-cyan)) 1;
-      box-shadow: 0 4px 22px rgba(17, 24, 39, 0.05);
+      border-bottom: 2px solid transparent;
+      border-image: linear-gradient(90deg, var(--accent-rose), var(--accent-gold), var(--accent-cyan), var(--accent-lavender)) 1;
+      box-shadow: 0 6px 26px rgba(0, 0, 0, 0.35);
     }
 
     .brand-logo {
@@ -187,7 +198,7 @@
       font-weight: 900;
       font-size: 0.94rem;
       letter-spacing: 2px;
-      color: var(--text-main);
+      color: #ffffff;
       text-decoration: none;
       display: flex;
       align-items: center;
@@ -195,20 +206,20 @@
       white-space: nowrap;
     }
 
-    .brand-logo span { color: var(--crimson-red); }
+    .brand-logo span { color: var(--accent-gold); }
 
     .nav-links {
       display: flex;
-      gap: 0.85rem;
+      gap: 0.82rem;
       align-items: center;
       flex-wrap: wrap;
     }
 
     .nav-links a {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 600;
-      color: var(--text-body);
+      color: var(--text-muted);
       text-decoration: none;
       text-transform: uppercase;
       letter-spacing: 0.7px;
@@ -216,16 +227,15 @@
     }
 
     .nav-links a:hover, .nav-links a.active {
-      color: var(--crimson-red);
+      color: var(--accent-gold);
     }
 
-    /* Theme Switcher */
     .theme-switcher {
       display: flex;
       align-items: center;
       gap: 0.3rem;
-      background: rgba(246, 239, 226, 0.9);
-      border: 1px solid rgba(220, 38, 38, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-glow);
       padding: 0.22rem;
       border-radius: 999px;
     }
@@ -233,20 +243,20 @@
     .theme-btn {
       font-family: var(--font-mono);
       font-size: 0.65rem;
-      font-weight: 600;
+      font-weight: 700;
       padding: 0.24rem 0.55rem;
       border-radius: 999px;
       border: none;
       background: transparent;
-      color: var(--text-body);
+      color: var(--text-muted);
       cursor: pointer;
       transition: all 0.22s ease;
       white-space: nowrap;
     }
 
     .theme-btn.active {
-      background: linear-gradient(90deg, var(--crimson-red), var(--cyber-magenta));
-      color: #ffffff;
+      background: linear-gradient(90deg, var(--accent-rose), var(--accent-gold));
+      color: #0f1736;
     }
 
     .hud-telemetry {
@@ -255,10 +265,10 @@
       gap: 0.5rem;
       font-family: var(--font-mono);
       font-size: 0.71rem;
-      font-weight: 600;
-      color: var(--crimson-red);
-      background: rgba(220, 38, 38, 0.08);
-      border: 1px solid rgba(220, 38, 38, 0.25);
+      font-weight: 700;
+      color: var(--accent-gold);
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid var(--border-glow);
       padding: 0.28rem 0.65rem;
       border-radius: 6px;
       white-space: nowrap;
@@ -268,8 +278,8 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--crimson-red);
-      box-shadow: 0 0 8px var(--crimson-red);
+      background: var(--accent-gold);
+      box-shadow: 0 0 8px var(--accent-gold);
       animation: pulse 1.8s infinite;
     }
 
@@ -281,8 +291,8 @@
     .mobile-menu-btn {
       display: none;
       background: transparent;
-      border: 1px solid var(--crimson-red);
-      color: var(--crimson-red);
+      border: 1px solid var(--accent-gold);
+      color: var(--accent-gold);
       font-family: var(--font-mono);
       font-weight: 700;
       padding: 0.32rem 0.6rem;
@@ -298,23 +308,22 @@
         left: 0;
         width: 100%;
         flex-direction: column;
-        background: rgba(255, 253, 248, 0.98);
+        background: rgba(13, 19, 44, 0.98);
         padding: 1.5rem;
-        border-bottom: 1.5px solid var(--crimson-red);
+        border-bottom: 1.5px solid var(--accent-gold);
       }
       .nav-links.open { display: flex; }
       .mobile-menu-btn { display: inline-block; }
     }
 
     main { position: relative; z-index: 10; }
-    section { padding: 5.5rem 7% 3.5rem; max-width: 1160px; margin: 0 auto; scroll-margin-top: 72px; }
+    section { padding: 5.5rem 7% 3.5rem; max-width: 1120px; margin: 0 auto; scroll-margin-top: 72px; }
 
-    /* Iridescent Red-Gold-Cyan Section Divider */
     .zen-stream-divider {
       width: 100%;
-      max-width: 1160px;
+      max-width: 1120px;
       margin: 0 auto;
-      height: 32px;
+      height: 34px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -325,25 +334,26 @@
     .divider-line {
       flex: 1;
       height: 1.5px;
-      background: linear-gradient(90deg, transparent, rgba(220, 38, 38, 0.4), rgba(217, 119, 6, 0.45), rgba(8, 145, 178, 0.4), transparent);
+      background: linear-gradient(90deg, transparent, var(--accent-rose), var(--accent-gold), var(--accent-cyan), transparent);
+      opacity: 0.65;
     }
 
     .divider-diamond {
-      width: 9px;
-      height: 9px;
-      background: linear-gradient(135deg, var(--crimson-red), var(--cyber-magenta));
+      width: 10px;
+      height: 10px;
+      background: linear-gradient(135deg, var(--accent-rose), var(--accent-gold));
       transform: rotate(45deg);
-      box-shadow: 0 0 10px rgba(225, 29, 116, 0.4);
+      box-shadow: 0 0 12px var(--accent-gold);
     }
 
     .section-header-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.8rem; }
-    .zen-emblem-svg { width: 42px; height: 42px; flex-shrink: 0; }
+    .zen-emblem-svg { width: 42px; height: 42px; flex-shrink: 0; filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.45)); }
 
     .section-kicker {
       font-family: var(--font-mono);
       font-size: 0.78rem;
       font-weight: 700;
-      color: var(--crimson-red);
+      color: var(--accent-gold);
       letter-spacing: 2.6px;
       text-transform: uppercase;
       margin-bottom: 0.35rem;
@@ -355,7 +365,9 @@
       font-size: clamp(1.45rem, 3vw, 2.25rem);
       font-weight: 800;
       letter-spacing: 1px;
-      color: var(--text-main);
+      background: linear-gradient(90deg, #ffffff 0%, #fde68a 42%, #fda4af 75%, #7dd3fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     /* HERO SECTION */
@@ -374,14 +386,14 @@
       font-family: var(--font-mono);
       font-size: 0.75rem;
       font-weight: 700;
-      color: var(--crimson-red);
-      border: 1px solid rgba(220, 38, 38, 0.32);
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0.9), rgba(254, 240, 138, 0.65), rgba(224, 242, 254, 0.65));
+      color: var(--accent-gold);
+      border: 1px solid var(--border-glow);
+      background: rgba(16, 23, 52, 0.78);
       padding: 0.45rem 1rem;
       border-radius: 999px;
       margin-bottom: 1.2rem;
       letter-spacing: 1.4px;
-      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 20px rgba(251, 191, 36, 0.18);
     }
 
     .hero-name {
@@ -389,8 +401,8 @@
       font-size: clamp(2.2rem, 5.4vw, 4.5rem);
       font-weight: 900;
       letter-spacing: 3px;
-      color: var(--text-main);
-      text-shadow: 0 4px 28px rgba(254, 240, 138, 0.9), 0 0 18px rgba(165, 243, 252, 0.45);
+      color: #ffffff;
+      text-shadow: 0 0 28px rgba(251, 113, 133, 0.6), 0 0 44px rgba(56, 189, 248, 0.45);
       margin-bottom: 0.5rem;
     }
 
@@ -398,7 +410,7 @@
       font-family: var(--font-display);
       font-size: clamp(1rem, 2vw, 1.5rem);
       font-weight: 700;
-      background: linear-gradient(90deg, var(--crimson-red), var(--cyber-magenta), var(--cyber-cyan));
+      background: linear-gradient(90deg, var(--accent-gold), var(--accent-rose), var(--accent-cyan));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       letter-spacing: 1.6px;
@@ -411,12 +423,12 @@
       max-width: 620px;
       margin-bottom: 2rem;
       line-height: 1.78;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(246, 239, 226, 0.82));
-      padding: 0.95rem 1.2rem;
+      background: rgba(16, 23, 52, 0.76);
+      padding: 1rem 1.25rem;
       border-radius: 10px;
-      border-left: 3.5px solid var(--crimson-red);
-      box-shadow: 0 8px 24px rgba(17, 24, 39, 0.04);
-      backdrop-filter: blur(10px);
+      border-left: 4px solid var(--accent-rose);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(14px);
     }
 
     .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
@@ -433,48 +445,48 @@
       letter-spacing: 1.8px;
       text-transform: uppercase;
       text-decoration: none;
-      color: #ffffff;
-      background: linear-gradient(90deg, var(--crimson-red), var(--cyber-magenta));
+      color: #0f1736;
+      background: linear-gradient(90deg, var(--accent-gold), var(--accent-rose));
       border: none;
       clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
       cursor: pointer;
       transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.25s ease;
-      box-shadow: 0 8px 24px rgba(220, 38, 38, 0.28);
+      box-shadow: 0 8px 26px rgba(251, 113, 133, 0.35);
     }
 
     .btn-cyber:hover {
-      filter: brightness(1.08);
-      box-shadow: 0 10px 30px rgba(225, 29, 116, 0.4);
+      filter: brightness(1.1);
+      box-shadow: 0 10px 32px rgba(251, 191, 36, 0.5);
     }
 
     .btn-cyber-outline {
-      background: linear-gradient(135deg, #ffffff, #fef9c3);
-      color: var(--text-main);
-      border: 1.5px solid var(--crimson-red);
+      background: rgba(16, 23, 52, 0.78);
+      color: #ffffff;
+      border: 1.5px solid var(--accent-gold);
       box-shadow: none;
     }
 
     .btn-cyber-outline:hover {
-      background: linear-gradient(135deg, #fef9c3, #e0f2fe);
-      color: var(--crimson-red);
+      background: rgba(251, 191, 36, 0.2);
+      color: var(--accent-gold);
     }
 
-    /* WARM WHITE-BEIGE IRIDESCENT GLASS PANELS */
+    /* LUMINOUS TWILIGHT GLASS PANELS */
     .cyber-panel {
       position: relative;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(246, 239, 226, 0.85), rgba(240, 249, 255, 0.82));
-      border: 1px solid rgba(220, 38, 38, 0.18);
+      background: var(--glass-card);
+      border: 1px solid var(--border-glow);
       border-top: 3px solid transparent;
-      border-image: linear-gradient(90deg, var(--crimson-red), var(--warm-gold), var(--cyber-magenta), var(--cyber-cyan)) 1;
+      border-image: linear-gradient(90deg, var(--accent-rose), var(--accent-gold), var(--accent-cyan)) 1;
       padding: 2rem;
       backdrop-filter: blur(16px);
-      box-shadow: 0 14px 36px rgba(17, 24, 39, 0.06);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.4);
     }
 
     .cyber-panel h3 {
       font-family: var(--font-display);
       font-size: 1.05rem;
-      color: var(--crimson-red);
+      color: var(--accent-gold);
       margin: 1.4rem 0 0.6rem;
       letter-spacing: 0.8px;
     }
@@ -490,19 +502,20 @@
 
     .cyber-panel ul { padding-left: 1.4rem; margin-bottom: 1rem; }
 
-    .highlight-red { color: var(--crimson-red); font-weight: 700; }
-    .highlight-gold { color: #b45309; font-weight: 700; }
-    .highlight-cyan { color: var(--cyber-cyan); font-weight: 700; }
+    .highlight-rose { color: var(--accent-rose); font-weight: 700; }
+    .highlight-gold { color: var(--accent-gold); font-weight: 700; }
+    .highlight-cyan { color: var(--accent-cyan); font-weight: 700; }
 
     .about-layout { display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 2rem; align-items: start; }
     @media (max-width: 900px) { .about-layout { grid-template-columns: 1fr; } }
 
     .holo-identity-panel {
-      background: linear-gradient(165deg, #ffffff 0%, #f6efe2 55%, #f5f3ff 100%);
-      border: 1.5px solid rgba(220, 38, 38, 0.28);
+      background: var(--glass-card);
+      border: 1.5px solid var(--border-glow);
       padding: 1.8rem;
       clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
-      box-shadow: 0 12px 32px rgba(17, 24, 39, 0.06);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
     }
 
     .holo-identity-panel::before {
@@ -510,7 +523,7 @@
       font-family: var(--font-mono);
       font-size: 0.72rem;
       font-weight: 700;
-      color: var(--crimson-red);
+      color: var(--accent-gold);
       display: block;
       margin-bottom: 1rem;
       letter-spacing: 2px;
@@ -521,67 +534,67 @@
       justify-content: space-between;
       gap: 1rem;
       padding: 0.7rem 0;
-      border-bottom: 1px solid rgba(220, 38, 38, 0.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
       font-family: var(--font-mono);
       font-size: 0.8rem;
     }
     .telemetry-row span:first-child { color: var(--text-muted); }
-    .telemetry-row span:last-child { color: var(--text-main); font-weight: 600; text-align: right; }
+    .telemetry-row span:last-child { color: #ffffff; font-weight: 600; text-align: right; }
 
     /* TABLES */
     .table-scroll {
       width: 100%;
       overflow-x: auto;
-      border: 1.5px solid rgba(220, 38, 38, 0.25);
+      border: 1.5px solid var(--border-glow);
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.88);
+      background: var(--glass-card);
       backdrop-filter: blur(16px);
-      box-shadow: 0 12px 32px rgba(17, 24, 39, 0.05);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
     }
 
     table { width: 100%; border-collapse: collapse; min-width: 760px; font-size: 0.9rem; }
-    th, td { border: 1px solid rgba(220, 38, 38, 0.12); padding: 0.95rem 1rem; text-align: left; vertical-align: top; line-height: 1.65; }
+    th, td { border: 1px solid rgba(255, 255, 255, 0.12); padding: 0.95rem 1rem; text-align: left; vertical-align: top; line-height: 1.65; }
     th {
-      background: linear-gradient(90deg, #fef9c3, #fce7f3, #e0f2fe);
-      color: var(--crimson-red);
+      background: linear-gradient(90deg, rgba(251, 113, 133, 0.26), rgba(251, 191, 36, 0.24), rgba(56, 189, 248, 0.24));
+      color: var(--accent-gold);
       font-family: var(--font-display);
       font-size: 0.82rem;
       letter-spacing: 1px;
     }
     td { color: var(--text-body); }
-    tr:nth-child(even) td { background: rgba(246, 239, 226, 0.55); }
+    tr:nth-child(even) td { background: rgba(11, 16, 38, 0.48); }
 
     .badge { display: inline-block; padding: 0.22rem 0.6rem; border-radius: 4px; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; }
-    .gap-min { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
-    .gap-mod { background: #fef9c3; color: #a16207; border: 1px solid #fde047; }
-    .gap-maj { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+    .gap-min { background: rgba(74, 222, 128, 0.16); color: #4ade80; border: 1px solid #4ade80; }
+    .gap-mod { background: rgba(251, 191, 36, 0.16); color: #fbbf24; border: 1px solid #fbbf24; }
+    .gap-maj { background: rgba(251, 113, 133, 0.18); color: #fb7185; border: 1px solid #fb7185; }
 
     .dual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
 
     /* INTERACTIVE TERMINAL */
     .terminal-shell {
-      background: #ffffff;
-      border: 1.5px solid var(--crimson-red);
+      background: rgba(10, 15, 36, 0.94);
+      border: 1.5px solid var(--accent-cyan);
       border-radius: 10px;
       overflow: hidden;
-      box-shadow: 0 10px 28px rgba(220, 38, 38, 0.1);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
       margin-top: 1.6rem;
     }
 
     .terminal-header {
-      background: linear-gradient(90deg, #fef9c3, #fce7f3, #e0f2fe);
+      background: linear-gradient(90deg, rgba(251, 113, 133, 0.24), rgba(56, 189, 248, 0.22));
       padding: 0.65rem 1.1rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid rgba(220, 38, 38, 0.2);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     }
     .term-dots { display: flex; gap: 0.45rem; }
     .term-dots span { width: 11px; height: 11px; border-radius: 50%; }
-    .term-dots span:nth-child(1) { background: #dc2626; }
-    .term-dots span:nth-child(2) { background: #eab308; }
-    .term-dots span:nth-child(3) { background: #0891b2; }
-    .term-title { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; color: var(--text-main); }
+    .term-dots span:nth-child(1) { background: #fb7185; }
+    .term-dots span:nth-child(2) { background: #fbbf24; }
+    .term-dots span:nth-child(3) { background: #38bdf8; }
+    .term-title { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; color: var(--accent-gold); }
 
     .terminal-body {
       padding: 1rem 1.2rem;
@@ -593,80 +606,79 @@
       line-height: 1.65;
     }
     .term-line { margin-bottom: 0.4rem; }
-    .term-cmd { color: var(--crimson-red); font-weight: 700; }
-    .term-success { color: #0891b2; font-weight: 700; }
+    .term-cmd { color: var(--accent-cyan); font-weight: 700; }
+    .term-success { color: var(--accent-gold); font-weight: 700; }
 
     .terminal-input-row {
       display: flex;
       align-items: center;
       padding: 0.7rem 1.2rem;
-      background: #fbf5e8;
-      border-top: 1px solid rgba(220, 38, 38, 0.15);
+      background: rgba(13, 19, 44, 0.96);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
       gap: 0.6rem;
     }
-    .term-prompt { font-family: var(--font-mono); font-size: 0.84rem; font-weight: 700; color: var(--crimson-red); white-space: nowrap; }
-    #terminal-input { flex: 1; background: transparent; border: none; outline: none; color: var(--text-main); font-family: var(--font-mono); font-size: 0.84rem; }
+    .term-prompt { font-family: var(--font-mono); font-size: 0.84rem; font-weight: 700; color: var(--accent-gold); white-space: nowrap; }
+    #terminal-input { flex: 1; background: transparent; border: none; outline: none; color: #ffffff; font-family: var(--font-mono); font-size: 0.84rem; }
 
     .quick-cmds { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.8rem; }
     .quick-cmd-btn {
       font-family: var(--font-mono);
       font-size: 0.72rem;
       font-weight: 600;
-      background: #ffffff;
-      border: 1px solid var(--crimson-red);
-      color: var(--crimson-red);
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid var(--accent-gold);
+      color: var(--accent-gold);
       padding: 0.28rem 0.65rem;
       border-radius: 4px;
       cursor: pointer;
     }
-    .quick-cmd-btn:hover { background: linear-gradient(90deg, var(--crimson-red), var(--cyber-magenta)); color: #ffffff; }
+    .quick-cmd-btn:hover { background: var(--accent-gold); color: #0f1736; }
 
     /* REFLECTION CARDS */
     .reflection-list { display: flex; flex-direction: column; gap: 1.25rem; }
     .reflection-item {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(246, 239, 226, 0.85));
-      border-left: 4px solid var(--crimson-red);
-      border-top: 1px solid rgba(220, 38, 38, 0.15);
-      border-right: 1px solid rgba(220, 38, 38, 0.15);
-      border-bottom: 1px solid rgba(220, 38, 38, 0.15);
+      background: var(--glass-card);
+      border-left: 4px solid var(--accent-rose);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
       padding: 1.4rem 1.6rem;
       backdrop-filter: blur(14px);
       border-radius: 0 10px 10px 0;
     }
-    .reflection-item:nth-child(2) { border-left-color: var(--cyber-cyan); }
-    .reflection-item:nth-child(3) { border-left-color: var(--cyber-magenta); }
-    .reflection-item:nth-child(4) { border-left-color: var(--warm-gold); }
-    .reflection-item:nth-child(5) { border-left-color: var(--cyber-violet); }
-    .reflection-item h3 { font-family: var(--font-display); font-size: 0.98rem; color: var(--crimson-red); margin-bottom: 0.5rem; }
+    .reflection-item:nth-child(2) { border-left-color: var(--accent-cyan); }
+    .reflection-item:nth-child(3) { border-left-color: var(--accent-gold); }
+    .reflection-item:nth-child(4) { border-left-color: var(--accent-lavender); }
+    .reflection-item h3 { font-family: var(--font-display); font-size: 0.98rem; color: var(--accent-gold); margin-bottom: 0.5rem; }
     .reflection-item p { color: var(--text-body); font-size: 0.96rem; line-height: 1.75; }
 
     /* EVIDENCE GRID */
     .evidence-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.4rem; margin: 1rem 0 2rem; }
     .evidence-card {
-      background: linear-gradient(155deg, #ffffff 0%, #f6efe2 75%, #f0f9ff 100%);
-      border: 1.5px solid rgba(220, 38, 38, 0.22);
+      background: var(--glass-card);
+      border: 1.5px solid var(--border-glow);
       padding: 1.35rem;
       clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
-      box-shadow: 0 10px 25px rgba(17, 24, 39, 0.05);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
       transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
     }
     .evidence-card:hover {
       transform: translateY(-4px);
-      border-color: var(--cyber-magenta);
-      box-shadow: 0 14px 32px rgba(225, 29, 116, 0.15);
+      border-color: var(--accent-rose);
+      box-shadow: 0 14px 32px rgba(251, 113, 133, 0.25);
     }
-    .evidence-card img { width: 100%; height: 175px; object-fit: cover; border-radius: 4px; border: 1px solid rgba(220, 38, 38, 0.2); margin-bottom: 0.85rem; background: #f6efe2; }
-    .evidence-tag { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; color: var(--crimson-red); letter-spacing: 1.2px; text-transform: uppercase; display: block; margin-bottom: 0.3rem; }
-    .evidence-card h4 { font-family: var(--font-display); font-size: 1rem; color: var(--text-main); margin-bottom: 0.45rem; }
+    .evidence-card img { width: 100%; height: 175px; object-fit: cover; border-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.18); margin-bottom: 0.85rem; }
+    .evidence-tag { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; color: var(--accent-rose); letter-spacing: 1.2px; text-transform: uppercase; display: block; margin-bottom: 0.3rem; }
+    .evidence-card h4 { font-family: var(--font-display); font-size: 1rem; color: #ffffff; margin-bottom: 0.45rem; }
     .evidence-card p { font-size: 0.9rem; color: var(--text-body); line-height: 1.6; }
 
-    .sub-heading-h { font-family: var(--font-display); font-size: 1.12rem; color: var(--crimson-red); margin: 2rem 0 0.75rem; letter-spacing: 1px; }
+    .sub-heading-h { font-family: var(--font-display); font-size: 1.12rem; color: var(--accent-gold); margin: 2rem 0 0.75rem; letter-spacing: 1px; }
 
     footer {
       text-align: center;
       padding: 2.5rem 5%;
-      border-top: 1.5px solid rgba(220, 38, 38, 0.2);
-      background: linear-gradient(90deg, #ffffff, #f6efe2, #ffffff);
+      border-top: 1.5px solid var(--border-glow);
+      background: rgba(13, 19, 44, 0.88);
       font-family: var(--font-mono);
       font-size: 0.78rem;
       color: var(--text-muted);
@@ -676,16 +688,14 @@
   </style>
 </head>
 <body>
-  <div class="cyber-mesh-grid" aria-hidden="true"></div>
-
-  <!-- Self-Spinning 3D TorusKnot Infinity Loop -->
+  <!-- Self-Spinning 3D TorusKnot Loop -->
   <canvas id="webgl-canvas" aria-hidden="true"></canvas>
 
-  <!-- Falling Floral Petals Canvas -->
-  <canvas id="leaves-canvas" aria-hidden="true"></canvas>
+  <!-- Passing Clouds, Abundant Falling Leaves, Colorful Falling Mini-Flowers & Tiny Sparkles -->
+  <canvas id="sky-garden-canvas" aria-hidden="true"></canvas>
 
-  <!-- 10-Species Scroll-Blooming Botanical Garden Canvas (Sunflower, Rose, Tulip, Lily, Bougainvillea, Lotus, Orchid, Sakura, Hibiscus, Dahlia) -->
-  <canvas id="flowers-canvas" aria-hidden="true"></canvas>
+  <!-- Large Glowing Lotus Flowers Across the Screen + Flying & Landing Butterflies & Honeybees -->
+  <canvas id="flowers-creatures-canvas" aria-hidden="true"></canvas>
 
   <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
   <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
@@ -705,10 +715,10 @@
     </nav>
 
     <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
-      <div class="theme-switcher" role="group" aria-label="Color Theme Switcher">
-        <button class="theme-btn active" data-theme="ivory">BEIGE CRIMSON</button>
-        <button class="theme-btn" data-theme="cyber">CYBER PRISM</button>
-        <button class="theme-btn" data-theme="sunlight">WARM SUNLIGHT</button>
+      <div class="theme-switcher" role="group" aria-label="Atmosphere Theme Switcher">
+        <button class="theme-btn active" data-theme="twilight">TWILIGHT SKY</button>
+        <button class="theme-btn" data-theme="lagoon">LAGOON TEAL</button>
+        <button class="theme-btn" data-theme="ballroom">CHANDELIER ROSE</button>
       </div>
       <div class="hud-telemetry" title="Live Malaysia Standard Time (UTC+8)">
         <span class="pulse-dot"></span>
@@ -743,8 +753,8 @@
     <section id="sec-a" class="reveal-section">
       <div class="section-header-row">
         <svg class="zen-emblem-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
-          <circle cx="30" cy="30" r="24" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="110 18" />
-          <polygon points="30,14 44,22 44,38 30,46 16,38 16,22" stroke="#0891b2" stroke-width="2" />
+          <circle cx="30" cy="30" r="24" stroke="#fb7185" stroke-width="2.2" stroke-dasharray="110 18" />
+          <polygon points="30,14 44,22 44,38 30,46 16,38 16,22" stroke="#38bdf8" stroke-width="2" />
         </svg>
         <div>
           <span class="section-kicker">SECTION A // PROFILE &amp; DIRECTION</span>
@@ -756,7 +766,7 @@
         <div class="cyber-panel">
           <h3>1. Current Academic Background</h3>
           <p>
-            I am <span class="highlight-red">Jhayaganeish A/L Yogamanalan</span>, an undergraduate Bachelor of Computer Science student at the Faculty of Informatics and Computing (FIK), <span class="highlight-cyan">Universiti Sultan Zainal Abidin (UniSZA)</span>, Malaysia. My core academic foundation covers <em>Computer Network Security (CSA30203)</em>, <em>Cybersecurity</em>, <em>Distributed Systems</em>, <em>Operating Systems</em>, <em>Database Systems</em>, <em>Mobile Application Development</em>, and <em>Algorithm Design and Analysis</em>.
+            I am <span class="highlight-rose">Jhayaganeish A/L Yogamanalan</span>, an undergraduate Bachelor of Computer Science student at the Faculty of Informatics and Computing (FIK), <span class="highlight-cyan">Universiti Sultan Zainal Abidin (UniSZA)</span>, Malaysia. My core academic foundation covers <em>Computer Network Security (CSA30203)</em>, <em>Cybersecurity</em>, <em>Distributed Systems</em>, <em>Operating Systems</em>, <em>Database Systems</em>, <em>Mobile Application Development</em>, and <em>Algorithm Design and Analysis</em>.
           </p>
 
           <h3>2. Computing Areas That Interest Me</h3>
@@ -779,7 +789,7 @@
 
           <h3>5. Initial Career Aspiration</h3>
           <p>
-            My initial career aspiration is to become an <span class="highlight-red">Application Security (AppSec) Engineer</span> in the <span class="highlight-gold">FinTech and digital banking sector</span>, safeguarding financial APIs, user authentication flows, and payment platforms.
+            My initial career aspiration is to become an <span class="highlight-rose">Application Security (AppSec) Engineer</span> in the <span class="highlight-gold">FinTech and digital banking sector</span>, safeguarding financial APIs, user authentication flows, and payment platforms.
           </p>
         </div>
 
@@ -806,7 +816,7 @@
           </div>
           <div class="telemetry-row" style="border-bottom:none;">
             <span>SECTOR FOCUS</span>
-            <span style="color:var(--crimson-red);">FinTech &amp; Connected Systems</span>
+            <span style="color:var(--accent-gold);">FinTech &amp; Connected Systems</span>
           </div>
 
           <div class="terminal-shell">
@@ -815,8 +825,8 @@
               <div class="term-title">jhaya@netsec-node:~</div>
             </div>
             <div class="terminal-body" id="terminal-output" aria-live="polite">
-              <div class="term-line term-success">JHAYA//OS Botanical Cyber Shell Ready.</div>
-              <div class="term-line">Scroll down &amp; up to watch Sunflowers, Roses, Tulips, Lilies &amp; Bougainvillea bloom.</div>
+              <div class="term-line term-success">JHAYA//OS Twilight Sanctuary Shell Ready.</div>
+              <div class="term-line">Watch the butterflies &amp; honeybees land on the glowing lotus blossoms as you scroll.</div>
             </div>
             <div class="terminal-input-row">
               <span class="term-prompt">$</span>
@@ -844,8 +854,8 @@
     <section id="sec-b" class="reveal-section">
       <div class="section-header-row">
         <svg class="zen-emblem-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
-          <circle cx="30" cy="30" r="24" stroke="#d97706" stroke-width="2.2" stroke-dasharray="105 20" />
-          <path d="M18 38 L30 20 L42 38 Z" stroke="#dc2626" stroke-width="2" />
+          <circle cx="30" cy="30" r="24" stroke="#fbbf24" stroke-width="2.2" stroke-dasharray="105 20" />
+          <path d="M18 38 L30 20 L42 38 Z" stroke="#fb7185" stroke-width="2" />
         </svg>
         <div>
           <span class="section-kicker">SECTION B // PATHWAY ANALYSIS</span>
@@ -919,8 +929,8 @@
     <section id="sec-c" class="reveal-section">
       <div class="section-header-row">
         <svg class="zen-emblem-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
-          <circle cx="30" cy="30" r="24" stroke="#e11d74" stroke-width="2.2" />
-          <circle cx="30" cy="30" r="10" stroke="#0891b2" stroke-width="2" />
+          <circle cx="30" cy="30" r="24" stroke="#fb7185" stroke-width="2.2" />
+          <circle cx="30" cy="30" r="10" stroke="#38bdf8" stroke-width="2" />
         </svg>
         <div>
           <span class="section-kicker">SECTION C // ROLE DEEP DIVE</span>
@@ -929,7 +939,7 @@
       </div>
 
       <div class="cyber-panel">
-        <p><span class="highlight-red">Selected Career Pathway:</span> <strong>Application Security (AppSec) Engineer — FinTech &amp; Financial Systems</strong></p>
+        <p><span class="highlight-rose">Selected Career Pathway:</span> <strong>Application Security (AppSec) Engineer — FinTech &amp; Financial Systems</strong></p>
 
         <h3>1. Why I Selected This Career &amp; How It Relates to My Interests</h3>
         <p>
@@ -962,8 +972,8 @@
     <section id="sec-d" class="reveal-section">
       <div class="section-header-row">
         <svg class="zen-emblem-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
-          <circle cx="30" cy="30" r="24" stroke="#0891b2" stroke-width="2.2" />
-          <path d="M20 40 L30 18 L40 40" stroke="#dc2626" stroke-width="2" />
+          <circle cx="30" cy="30" r="24" stroke="#38bdf8" stroke-width="2.2" />
+          <path d="M20 40 L30 18 L40 40" stroke="#fb7185" stroke-width="2" />
         </svg>
         <div>
           <span class="section-kicker">SECTION D // FUTURE HORIZON</span>
@@ -1009,8 +1019,8 @@
     <section id="sec-e" class="reveal-section">
       <div class="section-header-row">
         <svg class="zen-emblem-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
-          <circle cx="30" cy="30" r="24" stroke="#dc2626" stroke-width="2.2" />
-          <rect x="20" y="20" width="20" height="20" stroke="#7c3aed" stroke-width="2" />
+          <circle cx="30" cy="30" r="24" stroke="#fb7185" stroke-width="2.2" />
+          <rect x="20" y="20" width="20" height="20" stroke="#c084fc" stroke-width="2" />
         </svg>
         <div>
           <span class="section-kicker">SECTION E // READINESS AUDIT</span>
@@ -1091,8 +1101,8 @@
     <section id="sec-f" class="reveal-section">
       <div class="section-header-row">
         <svg class="zen-emblem-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
-          <circle cx="30" cy="30" r="24" stroke="#d97706" stroke-width="2.2" />
-          <circle cx="30" cy="30" r="12" stroke="#dc2626" stroke-width="2" />
+          <circle cx="30" cy="30" r="24" stroke="#fbbf24" stroke-width="2.2" />
+          <circle cx="30" cy="30" r="12" stroke="#fb7185" stroke-width="2" />
         </svg>
         <div>
           <span class="section-kicker">SECTION F // ACTION ROADMAP</span>
@@ -1160,8 +1170,8 @@
     <section id="sec-g" class="reveal-section">
       <div class="section-header-row">
         <svg class="zen-emblem-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
-          <circle cx="30" cy="30" r="24" stroke="#e11d74" stroke-width="2.2" />
-          <ellipse cx="30" cy="30" rx="14" ry="8" stroke="#d97706" stroke-width="2" />
+          <circle cx="30" cy="30" r="24" stroke="#fb7185" stroke-width="2.2" />
+          <ellipse cx="30" cy="30" rx="14" ry="8" stroke="#fbbf24" stroke-width="2" />
         </svg>
         <div>
           <span class="section-kicker">SECTION G // SELF-REFLECTION</span>
@@ -1217,8 +1227,8 @@
     <section id="sec-h" class="reveal-section">
       <div class="section-header-row">
         <svg class="zen-emblem-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
-          <circle cx="30" cy="30" r="24" stroke="#0891b2" stroke-width="2.2" />
-          <circle cx="30" cy="30" r="8" fill="#dc2626" />
+          <circle cx="30" cy="30" r="24" stroke="#38bdf8" stroke-width="2.2" />
+          <circle cx="30" cy="30" r="8" fill="#fb7185" />
         </svg>
         <div>
           <span class="section-kicker">SECTION H // VERIFICATION &amp; CITATIONS</span>
@@ -1378,7 +1388,7 @@
         ripple.style.left = e.clientX + 'px';
         ripple.style.top = e.clientY + 'px';
         document.body.appendChild(ripple);
-        setTimeout(() => ripple.remove(), 1250);
+        setTimeout(() => ripple.remove(), 1200);
       });
 
       function animateCursor() {
@@ -1424,10 +1434,10 @@
 
           const coreGeo = new THREE.TorusKnotGeometry(1.5, 0.4, 120, 16);
           coreMat = new THREE.MeshBasicMaterial({
-            color: 0xdc2626,
+            color: 0xfb7185,
             wireframe: true,
             transparent: true,
-            opacity: 0.22
+            opacity: 0.28
           });
           const coreMesh = new THREE.Mesh(coreGeo, coreMat);
           coreMesh.position.set(2.35, 0.2, -0.8);
@@ -1435,10 +1445,10 @@
 
           const innerGeo = new THREE.OctahedronGeometry(0.92, 1);
           innerMat = new THREE.MeshBasicMaterial({
-            color: 0x0891b2,
+            color: 0x38bdf8,
             wireframe: true,
             transparent: true,
-            opacity: 0.32
+            opacity: 0.42
           });
           const innerMesh = new THREE.Mesh(innerGeo, innerMat);
           coreMesh.add(innerMesh);
@@ -1447,11 +1457,11 @@
           const posArray = new Float32Array(particleCount * 3);
           const colArray = new Float32Array(particleCount * 3);
           const pPalette = [
-            new THREE.Color(0xdc2626), // Crimson
-            new THREE.Color(0xe11d74), // Cyber Magenta
-            new THREE.Color(0x0891b2), // Cyber Cyan
-            new THREE.Color(0xd97706), // Warm Gold
-            new THREE.Color(0x7c3aed)  // Violet
+            new THREE.Color(0xfb7185),
+            new THREE.Color(0xfbbf24),
+            new THREE.Color(0x38bdf8),
+            new THREE.Color(0xc084fc),
+            new THREE.Color(0x4ade80)
           ];
           for (let i = 0; i < particleCount; i++) {
             posArray[i * 3] = (Math.random() - 0.5) * 20;
@@ -1466,10 +1476,10 @@
           particlesGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
           particlesGeo.setAttribute('color', new THREE.BufferAttribute(colArray, 3));
           particlesMat = new THREE.PointsMaterial({
-            size: 0.042,
+            size: 0.048,
             vertexColors: true,
             transparent: true,
-            opacity: 0.38
+            opacity: 0.55
           });
           const particleCloud = new THREE.Points(particlesGeo, particlesMat);
           scene.add(particleCloud);
@@ -1511,411 +1521,483 @@
         }
       }
 
-      /* 5. FALLING BOTANICAL PETALS CANVAS */
-      const leavesCanvas = document.getElementById('leaves-canvas');
-      if (leavesCanvas) {
-        const zCtx = leavesCanvas.getContext('2d');
-        let w = (leavesCanvas.width = window.innerWidth);
-        let h = (leavesCanvas.height = window.innerHeight);
+      /* 5. PASSING CLOUDS, MORE FALLING LEAVES & COLORFUL FLOWERS + TINY SPARKLES CANVAS */
+      const skyCanvas = document.getElementById('sky-garden-canvas');
+      if (skyCanvas) {
+        const sCtx = skyCanvas.getContext('2d');
+        let w = (skyCanvas.width = window.innerWidth);
+        let h = (skyCanvas.height = window.innerHeight);
 
         window.addEventListener('resize', () => {
-          w = leavesCanvas.width = window.innerWidth;
-          h = leavesCanvas.height = window.innerHeight;
+          w = skyCanvas.width = window.innerWidth;
+          h = skyCanvas.height = window.innerHeight;
         });
 
-        const petalColors = [
-          'rgba(220, 38, 38, 0.34)',   // Crimson Rose
-          'rgba(234, 179, 8, 0.42)',   // Sunflower Gold
-          'rgba(225, 29, 116, 0.32)',  // Bougainvillea Magenta
-          'rgba(8, 145, 178, 0.28)',   // Cyber Aqua Mist
-          'rgba(244, 114, 182, 0.36)'  // Sakura / Tulip Pink
-        ];
-
-        const petals = Array.from({ length: 42 }, (_, idx) => ({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          size: 5 + Math.random() * 5,
-          speedY: 0.4 + Math.random() * 0.65,
-          speedX: -0.25 + Math.random() * 0.5,
-          angle: Math.random() * Math.PI * 2,
-          spin: (Math.random() - 0.5) * 0.025,
-          color: petalColors[idx % petalColors.length]
+        const clouds = Array.from({ length: 9 }, (_, i) => ({
+          x: (i * w) / 4.5 - 120,
+          y: h * (0.09 + (i % 5) * 0.17),
+          scale: 0.85 + (i % 3) * 0.4,
+          speed: 0.32 + (i % 3) * 0.14
         }));
 
-        function drawPetals() {
-          zCtx.clearRect(0, 0, w, h);
+        const fallPalette = [
+          'rgba(251, 113, 133, 0.72)',
+          'rgba(251, 191, 36, 0.75)',
+          'rgba(244, 114, 182, 0.72)',
+          'rgba(136, 184, 75, 0.72)',
+          'rgba(192, 132, 252, 0.7)',
+          'rgba(56, 189, 248, 0.68)'
+        ];
 
-          petals.forEach((p) => {
+        const fallingItems = Array.from({ length: 95 }, (_, idx) => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          size: 5 + Math.random() * 6.5,
+          speedY: 0.5 + Math.random() * 0.85,
+          speedX: -0.35 + Math.random() * 0.7,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.032,
+          isMiniFlower: idx % 2 === 0,
+          color: fallPalette[idx % fallPalette.length]
+        }));
+
+        const sparkles = Array.from({ length: 110 }, (_, idx) => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 0.9 + Math.random() * 1.5,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.045 + Math.random() * 0.06,
+          color: idx % 3 === 0 ? '#fde047' : idx % 3 === 1 ? '#ffffff' : '#fda4af'
+        }));
+
+        function drawCloud(ctx, cx, cy, sc) {
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.scale(sc, sc);
+          const grad = ctx.createLinearGradient(0, -45, 0, 35);
+          grad.addColorStop(0, 'rgba(255, 248, 240, 0.24)');
+          grad.addColorStop(1, 'rgba(251, 207, 232, 0.08)');
+          ctx.fillStyle = grad;
+          ctx.shadowBlur = 18;
+          ctx.shadowColor = 'rgba(255, 255, 255, 0.16)';
+          ctx.beginPath();
+          ctx.arc(0, 0, 40, 0, Math.PI * 2);
+          ctx.arc(36, -12, 50, 0, Math.PI * 2);
+          ctx.arc(78, -5, 42, 0, Math.PI * 2);
+          ctx.arc(114, 7, 32, 0, Math.PI * 2);
+          ctx.arc(-36, 9, 30, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        function drawSkyGarden() {
+          sCtx.clearRect(0, 0, w, h);
+
+          clouds.forEach((c) => {
+            if (!prefersReducedMotion) {
+              c.x += c.speed;
+              if (c.x > w + 200) c.x = -200;
+            }
+            drawCloud(sCtx, c.x, c.y, c.scale);
+          });
+
+          sparkles.forEach((sp) => {
+            if (!prefersReducedMotion) sp.phase += sp.speed;
+            const alpha = Math.max(0.08, (Math.sin(sp.phase) + 1) * 0.48);
+            sCtx.save();
+            sCtx.globalAlpha = alpha;
+            sCtx.fillStyle = sp.color;
+            sCtx.shadowBlur = 8;
+            sCtx.shadowColor = sp.color;
+            sCtx.beginPath();
+            sCtx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+            sCtx.fill();
+            sCtx.restore();
+          });
+
+          fallingItems.forEach((p) => {
             if (!prefersReducedMotion) {
               p.y += p.speedY;
-              p.x += p.speedX + Math.sin(p.angle) * 0.3;
+              p.x += p.speedX + Math.sin(p.angle) * 0.38;
               p.angle += p.spin;
 
               const dx = p.x - mouseX;
               const dy = p.y - mouseY;
               const dist = Math.hypot(dx, dy);
-              if (dist < 110 && dist > 0) {
-                p.x += (dx / dist) * 1.25;
-                p.y += (dy / dist) * 1.25;
+              if (dist < 120 && dist > 0) {
+                p.x += (dx / dist) * 1.4;
+                p.y += (dy / dist) * 1.4;
               }
 
-              if (p.y > h + 20) { p.y = -20; p.x = Math.random() * w; }
-              if (p.x > w + 20) p.x = -20;
-              if (p.x < -20) p.x = w + 20;
+              if (p.y > h + 25) { p.y = -25; p.x = Math.random() * w; }
+              if (p.x > w + 25) p.x = -25;
+              if (p.x < -25) p.x = w + 25;
             }
 
-            zCtx.save();
-            zCtx.translate(p.x, p.y);
-            zCtx.rotate(p.angle);
-            zCtx.fillStyle = p.color;
-            zCtx.beginPath();
-            zCtx.moveTo(0, -p.size);
-            zCtx.bezierCurveTo(p.size, -p.size, p.size, p.size * 0.6, 0, p.size);
-            zCtx.bezierCurveTo(-p.size, p.size * 0.6, -p.size, -p.size, 0, -p.size);
-            zCtx.fill();
-            zCtx.restore();
+            sCtx.save();
+            sCtx.translate(p.x, p.y);
+            sCtx.rotate(p.angle);
+            sCtx.fillStyle = p.color;
+
+            if (p.isMiniFlower) {
+              for (let k = 0; k < 5; k++) {
+                sCtx.rotate((Math.PI * 2) / 5);
+                sCtx.beginPath();
+                sCtx.ellipse(0, -p.size * 0.65, p.size * 0.38, p.size * 0.6, 0, 0, Math.PI * 2);
+                sCtx.fill();
+              }
+              sCtx.fillStyle = '#fef08a';
+              sCtx.beginPath();
+              sCtx.arc(0, 0, p.size * 0.26, 0, Math.PI * 2);
+              sCtx.fill();
+            } else {
+              sCtx.beginPath();
+              sCtx.moveTo(0, -p.size);
+              sCtx.bezierCurveTo(p.size, -p.size, p.size, p.size * 0.6, 0, p.size);
+              sCtx.bezierCurveTo(-p.size, p.size * 0.6, -p.size, -p.size, 0, -p.size);
+              sCtx.fill();
+            }
+            sCtx.restore();
           });
 
-          requestAnimationFrame(drawPetals);
+          requestAnimationFrame(drawSkyGarden);
         }
-        drawPetals();
+        drawSkyGarden();
       }
 
-      /* 6. 10-SPECIES SCROLL-BLOOMING & CLOSING BOTANICAL GARDEN:
-            Sunflower, Crimson Rose, Tulip, Stargazer Lily, Bougainvillea,
-            Lotus, Orchid, Cherry Blossom, Hibiscus, and Dahlia
-      ------------------------------------------------------------------ */
-      const flowersCanvas = document.getElementById('flowers-canvas');
-      if (flowersCanvas) {
-        const fCtx = flowersCanvas.getContext('2d');
-        let fw = (flowersCanvas.width = window.innerWidth);
-        let fh = (flowersCanvas.height = window.innerHeight);
+      /* 6. LARGE ORIGINAL 16-PETAL GLOWING LOTUS FLOWERS SPREAD ACROSS THE SCREEN + BUTTERFLIES & HONEYBEES */
+      const fcCanvas = document.getElementById('flowers-creatures-canvas');
+      if (fcCanvas) {
+        const ctx = fcCanvas.getContext('2d');
+        let fw = (fcCanvas.width = window.innerWidth);
+        let fh = (fcCanvas.height = window.innerHeight);
 
         window.addEventListener('resize', () => {
-          fw = flowersCanvas.width = window.innerWidth;
-          fh = flowersCanvas.height = window.innerHeight;
+          fw = fcCanvas.width = window.innerWidth;
+          fh = fcCanvas.height = window.innerHeight;
         });
 
-        const garden = [
-          { type: 'sunflower',     rx: 0.045, ry: 0.18, size: 54, start: 0.00, peak: 0.12, end: 0.28, currentBloom: 0.55 },
-          { type: 'rose',          rx: 0.955, ry: 0.22, size: 52, start: 0.06, peak: 0.20, end: 0.36, currentBloom: 0.25 },
-          { type: 'tulip',         rx: 0.045, ry: 0.38, size: 54, start: 0.16, peak: 0.30, end: 0.48, currentBloom: 0.00 },
-          { type: 'lily',          rx: 0.955, ry: 0.42, size: 58, start: 0.24, peak: 0.38, end: 0.56, currentBloom: 0.00 },
-          { type: 'bougainvillea', rx: 0.045, ry: 0.58, size: 56, start: 0.34, peak: 0.48, end: 0.66, currentBloom: 0.00 },
-          { type: 'lotus',         rx: 0.955, ry: 0.62, size: 56, start: 0.44, peak: 0.58, end: 0.76, currentBloom: 0.00 },
-          { type: 'orchid',        rx: 0.045, ry: 0.76, size: 54, start: 0.54, peak: 0.68, end: 0.86, currentBloom: 0.00 },
-          { type: 'hibiscus',      rx: 0.955, ry: 0.80, size: 56, start: 0.62, peak: 0.76, end: 0.94, currentBloom: 0.00 },
-          { type: 'sakura',        rx: 0.045, ry: 0.91, size: 50, start: 0.70, peak: 0.84, end: 1.02, currentBloom: 0.00 },
-          { type: 'dahlia',        rx: 0.955, ry: 0.92, size: 54, start: 0.78, peak: 0.92, end: 1.08, currentBloom: 0.00 }
+        const lotusGarden = [
+          { rx: 0.06, ry: 0.16, size: 88,  start: -0.05, openStart: 0.00, openEnd: 0.30, end: 0.42, outer: '#fb7185', inner: '#fecdd3', core: '#fbbf24', glow: 'rgba(251, 113, 133, 0.55)' },
+          { rx: 0.88, ry: 0.15, size: 96,  start: -0.05, openStart: 0.01, openEnd: 0.32, end: 0.44, outer: '#fbbf24', inner: '#fef08a', core: '#fb7185', glow: 'rgba(251, 191, 36, 0.55)' },
+          { rx: 0.72, ry: 0.26, size: 78,  start: -0.02, openStart: 0.03, openEnd: 0.28, end: 0.40, outer: '#38bdf8', inner: '#bae6fd', core: '#fbbf24', glow: 'rgba(56, 189, 248, 0.52)' },
+          { rx: 0.14, ry: 0.34, size: 82,  start:  0.03, openStart: 0.08, openEnd: 0.38, end: 0.50, outer: '#c084fc', inner: '#f3e8ff', core: '#fbbf24', glow: 'rgba(192, 132, 252, 0.52)' },
+          { rx: 0.93, ry: 0.36, size: 94,  start:  0.06, openStart: 0.12, openEnd: 0.42, end: 0.54, outer: '#f472b6', inner: '#fbcfe8', core: '#fde047', glow: 'rgba(244, 114, 182, 0.55)' },
+          { rx: 0.05, ry: 0.50, size: 102, start:  0.12, openStart: 0.18, openEnd: 0.48, end: 0.60, outer: '#fbbf24', inner: '#fef3c7', core: '#fb7185', glow: 'rgba(251, 191, 36, 0.55)' },
+          { rx: 0.84, ry: 0.52, size: 84,  start:  0.18, openStart: 0.24, openEnd: 0.54, end: 0.66, outer: '#4ade80', inner: '#dcfce7', core: '#fbbf24', glow: 'rgba(74, 222, 128, 0.5)' },
+          { rx: 0.16, ry: 0.66, size: 86,  start:  0.25, openStart: 0.31, openEnd: 0.62, end: 0.74, outer: '#fb7185', inner: '#ffe4e6', core: '#fde047', glow: 'rgba(251, 113, 133, 0.55)' },
+          { rx: 0.94, ry: 0.68, size: 105, start:  0.32, openStart: 0.38, openEnd: 0.68, end: 0.80, outer: '#38bdf8', inner: '#e0f2fe', core: '#fbbf24', glow: 'rgba(56, 189, 248, 0.55)' },
+          { rx: 0.06, ry: 0.82, size: 96,  start:  0.40, openStart: 0.46, openEnd: 0.78, end: 0.90, outer: '#f472b6', inner: '#fce7f3', core: '#fbbf24', glow: 'rgba(244, 114, 182, 0.55)' },
+          { rx: 0.82, ry: 0.83, size: 82,  start:  0.48, openStart: 0.54, openEnd: 0.86, end: 0.98, outer: '#c084fc', inner: '#ede9fe', core: '#fde047', glow: 'rgba(192, 132, 252, 0.52)' },
+          { rx: 0.24, ry: 0.90, size: 76,  start:  0.55, openStart: 0.61, openEnd: 0.94, end: 1.06, outer: '#fbbf24', inner: '#fef08a', core: '#fb7185', glow: 'rgba(251, 191, 36, 0.52)' },
+          { rx: 0.50, ry: 0.92, size: 92,  start:  0.60, openStart: 0.66, openEnd: 1.00, end: 1.12, outer: '#fb7185', inner: '#fecdd3', core: '#fde047', glow: 'rgba(251, 113, 133, 0.58)' },
+          { rx: 0.76, ry: 0.91, size: 78,  start:  0.65, openStart: 0.71, openEnd: 1.04, end: 1.15, outer: '#4ade80', inner: '#dcfce7', core: '#fbbf24', glow: 'rgba(74, 222, 128, 0.52)' },
+          { rx: 0.94, ry: 0.90, size: 98,  start:  0.70, openStart: 0.76, openEnd: 1.06, end: 1.16, outer: '#fbbf24', inner: '#fef3c7', core: '#fb7185', glow: 'rgba(251, 191, 36, 0.58)' },
+          { rx: 0.62, ry: 0.14, size: 74,  start: -0.05, openStart: 0.00, openEnd: 0.26, end: 0.38, outer: '#f472b6', inner: '#fbcfe8', core: '#fde047', glow: 'rgba(244, 114, 182, 0.5)' }
         ];
 
-        function computeTargetBloom(progress, flower) {
-          if (prefersReducedMotion) return 0.88;
-          if (progress <= flower.start || progress >= flower.end) return 0.08;
-          if (progress <= flower.peak) {
-            const t = (progress - flower.start) / (flower.peak - flower.start);
-            return 0.08 + 0.92 * (t * t * (3 - 2 * t));
-          } else {
-            const t = (progress - flower.peak) / (flower.end - flower.peak);
-            return 1.0 - 0.92 * (t * t * (3 - 2 * t));
+        lotusGarden.forEach((f, idx) => { f.currentBloom = idx < 4 ? 0.85 : 0.12; });
+
+        const butterflyColors = [
+          { top: '#fb7185', bottom: '#fbbf24', edge: '#ffffff' },
+          { top: '#38bdf8', bottom: '#c084fc', edge: '#fef08a' },
+          { top: '#f472b6', bottom: '#fde047', edge: '#ffffff' },
+          { top: '#c084fc', bottom: '#38bdf8', edge: '#fbcfe8' }
+        ];
+
+        const butterflies = Array.from({ length: 8 }, (_, i) => ({
+          x: Math.random() * fw,
+          y: Math.random() * fh,
+          vx: 1.4,
+          vy: -0.6,
+          flap: i * 0.9,
+          state: 'flying',
+          targetIdx: (i * 2) % lotusGarden.length,
+          timer: 100 + i * 30,
+          colors: butterflyColors[i % butterflyColors.length]
+        }));
+
+        const bees = Array.from({ length: 8 }, (_, i) => ({
+          x: Math.random() * fw,
+          y: Math.random() * fh,
+          vx: -1.3,
+          vy: 0.7,
+          wingPhase: i * 1.2,
+          state: 'flying',
+          targetIdx: (i * 2 + 1) % lotusGarden.length,
+          timer: 90 + i * 28
+        }));
+
+        function computeRapidBloom(progress, flower) {
+          if (prefersReducedMotion) return 0.95;
+          if (progress <= flower.start || progress >= flower.end) return 0.12;
+          if (progress < flower.openStart) {
+            const t = (progress - flower.start) / (flower.openStart - flower.start);
+            return 0.12 + 0.88 * (t * t * (3 - 2 * t));
           }
+          if (progress <= flower.openEnd) return 1.0;
+          const t = (progress - flower.openEnd) / (flower.end - flower.openEnd);
+          return 1.0 - 0.88 * (t * t * (3 - 2 * t));
         }
 
-        function drawBotanicalSpecies(ctx, x, y, r, bloom, type) {
+        function drawOriginalGlowingLotus(ctx, x, y, maxRadius, bloom, outerCol, innerCol, coreCol, glowCol) {
           ctx.save();
           ctx.translate(x, y);
-          ctx.rotate(bloom * 0.35);
 
-          if (type === 'sunflower') {
-            // 18 Golden-Yellow Ray Petals + Dark Chocolate-Crimson Seed Disk
-            const rays = 18;
-            const len = r * (0.45 + bloom * 0.55);
-            const w = r * (0.09 + bloom * 0.13);
-            for (let i = 0; i < rays; i++) {
-              ctx.save();
-              ctx.rotate((i * Math.PI * 2) / rays);
-              ctx.beginPath();
-              ctx.moveTo(0, 0);
-              ctx.quadraticCurveTo(-w, -len * 0.6, 0, -len);
-              ctx.quadraticCurveTo(w, -len * 0.6, 0, 0);
-              ctx.fillStyle = i % 2 === 0 ? 'rgba(234, 179, 8, 0.78)' : 'rgba(245, 158, 11, 0.72)';
-              ctx.strokeStyle = '#b45309';
-              ctx.lineWidth = 0.8;
-              ctx.fill();
-              ctx.stroke();
-              ctx.restore();
-            }
-            ctx.fillStyle = '#451a03';
+          const haloR = maxRadius * (0.95 + bloom * 1.05);
+          const halo = ctx.createRadialGradient(0, 0, 4, 0, 0, haloR);
+          halo.addColorStop(0, glowCol);
+          halo.addColorStop(0.5, 'rgba(254, 240, 138, 0.22)');
+          halo.addColorStop(1, 'rgba(15, 23, 54, 0)');
+          ctx.fillStyle = halo;
+          ctx.beginPath();
+          ctx.arc(0, 0, haloR, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.rotate(bloom * 0.45);
+
+          const outerCount = 8;
+          const outerLen = maxRadius * (0.42 + bloom * 0.58);
+          const outerSpread = maxRadius * (0.14 + bloom * 0.31);
+
+          ctx.shadowBlur = 16 * bloom;
+          ctx.shadowColor = outerCol;
+
+          for (let i = 0; i < outerCount; i++) {
+            ctx.save();
+            ctx.rotate((i * Math.PI * 2) / outerCount);
             ctx.beginPath();
-            ctx.arc(0, 0, r * (0.16 + bloom * 0.2), 0, Math.PI * 2);
+            ctx.moveTo(0, 0);
+            ctx.bezierCurveTo(-outerSpread, -outerLen * 0.45, -outerSpread * 0.7, -outerLen * 0.9, 0, -outerLen);
+            ctx.bezierCurveTo(outerSpread * 0.7, -outerLen * 0.9, outerSpread, -outerLen * 0.45, 0, 0);
+            ctx.fillStyle = outerCol + (bloom > 0.25 ? '70' : '44');
+            ctx.strokeStyle = outerCol;
+            ctx.lineWidth = 1.6;
             ctx.fill();
-            ctx.strokeStyle = '#facc15';
-            ctx.lineWidth = 1.2;
             ctx.stroke();
-
-          } else if (type === 'rose') {
-            // Layered Spiral Crimson Rose Petals
-            const rings = [
-              { count: 7, scale: 1.0, col: 'rgba(220, 38, 38, 0.55)', stroke: '#b91c1c' },
-              { count: 6, scale: 0.72, col: 'rgba(239, 68, 68, 0.68)', stroke: '#dc2626' },
-              { count: 5, scale: 0.45, col: 'rgba(254, 202, 202, 0.85)', stroke: '#ef4444' }
-            ];
-            rings.forEach((ring, rIdx) => {
-              const rad = r * ring.scale * (0.38 + bloom * 0.62);
-              for (let i = 0; i < ring.count; i++) {
-                ctx.save();
-                ctx.rotate((i * Math.PI * 2) / ring.count + rIdx * 0.5);
-                ctx.beginPath();
-                ctx.arc(0, -rad * 0.48, rad * 0.52, 0, Math.PI * 2);
-                ctx.fillStyle = ring.col;
-                ctx.strokeStyle = ring.stroke;
-                ctx.lineWidth = 1.1;
-                ctx.fill();
-                ctx.stroke();
-                ctx.restore();
-              }
-            });
-            ctx.fillStyle = '#fef08a';
-            ctx.beginPath();
-            ctx.arc(0, 0, r * 0.1, 0, Math.PI * 2);
-            ctx.fill();
-
-          } else if (type === 'tulip') {
-            // 3 Cupped Crimson-Coral & Cream Tulip Petals Opening Outward
-            const spread = 0.12 + bloom * 0.42;
-            const len = r * (0.65 + bloom * 0.35);
-            const angles = [-spread, 0, spread];
-            angles.forEach((ang, idx) => {
-              ctx.save();
-              ctx.rotate(ang);
-              ctx.beginPath();
-              ctx.moveTo(0, r * 0.25);
-              ctx.bezierCurveTo(-r * 0.34, -len * 0.25, -r * 0.28, -len * 0.85, 0, -len);
-              ctx.bezierCurveTo(r * 0.28, -len * 0.85, r * 0.34, -len * 0.25, 0, r * 0.25);
-              ctx.fillStyle = idx === 1 ? 'rgba(225, 29, 72, 0.72)' : 'rgba(251, 113, 133, 0.68)';
-              ctx.strokeStyle = '#be123c';
-              ctx.lineWidth = 1.2;
-              ctx.fill();
-              ctx.stroke();
-              ctx.restore();
-            });
-
-          } else if (type === 'lily') {
-            // 6 Pointed Stargazer Lily Petals with Crimson Freckles & Stamens
-            const petals = 6;
-            const len = r * (0.45 + bloom * 0.58);
-            const w = r * (0.12 + bloom * 0.22);
-            for (let i = 0; i < petals; i++) {
-              ctx.save();
-              ctx.rotate((i * Math.PI * 2) / petals);
-              ctx.beginPath();
-              ctx.moveTo(0, 0);
-              ctx.bezierCurveTo(-w, -len * 0.35, -w * 0.8, -len * 0.8, 0, -len);
-              ctx.bezierCurveTo(w * 0.8, -len * 0.8, w, -len * 0.35, 0, 0);
-              ctx.fillStyle = 'rgba(255, 255, 255, 0.86)';
-              ctx.strokeStyle = '#e11d74';
-              ctx.lineWidth = 1.3;
-              ctx.fill();
-              ctx.stroke();
-
-              // Magenta-crimson center stripe
-              ctx.strokeStyle = 'rgba(225, 29, 116, 0.65)';
-              ctx.beginPath();
-              ctx.moveTo(0, -len * 0.15);
-              ctx.lineTo(0, -len * 0.72);
-              ctx.stroke();
-              ctx.restore();
-            }
-            ctx.fillStyle = '#eab308';
-            ctx.beginPath();
-            ctx.arc(0, 0, r * (0.08 + bloom * 0.1), 0, Math.PI * 2);
-            ctx.fill();
-
-          } else if (type === 'bougainvillea') {
-            // 3 Vibrant Magenta-Crimson Paper Bracts + Tiny White Tubular Flowers
-            const bracts = 3;
-            const len = r * (0.42 + bloom * 0.55);
-            const w = r * (0.2 + bloom * 0.34);
-            for (let i = 0; i < bracts; i++) {
-              ctx.save();
-              ctx.rotate((i * Math.PI * 2) / bracts);
-              ctx.beginPath();
-              ctx.moveTo(0, 0);
-              ctx.bezierCurveTo(-w, -len * 0.3, -w * 0.85, -len * 0.85, 0, -len);
-              ctx.bezierCurveTo(w * 0.85, -len * 0.85, w, -len * 0.3, 0, 0);
-              ctx.fillStyle = 'rgba(219, 39, 119, 0.62)';
-              ctx.strokeStyle = '#be185d';
-              ctx.lineWidth = 1.2;
-              ctx.fill();
-              ctx.stroke();
-              ctx.restore();
-            }
-            // 3 Tiny Cream-White Center Florets
-            for (let j = 0; j < 3; j++) {
-              const a = (j * Math.PI * 2) / 3 + 0.5;
-              ctx.fillStyle = '#fef9c3';
-              ctx.strokeStyle = '#dc2626';
-              ctx.beginPath();
-              ctx.arc(Math.cos(a) * r * 0.14, Math.sin(a) * r * 0.14, r * (0.06 + bloom * 0.06), 0, Math.PI * 2);
-              ctx.fill();
-              ctx.stroke();
-            }
-
-          } else if (type === 'orchid') {
-            // 5 Exotic Lavender-Magenta & Gold-Lipped Orchid Petals
-            const len = r * (0.42 + bloom * 0.55);
-            for (let i = 0; i < 5; i++) {
-              ctx.save();
-              ctx.rotate((i * Math.PI * 2) / 5);
-              ctx.beginPath();
-              ctx.ellipse(0, -len * 0.52, r * (0.12 + bloom * 0.16), len * 0.46, 0, 0, Math.PI * 2);
-              ctx.fillStyle = i === 2 ? 'rgba(220, 38, 38, 0.72)' : 'rgba(192, 132, 252, 0.65)';
-              ctx.strokeStyle = '#7c3aed';
-              ctx.lineWidth = 1.1;
-              ctx.fill();
-              ctx.stroke();
-              ctx.restore();
-            }
-            ctx.fillStyle = '#facc15';
-            ctx.beginPath();
-            ctx.arc(0, 0, r * (0.09 + bloom * 0.12), 0, Math.PI * 2);
-            ctx.fill();
-
-          } else if (type === 'hibiscus') {
-            // 5 Broad Crimson-Scarlet Hibiscus Petals + Golden Stamen Column
-            const len = r * (0.44 + bloom * 0.55);
-            const w = r * (0.18 + bloom * 0.28);
-            for (let i = 0; i < 5; i++) {
-              ctx.save();
-              ctx.rotate((i * Math.PI * 2) / 5);
-              ctx.beginPath();
-              ctx.moveTo(0, 0);
-              ctx.bezierCurveTo(-w, -len * 0.4, -w * 0.9, -len, 0, -len * 0.95);
-              ctx.bezierCurveTo(w * 0.9, -len, w, -len * 0.4, 0, 0);
-              ctx.fillStyle = 'rgba(220, 38, 38, 0.64)';
-              ctx.strokeStyle = '#991b1b';
-              ctx.lineWidth = 1.2;
-              ctx.fill();
-              ctx.stroke();
-              ctx.restore();
-            }
-            ctx.fillStyle = '#fef08a';
-            ctx.beginPath();
-            ctx.arc(0, 0, r * (0.1 + bloom * 0.12), 0, Math.PI * 2);
-            ctx.fill();
-
-          } else if (type === 'sakura') {
-            // 5 Notched Pastel Pink & Crimson-Heart Cherry Blossom Petals
-            const len = r * (0.42 + bloom * 0.54);
-            const w = r * (0.14 + bloom * 0.22);
-            for (let i = 0; i < 5; i++) {
-              ctx.save();
-              ctx.rotate((i * Math.PI * 2) / 5);
-              ctx.beginPath();
-              ctx.moveTo(0, 0);
-              ctx.quadraticCurveTo(-w, -len * 0.65, -w * 0.25, -len);
-              ctx.lineTo(0, -len * 0.85);
-              ctx.lineTo(w * 0.25, -len);
-              ctx.quadraticCurveTo(w, -len * 0.65, 0, 0);
-              ctx.fillStyle = 'rgba(251, 207, 232, 0.88)';
-              ctx.strokeStyle = '#e11d48';
-              ctx.lineWidth = 1.1;
-              ctx.fill();
-              ctx.stroke();
-              ctx.restore();
-            }
-            ctx.fillStyle = '#dc2626';
-            ctx.beginPath();
-            ctx.arc(0, 0, r * 0.1, 0, Math.PI * 2);
-            ctx.fill();
-
-          } else {
-            // Lotus & Dahlia Multi-Tiered Sacred Petals
-            const isDahlia = type === 'dahlia';
-            const outerCount = isDahlia ? 14 : 8;
-            const outerLen = r * (0.42 + bloom * 0.58);
-            const outerSpread = r * (0.11 + bloom * 0.26);
-
-            for (let i = 0; i < outerCount; i++) {
-              ctx.save();
-              ctx.rotate((i * Math.PI * 2) / outerCount);
-              ctx.beginPath();
-              ctx.moveTo(0, 0);
-              ctx.bezierCurveTo(-outerSpread, -outerLen * 0.45, -outerSpread * 0.7, -outerLen * 0.9, 0, -outerLen);
-              ctx.bezierCurveTo(outerSpread * 0.7, -outerLen * 0.9, outerSpread, -outerLen * 0.45, 0, 0);
-              ctx.fillStyle = isDahlia ? 'rgba(234, 179, 8, 0.58)' : 'rgba(220, 38, 38, 0.42)';
-              ctx.strokeStyle = isDahlia ? '#d97706' : '#dc2626';
-              ctx.lineWidth = 1.2;
-              ctx.fill();
-              ctx.stroke();
-              ctx.restore();
-            }
-
-            const innerCount = isDahlia ? 10 : 8;
-            const innerLen = r * (0.32 + bloom * 0.44);
-            const innerSpread = r * (0.09 + bloom * 0.2);
-            for (let i = 0; i < innerCount; i++) {
-              ctx.save();
-              ctx.rotate((i * Math.PI * 2) / innerCount + Math.PI / innerCount);
-              ctx.beginPath();
-              ctx.moveTo(0, 0);
-              ctx.bezierCurveTo(-innerSpread, -innerLen * 0.45, -innerSpread * 0.65, -innerLen * 0.88, 0, -innerLen);
-              ctx.bezierCurveTo(innerSpread * 0.65, -innerLen * 0.88, innerSpread, -innerLen * 0.45, 0, 0);
-              ctx.fillStyle = isDahlia ? 'rgba(254, 240, 138, 0.85)' : 'rgba(254, 202, 202, 0.82)';
-              ctx.strokeStyle = '#dc2626';
-              ctx.lineWidth = 1;
-              ctx.fill();
-              ctx.stroke();
-              ctx.restore();
-            }
-
-            ctx.fillStyle = '#eab308';
-            ctx.beginPath();
-            ctx.arc(0, 0, r * (0.08 + bloom * 0.13), 0, Math.PI * 2);
-            ctx.fill();
+            ctx.restore();
           }
+
+          const innerCount = 8;
+          const innerLen = maxRadius * (0.34 + bloom * 0.44);
+          const innerSpread = maxRadius * (0.11 + bloom * 0.24);
+
+          for (let i = 0; i < innerCount; i++) {
+            ctx.save();
+            ctx.rotate((i * Math.PI * 2) / innerCount + Math.PI / innerCount);
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.bezierCurveTo(-innerSpread, -innerLen * 0.45, -innerSpread * 0.65, -innerLen * 0.88, 0, -innerLen);
+            ctx.bezierCurveTo(innerSpread * 0.65, -innerLen * 0.88, innerSpread, -innerLen * 0.45, 0, 0);
+            ctx.fillStyle = innerCol + (bloom > 0.25 ? '99' : '55');
+            ctx.strokeStyle = innerCol;
+            ctx.lineWidth = 1.3;
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          const coreR = maxRadius * (0.09 + bloom * 0.14);
+          ctx.shadowBlur = 18;
+          ctx.shadowColor = '#fde047';
+          ctx.fillStyle = coreCol;
+          ctx.beginPath();
+          ctx.arc(0, 0, coreR, 0, Math.PI * 2);
+          ctx.fill();
 
           ctx.restore();
         }
 
-        function renderBotanicalGarden() {
-          fCtx.clearRect(0, 0, fw, fh);
+        function drawButterfly(ctx, bf) {
+          ctx.save();
+          ctx.translate(bf.x, bf.y);
+          const heading = bf.state === 'landed' ? -0.4 : Math.atan2(bf.vy, bf.vx) + Math.PI / 2;
+          ctx.rotate(heading);
+
+          const wingScaleX = bf.state === 'landed'
+            ? 0.65 + Math.sin(bf.flap * 0.25) * 0.25
+            : 0.35 + Math.abs(Math.sin(bf.flap)) * 0.75;
+
+          ctx.shadowBlur = 12;
+          ctx.shadowColor = bf.colors.top;
+
+          [-1, 1].forEach((side) => {
+            ctx.save();
+            ctx.scale(side * wingScaleX, 1);
+
+            ctx.fillStyle = bf.colors.top;
+            ctx.strokeStyle = bf.colors.edge;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(0, -2);
+            ctx.bezierCurveTo(14, -16, 20, -2, 4, 3);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = bf.colors.bottom;
+            ctx.beginPath();
+            ctx.moveTo(0, 2);
+            ctx.bezierCurveTo(14, 4, 12, 16, 2, 10);
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+          });
+
+          ctx.fillStyle = '#1e1b4b';
+          ctx.beginPath();
+          ctx.ellipse(0, 2, 1.8, 8, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.restore();
+        }
+
+        function drawHoneybee(ctx, bee) {
+          ctx.save();
+          ctx.translate(bee.x, bee.y);
+          const heading = bee.state === 'landed' ? -0.35 : Math.atan2(bee.vy, bee.vx);
+          ctx.rotate(heading);
+
+          ctx.shadowBlur = 10;
+          ctx.shadowColor = '#fbbf24';
+
+          const wingFlap = bee.state === 'landed'
+            ? Math.sin(bee.wingPhase * 0.3) * 0.15
+            : Math.sin(bee.wingPhase) * 0.55;
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+
+          ctx.save();
+          ctx.rotate(-0.4 + wingFlap);
+          ctx.beginPath();
+          ctx.ellipse(-1, -6.5, 6, 3.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          ctx.save();
+          ctx.rotate(0.4 - wingFlap);
+          ctx.beginPath();
+          ctx.ellipse(-1, 6.5, 6, 3.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          ctx.fillStyle = '#facc15';
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 8, 5, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = '#1e1b18';
+          ctx.lineWidth = 1.7;
+          ctx.beginPath();
+          ctx.moveTo(-2.2, -4.5); ctx.lineTo(-2.2, 4.5);
+          ctx.moveTo(1.8, -4.6); ctx.lineTo(1.8, 4.6);
+          ctx.stroke();
+
+          ctx.fillStyle = '#1e1b18';
+          ctx.beginPath();
+          ctx.arc(7.5, 0, 2.8, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.restore();
+        }
+
+        function updateCreature(creature, idx, speedBase, isButterfly) {
+          if (isButterfly) creature.flap += 0.24;
+          else creature.wingPhase += 0.65;
+
+          const targetFlower = lotusGarden[creature.targetIdx];
+          const tx = targetFlower.rx * fw;
+          const ty = targetFlower.ry * fh;
+
+          if (!prefersReducedMotion) {
+            if (creature.state === 'flying') {
+              const dx = tx - creature.x;
+              const dy = ty - creature.y;
+              const dist = Math.hypot(dx, dy);
+
+              if (dist < 18 && targetFlower.currentBloom > 0.4) {
+                creature.state = 'landed';
+                creature.timer = 150 + (idx % 4) * 45;
+              } else {
+                const wave = Math.sin((isButterfly ? creature.flap : creature.wingPhase * 0.1) + idx) * 0.55;
+                const angle = Math.atan2(dy, dx) + wave;
+                creature.vx += (Math.cos(angle) * speedBase - creature.vx) * 0.08;
+                creature.vy += (Math.sin(angle) * speedBase - creature.vy) * 0.08;
+                creature.x += creature.vx;
+                creature.y += creature.vy;
+              }
+            } else {
+              creature.x += (tx - creature.x) * 0.14;
+              creature.y += (ty - creature.y) * 0.14;
+              creature.timer--;
+              if (creature.timer <= 0) {
+                creature.state = 'flying';
+                const openIndices = lotusGarden
+                  .map((fl, i) => (fl.currentBloom > 0.35 ? i : -1))
+                  .filter((i) => i !== -1);
+                creature.targetIdx = openIndices.length
+                  ? openIndices[Math.floor(Math.random() * openIndices.length)]
+                  : Math.floor(Math.random() * lotusGarden.length);
+              }
+            }
+          }
+        }
+
+        function renderFlowersAndCreatures() {
+          ctx.clearRect(0, 0, fw, fh);
           const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
           const scrollProgress = Math.min(1, Math.max(0, window.scrollY / docHeight));
 
-          garden.forEach((f) => {
-            const target = computeTargetBloom(scrollProgress, f);
-            f.currentBloom += (target - f.currentBloom) * 0.1;
-            drawBotanicalSpecies(fCtx, f.rx * fw, f.ry * fh, f.size, f.currentBloom, f.type);
+          lotusGarden.forEach((f) => {
+            const target = computeRapidBloom(scrollProgress, f);
+            f.currentBloom += (target - f.currentBloom) * 0.22;
+            drawOriginalGlowingLotus(
+              ctx,
+              f.rx * fw,
+              f.ry * fh,
+              f.size,
+              f.currentBloom,
+              f.outer,
+              f.inner,
+              f.core,
+              f.glow
+            );
           });
 
-          requestAnimationFrame(renderBotanicalGarden);
+          butterflies.forEach((bf, idx) => {
+            updateCreature(bf, idx, 2.2, true);
+            drawButterfly(ctx, bf);
+          });
+
+          bees.forEach((bee, idx) => {
+            updateCreature(bee, idx, 2.6, false);
+            drawHoneybee(ctx, bee);
+          });
+
+          requestAnimationFrame(renderFlowersAndCreatures);
         }
-        renderBotanicalGarden();
+        renderFlowersAndCreatures();
       }
 
-      /* 7. THEME SWITCHER */
-      const themes = {
-        ivory: { red: '#dc2626', magenta: '#e11d74', cyan: '#0891b2', coreHex: 0xdc2626, innerHex: 0x0891b2 },
-        cyber: { red: '#e11d74', magenta: '#7c3aed', cyan: '#06b6d4', coreHex: 0x06b6d4, innerHex: 0xe11d74 },
-        sunlight: { red: '#b91c1c', magenta: '#d97706', cyan: '#0284c7', coreHex: 0xd97706, innerHex: 0xdc2626 }
-      };
-
-      function applyTheme(key) {
-        const t = themes[key] || themes.ivory;
-        const root = document.documentElement;
-        root.style.setProperty('--crimson-red', t.red);
-        root.style.setProperty('--cyber-magenta', t.magenta);
-        root.style.setProperty('--cyber-cyan', t.cyan);
-        if (coreMat) coreMat.color.setHex(t.coreHex);
-        if (innerMat) innerMat.color.setHex(t.innerHex);
-        document.querySelectorAll('.theme-btn').forEach((b) => {
-          b.classList.toggle('active', b.dataset.theme === key);
-        });
+      /* 7. ATMOSPHERE THEME SWITCHER */
+      const themeButtons = document.querySelectorAll('.theme-btn');
+      function applyAtmosphere(mode) {
+        document.body.classList.remove('theme-lagoon', 'theme-ballroom');
+        if (mode === 'lagoon') {
+          document.body.classList.add('theme-lagoon');
+          if (coreMat) coreMat.color.setHex(0x38bdf8);
+          if (innerMat) innerMat.color.setHex(0xfbbf24);
+        } else if (mode === 'ballroom') {
+          document.body.classList.add('theme-ballroom');
+          if (coreMat) coreMat.color.setHex(0xf472b6);
+          if (innerMat) innerMat.color.setHex(0xfbbf24);
+        } else {
+          if (coreMat) coreMat.color.setHex(0xfb7185);
+          if (innerMat) innerMat.color.setHex(0x38bdf8);
+        }
+        themeButtons.forEach((btn) => btn.classList.toggle('active', btn.dataset.theme === mode));
       }
 
-      document.querySelectorAll('.theme-btn').forEach((btn) => {
-        btn.addEventListener('click', () => applyTheme(btn.dataset.theme));
+      themeButtons.forEach((btn) => {
+        btn.addEventListener('click', () => applyAtmosphere(btn.dataset.theme));
       });
 
       /* 8. GSAP SCROLL REVEAL */
