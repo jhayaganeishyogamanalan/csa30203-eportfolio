@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Jhayaganeish A/L Yogamanalan — CSA30203 Special Topics in Computer Network Security E-Portfolio" />
-  <title>JHAYAGANEISH // CSA30203 Botanical Cyber E-Portfolio (v4)</title>
+  <title>JHAYAGANEISH // CSA30203 Network Security E-Portfolio</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,23 +17,22 @@
 
   <style>
     :root {
-      /* Eye-Pleasing Warm Alabaster, Champagne Beige & Cyberpunk-Hinted Palette */
-      --bg-alabaster: #fcfbf7;
-      --bg-beige: #f3ece0;
-      --bg-sand: #ebe1d1;
-      --card-surface: rgba(255, 255, 255, 0.92);
+      /* Rich Warm White, Beige & Cyberpunk-Hinted Gradient Palette */
+      --bg-white: #ffffff;
+      --bg-beige: #f6efe2;
+      --bg-champagne: #fdf6e7;
+      --glass-bg: rgba(255, 253, 248, 0.84);
 
-      --crimson-primary: #be123c;
-      --crimson-vivid: #e11d48;
-      --cyber-cyan: #0284c7;
-      --cyber-violet: #6d28d9;
-      --amber-gold: #b45309;
-      --gold-accent: #eab308;
+      --crimson-red: #dc2626;
+      --cyber-magenta: #e11d74;
+      --cyber-cyan: #0891b2;
+      --cyber-violet: #7c3aed;
+      --warm-gold: #d97706;
 
-      --text-ink: #0f172a;
-      --text-body: #1e293b;
-      --text-muted: #475569;
-      --border-card: rgba(190, 18, 60, 0.18);
+      --text-main: #111827;
+      --text-body: #334155;
+      --text-muted: #64748b;
+      --border-subtle: rgba(220, 38, 38, 0.2);
 
       --font-display: 'Orbitron', sans-serif;
       --font-body: 'Space Grotesk', sans-serif;
@@ -43,21 +42,21 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     html {
-      background-color: var(--bg-alabaster);
-      color: var(--text-ink);
+      background-color: var(--bg-champagne);
+      color: var(--text-main);
       font-family: var(--font-body);
       overflow-x: hidden;
     }
 
     body {
-      /* Multi-stop Warm Alabaster & Champagne Beige with Subtle Cyber Cyan, Rose & Amber Iridescence */
+      /* Layered White, Warm Beige, Soft Gold & Subtle Cyberpunk Cyan/Magenta/Violet Iridescent Mesh */
       background:
-        radial-gradient(circle at 12% 10%, rgba(254, 240, 138, 0.48) 0%, transparent 38%),
-        radial-gradient(circle at 88% 14%, rgba(125, 211, 252, 0.34) 0%, transparent 40%),
-        radial-gradient(circle at 85% 46%, rgba(253, 164, 175, 0.28) 0%, transparent 42%),
-        radial-gradient(circle at 14% 68%, rgba(196, 181, 253, 0.28) 0%, transparent 44%),
-        radial-gradient(circle at 65% 92%, rgba(253, 230, 138, 0.42) 0%, transparent 46%),
-        linear-gradient(165deg, #fcfbf7 0%, #f5efe4 35%, #ede4d5 70%, #faf6ee 100%);
+        radial-gradient(circle at 14% 12%, rgba(254, 240, 138, 0.52) 0%, transparent 40%),
+        radial-gradient(circle at 86% 16%, rgba(165, 243, 252, 0.36) 0%, transparent 42%),
+        radial-gradient(circle at 82% 48%, rgba(251, 207, 232, 0.38) 0%, transparent 45%),
+        radial-gradient(circle at 16% 68%, rgba(221, 214, 254, 0.36) 0%, transparent 46%),
+        radial-gradient(circle at 55% 90%, rgba(254, 215, 170, 0.44) 0%, transparent 48%),
+        linear-gradient(160deg, #ffffff 0%, #fbf5e8 32%, #f4ebe0 66%, #fcf7ec 100%);
       min-height: 100vh;
       overflow-x: hidden;
       cursor: none;
@@ -77,20 +76,20 @@
       }
     }
 
-    /* Subtle Architectural Cyber Grid */
+    /* Subtle Tech Micro-Grid Overlay on Warm Beige/White */
     .cyber-mesh-grid {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
       background-image:
-        linear-gradient(to right, rgba(190, 18, 60, 0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(2, 132, 199, 0.035) 1px, transparent 1px);
-      background-size: 56px 56px;
-      mask-image: radial-gradient(ellipse at center, black 40%, transparent 90%);
+        linear-gradient(to right, rgba(220, 38, 38, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(8, 145, 178, 0.035) 1px, transparent 1px);
+      background-size: 58px 58px;
+      mask-image: radial-gradient(ellipse at center, black 35%, transparent 88%);
     }
 
-    /* Self-Spinning 3D TorusKnot Loop Canvas */
+    /* Full-Viewport Three.js Self-Spinning 3D Loop Canvas */
     #webgl-canvas {
       position: fixed;
       inset: 0;
@@ -98,7 +97,7 @@
       pointer-events: none;
     }
 
-    /* Drifting Botanical Petals Canvas */
+    /* Falling Floral Petals Canvas */
     #leaves-canvas {
       position: fixed;
       inset: 0;
@@ -106,11 +105,11 @@
       pointer-events: none;
     }
 
-    /* 16-Flower Scroll-Blooming Botanical Garden Canvas */
+    /* Multi-Species Scroll-Blooming Botanical Garden Canvas */
     #flowers-canvas {
       position: fixed;
       inset: 0;
-      z-index: 6;
+      z-index: 5;
       pointer-events: none;
     }
 
@@ -120,15 +119,15 @@
       border-radius: 50%;
       pointer-events: none;
       z-index: 890;
-      border: 1.5px solid var(--crimson-primary);
-      box-shadow: 0 0 14px rgba(190, 18, 60, 0.25), inset 0 0 12px rgba(2, 132, 199, 0.22);
+      border: 1.5px solid var(--crimson-red);
+      box-shadow: 0 0 14px rgba(225, 29, 116, 0.3), inset 0 0 12px rgba(8, 145, 178, 0.25);
       transform: translate(-50%, -50%) scale(0);
-      animation: rippleExpand 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: rippleExpand 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     @keyframes rippleExpand {
       0% { width: 14px; height: 14px; opacity: 0.9; transform: translate(-50%, -50%) scale(0.2); }
-      100% { width: 250px; height: 250px; opacity: 0; transform: translate(-50%, -50%) scale(1); }
+      100% { width: 260px; height: 260px; opacity: 0; transform: translate(-50%, -50%) scale(1); }
     }
 
     /* Custom Cursor */
@@ -145,14 +144,14 @@
     .cursor-dot {
       width: 7px;
       height: 7px;
-      background: var(--crimson-primary);
-      box-shadow: 0 0 10px rgba(190, 18, 60, 0.6);
+      background: var(--crimson-red);
+      box-shadow: 0 0 10px rgba(220, 38, 38, 0.65);
     }
 
     .cursor-ring {
       width: 38px;
       height: 38px;
-      border: 1.5px solid var(--crimson-primary);
+      border: 1.5px solid var(--crimson-red);
       background: rgba(254, 240, 138, 0.16);
       transition: width 0.22s ease, height 0.22s ease, border-color 0.22s ease, background 0.22s ease;
     }
@@ -161,10 +160,10 @@
       width: 56px;
       height: 56px;
       border-color: var(--cyber-cyan);
-      background: rgba(2, 132, 199, 0.1);
+      background: rgba(8, 145, 178, 0.1);
     }
 
-    /* Top Frosted Alabaster-Beige HUD Navigation */
+    /* Top Frosted White-Beige HUD Navigation */
     header.hud-nav {
       position: fixed;
       top: 0;
@@ -176,11 +175,11 @@
       justify-content: space-between;
       align-items: center;
       gap: 0.75rem;
-      background: rgba(252, 251, 247, 0.9);
+      background: rgba(255, 252, 245, 0.86);
       backdrop-filter: blur(18px);
-      border-bottom: 2px solid transparent;
-      border-image: linear-gradient(90deg, var(--crimson-primary), var(--gold-accent), var(--cyber-cyan), var(--cyber-violet)) 1;
-      box-shadow: 0 4px 22px rgba(15, 23, 42, 0.06);
+      border-bottom: 1.5px solid transparent;
+      border-image: linear-gradient(90deg, var(--crimson-red), var(--warm-gold), var(--cyber-magenta), var(--cyber-cyan)) 1;
+      box-shadow: 0 4px 22px rgba(17, 24, 39, 0.05);
     }
 
     .brand-logo {
@@ -188,7 +187,7 @@
       font-weight: 900;
       font-size: 0.94rem;
       letter-spacing: 2px;
-      color: var(--text-ink);
+      color: var(--text-main);
       text-decoration: none;
       display: flex;
       align-items: center;
@@ -196,7 +195,7 @@
       white-space: nowrap;
     }
 
-    .brand-logo span { color: var(--crimson-primary); }
+    .brand-logo span { color: var(--crimson-red); }
 
     .nav-links {
       display: flex;
@@ -217,7 +216,7 @@
     }
 
     .nav-links a:hover, .nav-links a.active {
-      color: var(--crimson-primary);
+      color: var(--crimson-red);
     }
 
     /* Theme Switcher */
@@ -225,8 +224,8 @@
       display: flex;
       align-items: center;
       gap: 0.3rem;
-      background: var(--bg-sand);
-      border: 1px solid rgba(190, 18, 60, 0.25);
+      background: rgba(246, 239, 226, 0.9);
+      border: 1px solid rgba(220, 38, 38, 0.25);
       padding: 0.22rem;
       border-radius: 999px;
     }
@@ -246,7 +245,7 @@
     }
 
     .theme-btn.active {
-      background: linear-gradient(90deg, var(--crimson-primary), var(--crimson-vivid));
+      background: linear-gradient(90deg, var(--crimson-red), var(--cyber-magenta));
       color: #ffffff;
     }
 
@@ -256,10 +255,10 @@
       gap: 0.5rem;
       font-family: var(--font-mono);
       font-size: 0.71rem;
-      font-weight: 700;
-      color: var(--crimson-primary);
-      background: rgba(190, 18, 60, 0.08);
-      border: 1px solid rgba(190, 18, 60, 0.25);
+      font-weight: 600;
+      color: var(--crimson-red);
+      background: rgba(220, 38, 38, 0.08);
+      border: 1px solid rgba(220, 38, 38, 0.25);
       padding: 0.28rem 0.65rem;
       border-radius: 6px;
       white-space: nowrap;
@@ -269,8 +268,8 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--crimson-primary);
-      box-shadow: 0 0 8px var(--crimson-primary);
+      background: var(--crimson-red);
+      box-shadow: 0 0 8px var(--crimson-red);
       animation: pulse 1.8s infinite;
     }
 
@@ -282,8 +281,8 @@
     .mobile-menu-btn {
       display: none;
       background: transparent;
-      border: 1px solid var(--crimson-primary);
-      color: var(--crimson-primary);
+      border: 1px solid var(--crimson-red);
+      color: var(--crimson-red);
       font-family: var(--font-mono);
       font-weight: 700;
       padding: 0.32rem 0.6rem;
@@ -299,41 +298,42 @@
         left: 0;
         width: 100%;
         flex-direction: column;
-        background: rgba(252, 251, 247, 0.98);
+        background: rgba(255, 253, 248, 0.98);
         padding: 1.5rem;
-        border-bottom: 1.5px solid var(--crimson-primary);
+        border-bottom: 1.5px solid var(--crimson-red);
       }
       .nav-links.open { display: flex; }
       .mobile-menu-btn { display: inline-block; }
     }
 
     main { position: relative; z-index: 10; }
-    section { padding: 5.5rem 8% 3.5rem; max-width: 1120px; margin: 0 auto; scroll-margin-top: 72px; }
+    section { padding: 5.5rem 7% 3.5rem; max-width: 1160px; margin: 0 auto; scroll-margin-top: 72px; }
 
-    /* Iridescent Section Divider */
+    /* Iridescent Red-Gold-Cyan Section Divider */
     .zen-stream-divider {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
       height: 32px;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 0.9rem;
-      padding: 0 8%;
+      padding: 0 7%;
     }
 
     .divider-line {
       flex: 1;
       height: 1.5px;
-      background: linear-gradient(90deg, transparent, rgba(190, 18, 60, 0.38), rgba(234, 179, 8, 0.48), rgba(2, 132, 199, 0.38), transparent);
+      background: linear-gradient(90deg, transparent, rgba(220, 38, 38, 0.4), rgba(217, 119, 6, 0.45), rgba(8, 145, 178, 0.4), transparent);
     }
 
     .divider-diamond {
       width: 9px;
       height: 9px;
-      background: linear-gradient(135deg, var(--crimson-primary), var(--cyber-cyan));
+      background: linear-gradient(135deg, var(--crimson-red), var(--cyber-magenta));
       transform: rotate(45deg);
+      box-shadow: 0 0 10px rgba(225, 29, 116, 0.4);
     }
 
     .section-header-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.8rem; }
@@ -343,7 +343,7 @@
       font-family: var(--font-mono);
       font-size: 0.78rem;
       font-weight: 700;
-      color: var(--crimson-primary);
+      color: var(--crimson-red);
       letter-spacing: 2.6px;
       text-transform: uppercase;
       margin-bottom: 0.35rem;
@@ -355,7 +355,7 @@
       font-size: clamp(1.45rem, 3vw, 2.25rem);
       font-weight: 800;
       letter-spacing: 1px;
-      color: var(--text-ink);
+      color: var(--text-main);
     }
 
     /* HERO SECTION */
@@ -374,14 +374,14 @@
       font-family: var(--font-mono);
       font-size: 0.75rem;
       font-weight: 700;
-      color: var(--crimson-primary);
-      border: 1px solid rgba(190, 18, 60, 0.32);
-      background: linear-gradient(90deg, #ffffff, #fef9c3, #e0f2fe);
+      color: var(--crimson-red);
+      border: 1px solid rgba(220, 38, 38, 0.32);
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.9), rgba(254, 240, 138, 0.65), rgba(224, 242, 254, 0.65));
       padding: 0.45rem 1rem;
       border-radius: 999px;
       margin-bottom: 1.2rem;
       letter-spacing: 1.4px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      backdrop-filter: blur(8px);
     }
 
     .hero-name {
@@ -389,8 +389,8 @@
       font-size: clamp(2.2rem, 5.4vw, 4.5rem);
       font-weight: 900;
       letter-spacing: 3px;
-      color: var(--text-ink);
-      text-shadow: 0 4px 24px rgba(254, 240, 138, 0.9), 0 0 18px rgba(125, 211, 252, 0.4);
+      color: var(--text-main);
+      text-shadow: 0 4px 28px rgba(254, 240, 138, 0.9), 0 0 18px rgba(165, 243, 252, 0.45);
       margin-bottom: 0.5rem;
     }
 
@@ -398,7 +398,7 @@
       font-family: var(--font-display);
       font-size: clamp(1rem, 2vw, 1.5rem);
       font-weight: 700;
-      background: linear-gradient(90deg, var(--crimson-primary), var(--cyber-violet), var(--cyber-cyan));
+      background: linear-gradient(90deg, var(--crimson-red), var(--cyber-magenta), var(--cyber-cyan));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       letter-spacing: 1.6px;
@@ -411,12 +411,12 @@
       max-width: 620px;
       margin-bottom: 2rem;
       line-height: 1.78;
-      background: rgba(255, 255, 255, 0.88);
-      padding: 1rem 1.25rem;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(246, 239, 226, 0.82));
+      padding: 0.95rem 1.2rem;
       border-radius: 10px;
-      border-left: 4px solid var(--crimson-primary);
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
-      backdrop-filter: blur(12px);
+      border-left: 3.5px solid var(--crimson-red);
+      box-shadow: 0 8px 24px rgba(17, 24, 39, 0.04);
+      backdrop-filter: blur(10px);
     }
 
     .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
@@ -434,47 +434,47 @@
       text-transform: uppercase;
       text-decoration: none;
       color: #ffffff;
-      background: linear-gradient(90deg, var(--crimson-primary), var(--crimson-vivid));
+      background: linear-gradient(90deg, var(--crimson-red), var(--cyber-magenta));
       border: none;
       clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
       cursor: pointer;
       transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.25s ease;
-      box-shadow: 0 8px 24px rgba(190, 18, 60, 0.26);
+      box-shadow: 0 8px 24px rgba(220, 38, 38, 0.28);
     }
 
     .btn-cyber:hover {
       filter: brightness(1.08);
-      box-shadow: 0 10px 30px rgba(190, 18, 60, 0.38);
+      box-shadow: 0 10px 30px rgba(225, 29, 116, 0.4);
     }
 
     .btn-cyber-outline {
-      background: #ffffff;
-      color: var(--text-ink);
-      border: 1.5px solid var(--crimson-primary);
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      background: linear-gradient(135deg, #ffffff, #fef9c3);
+      color: var(--text-main);
+      border: 1.5px solid var(--crimson-red);
+      box-shadow: none;
     }
 
     .btn-cyber-outline:hover {
-      background: #fef9c3;
-      color: var(--crimson-primary);
+      background: linear-gradient(135deg, #fef9c3, #e0f2fe);
+      color: var(--crimson-red);
     }
 
-    /* CRISP HIGH-CONTRAST GLASS PANELS */
+    /* WARM WHITE-BEIGE IRIDESCENT GLASS PANELS */
     .cyber-panel {
       position: relative;
-      background: var(--card-surface);
-      border: 1px solid var(--border-card);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(246, 239, 226, 0.85), rgba(240, 249, 255, 0.82));
+      border: 1px solid rgba(220, 38, 38, 0.18);
       border-top: 3px solid transparent;
-      border-image: linear-gradient(90deg, var(--crimson-primary), var(--gold-accent), var(--cyber-cyan)) 1;
+      border-image: linear-gradient(90deg, var(--crimson-red), var(--warm-gold), var(--cyber-magenta), var(--cyber-cyan)) 1;
       padding: 2rem;
       backdrop-filter: blur(16px);
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 14px 36px rgba(17, 24, 39, 0.06);
     }
 
     .cyber-panel h3 {
       font-family: var(--font-display);
       font-size: 1.05rem;
-      color: var(--crimson-primary);
+      color: var(--crimson-red);
       margin: 1.4rem 0 0.6rem;
       letter-spacing: 0.8px;
     }
@@ -490,19 +490,19 @@
 
     .cyber-panel ul { padding-left: 1.4rem; margin-bottom: 1rem; }
 
-    .highlight-red { color: var(--crimson-primary); font-weight: 700; }
-    .highlight-gold { color: var(--amber-gold); font-weight: 700; }
+    .highlight-red { color: var(--crimson-red); font-weight: 700; }
+    .highlight-gold { color: #b45309; font-weight: 700; }
     .highlight-cyan { color: var(--cyber-cyan); font-weight: 700; }
 
     .about-layout { display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 2rem; align-items: start; }
     @media (max-width: 900px) { .about-layout { grid-template-columns: 1fr; } }
 
     .holo-identity-panel {
-      background: linear-gradient(165deg, #ffffff 0%, #f5efe4 65%, #f0f9ff 100%);
-      border: 1.5px solid rgba(190, 18, 60, 0.25);
+      background: linear-gradient(165deg, #ffffff 0%, #f6efe2 55%, #f5f3ff 100%);
+      border: 1.5px solid rgba(220, 38, 38, 0.28);
       padding: 1.8rem;
       clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
-      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 12px 32px rgba(17, 24, 39, 0.06);
     }
 
     .holo-identity-panel::before {
@@ -510,7 +510,7 @@
       font-family: var(--font-mono);
       font-size: 0.72rem;
       font-weight: 700;
-      color: var(--crimson-primary);
+      color: var(--crimson-red);
       display: block;
       margin-bottom: 1rem;
       letter-spacing: 2px;
@@ -521,67 +521,67 @@
       justify-content: space-between;
       gap: 1rem;
       padding: 0.7rem 0;
-      border-bottom: 1px solid rgba(190, 18, 60, 0.12);
+      border-bottom: 1px solid rgba(220, 38, 38, 0.12);
       font-family: var(--font-mono);
       font-size: 0.8rem;
     }
     .telemetry-row span:first-child { color: var(--text-muted); }
-    .telemetry-row span:last-child { color: var(--text-ink); font-weight: 600; text-align: right; }
+    .telemetry-row span:last-child { color: var(--text-main); font-weight: 600; text-align: right; }
 
     /* TABLES */
     .table-scroll {
       width: 100%;
       overflow-x: auto;
-      border: 1.5px solid rgba(190, 18, 60, 0.22);
+      border: 1.5px solid rgba(220, 38, 38, 0.25);
       border-radius: 12px;
-      background: var(--card-surface);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(16px);
-      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 12px 32px rgba(17, 24, 39, 0.05);
     }
 
     table { width: 100%; border-collapse: collapse; min-width: 760px; font-size: 0.9rem; }
-    th, td { border: 1px solid rgba(190, 18, 60, 0.12); padding: 0.95rem 1rem; text-align: left; vertical-align: top; line-height: 1.65; }
+    th, td { border: 1px solid rgba(220, 38, 38, 0.12); padding: 0.95rem 1rem; text-align: left; vertical-align: top; line-height: 1.65; }
     th {
-      background: linear-gradient(90deg, #fef9c3, #ffe4e6, #e0f2fe);
-      color: var(--crimson-primary);
+      background: linear-gradient(90deg, #fef9c3, #fce7f3, #e0f2fe);
+      color: var(--crimson-red);
       font-family: var(--font-display);
       font-size: 0.82rem;
       letter-spacing: 1px;
     }
     td { color: var(--text-body); }
-    tr:nth-child(even) td { background: rgba(245, 239, 228, 0.55); }
+    tr:nth-child(even) td { background: rgba(246, 239, 226, 0.55); }
 
     .badge { display: inline-block; padding: 0.22rem 0.6rem; border-radius: 4px; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; }
     .gap-min { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
     .gap-mod { background: #fef9c3; color: #a16207; border: 1px solid #fde047; }
-    .gap-maj { background: #ffe4e6; color: #be123c; border: 1px solid #fda4af; }
+    .gap-maj { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
 
     .dual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
 
     /* INTERACTIVE TERMINAL */
     .terminal-shell {
       background: #ffffff;
-      border: 1.5px solid var(--crimson-primary);
+      border: 1.5px solid var(--crimson-red);
       border-radius: 10px;
       overflow: hidden;
-      box-shadow: 0 10px 28px rgba(190, 18, 60, 0.08);
+      box-shadow: 0 10px 28px rgba(220, 38, 38, 0.1);
       margin-top: 1.6rem;
     }
 
     .terminal-header {
-      background: linear-gradient(90deg, #fef9c3, #ffe4e6, #e0f2fe);
+      background: linear-gradient(90deg, #fef9c3, #fce7f3, #e0f2fe);
       padding: 0.65rem 1.1rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid rgba(190, 18, 60, 0.2);
+      border-bottom: 1px solid rgba(220, 38, 38, 0.2);
     }
     .term-dots { display: flex; gap: 0.45rem; }
     .term-dots span { width: 11px; height: 11px; border-radius: 50%; }
-    .term-dots span:nth-child(1) { background: #be123c; }
+    .term-dots span:nth-child(1) { background: #dc2626; }
     .term-dots span:nth-child(2) { background: #eab308; }
-    .term-dots span:nth-child(3) { background: #0284c7; }
-    .term-title { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; color: var(--text-ink); }
+    .term-dots span:nth-child(3) { background: #0891b2; }
+    .term-title { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; color: var(--text-main); }
 
     .terminal-body {
       padding: 1rem 1.2rem;
@@ -593,19 +593,19 @@
       line-height: 1.65;
     }
     .term-line { margin-bottom: 0.4rem; }
-    .term-cmd { color: var(--crimson-primary); font-weight: 700; }
-    .term-success { color: var(--cyber-cyan); font-weight: 700; }
+    .term-cmd { color: var(--crimson-red); font-weight: 700; }
+    .term-success { color: #0891b2; font-weight: 700; }
 
     .terminal-input-row {
       display: flex;
       align-items: center;
       padding: 0.7rem 1.2rem;
-      background: #f5efe4;
-      border-top: 1px solid rgba(190, 18, 60, 0.15);
+      background: #fbf5e8;
+      border-top: 1px solid rgba(220, 38, 38, 0.15);
       gap: 0.6rem;
     }
-    .term-prompt { font-family: var(--font-mono); font-size: 0.84rem; font-weight: 700; color: var(--crimson-primary); white-space: nowrap; }
-    #terminal-input { flex: 1; background: transparent; border: none; outline: none; color: var(--text-ink); font-family: var(--font-mono); font-size: 0.84rem; }
+    .term-prompt { font-family: var(--font-mono); font-size: 0.84rem; font-weight: 700; color: var(--crimson-red); white-space: nowrap; }
+    #terminal-input { flex: 1; background: transparent; border: none; outline: none; color: var(--text-main); font-family: var(--font-mono); font-size: 0.84rem; }
 
     .quick-cmds { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.8rem; }
     .quick-cmd-btn {
@@ -613,60 +613,60 @@
       font-size: 0.72rem;
       font-weight: 600;
       background: #ffffff;
-      border: 1px solid var(--crimson-primary);
-      color: var(--crimson-primary);
+      border: 1px solid var(--crimson-red);
+      color: var(--crimson-red);
       padding: 0.28rem 0.65rem;
       border-radius: 4px;
       cursor: pointer;
     }
-    .quick-cmd-btn:hover { background: var(--crimson-primary); color: #ffffff; }
+    .quick-cmd-btn:hover { background: linear-gradient(90deg, var(--crimson-red), var(--cyber-magenta)); color: #ffffff; }
 
     /* REFLECTION CARDS */
     .reflection-list { display: flex; flex-direction: column; gap: 1.25rem; }
     .reflection-item {
-      background: var(--card-surface);
-      border-left: 4px solid var(--crimson-primary);
-      border-top: 1px solid rgba(190, 18, 60, 0.15);
-      border-right: 1px solid rgba(190, 18, 60, 0.15);
-      border-bottom: 1px solid rgba(190, 18, 60, 0.15);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(246, 239, 226, 0.85));
+      border-left: 4px solid var(--crimson-red);
+      border-top: 1px solid rgba(220, 38, 38, 0.15);
+      border-right: 1px solid rgba(220, 38, 38, 0.15);
+      border-bottom: 1px solid rgba(220, 38, 38, 0.15);
       padding: 1.4rem 1.6rem;
       backdrop-filter: blur(14px);
       border-radius: 0 10px 10px 0;
     }
     .reflection-item:nth-child(2) { border-left-color: var(--cyber-cyan); }
-    .reflection-item:nth-child(3) { border-left-color: var(--crimson-vivid); }
-    .reflection-item:nth-child(4) { border-left-color: var(--gold-accent); }
+    .reflection-item:nth-child(3) { border-left-color: var(--cyber-magenta); }
+    .reflection-item:nth-child(4) { border-left-color: var(--warm-gold); }
     .reflection-item:nth-child(5) { border-left-color: var(--cyber-violet); }
-    .reflection-item h3 { font-family: var(--font-display); font-size: 0.98rem; color: var(--crimson-primary); margin-bottom: 0.5rem; }
+    .reflection-item h3 { font-family: var(--font-display); font-size: 0.98rem; color: var(--crimson-red); margin-bottom: 0.5rem; }
     .reflection-item p { color: var(--text-body); font-size: 0.96rem; line-height: 1.75; }
 
     /* EVIDENCE GRID */
     .evidence-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.4rem; margin: 1rem 0 2rem; }
     .evidence-card {
-      background: var(--card-surface);
-      border: 1.5px solid rgba(190, 18, 60, 0.2);
+      background: linear-gradient(155deg, #ffffff 0%, #f6efe2 75%, #f0f9ff 100%);
+      border: 1.5px solid rgba(220, 38, 38, 0.22);
       padding: 1.35rem;
       clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 10px 25px rgba(17, 24, 39, 0.05);
       transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
     }
     .evidence-card:hover {
       transform: translateY(-4px);
-      border-color: var(--crimson-primary);
-      box-shadow: 0 14px 32px rgba(190, 18, 60, 0.12);
+      border-color: var(--cyber-magenta);
+      box-shadow: 0 14px 32px rgba(225, 29, 116, 0.15);
     }
-    .evidence-card img { width: 100%; height: 175px; object-fit: cover; border-radius: 4px; border: 1px solid rgba(190, 18, 60, 0.2); margin-bottom: 0.85rem; background: #f5efe4; }
-    .evidence-tag { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; color: var(--crimson-primary); letter-spacing: 1.2px; text-transform: uppercase; display: block; margin-bottom: 0.3rem; }
-    .evidence-card h4 { font-family: var(--font-display); font-size: 1rem; color: var(--text-ink); margin-bottom: 0.45rem; }
+    .evidence-card img { width: 100%; height: 175px; object-fit: cover; border-radius: 4px; border: 1px solid rgba(220, 38, 38, 0.2); margin-bottom: 0.85rem; background: #f6efe2; }
+    .evidence-tag { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; color: var(--crimson-red); letter-spacing: 1.2px; text-transform: uppercase; display: block; margin-bottom: 0.3rem; }
+    .evidence-card h4 { font-family: var(--font-display); font-size: 1rem; color: var(--text-main); margin-bottom: 0.45rem; }
     .evidence-card p { font-size: 0.9rem; color: var(--text-body); line-height: 1.6; }
 
-    .sub-heading-h { font-family: var(--font-display); font-size: 1.12rem; color: var(--crimson-primary); margin: 2rem 0 0.75rem; letter-spacing: 1px; }
+    .sub-heading-h { font-family: var(--font-display); font-size: 1.12rem; color: var(--crimson-red); margin: 2rem 0 0.75rem; letter-spacing: 1px; }
 
     footer {
       text-align: center;
       padding: 2.5rem 5%;
-      border-top: 1.5px solid rgba(190, 18, 60, 0.2);
-      background: #fcfbf7;
+      border-top: 1.5px solid rgba(220, 38, 38, 0.2);
+      background: linear-gradient(90deg, #ffffff, #f6efe2, #ffffff);
       font-family: var(--font-mono);
       font-size: 0.78rem;
       color: var(--text-muted);
@@ -678,13 +678,13 @@
 <body>
   <div class="cyber-mesh-grid" aria-hidden="true"></div>
 
-  <!-- Self-Spinning 3D TorusKnot Loop -->
+  <!-- Self-Spinning 3D TorusKnot Infinity Loop -->
   <canvas id="webgl-canvas" aria-hidden="true"></canvas>
 
-  <!-- Drifting Petals Canvas -->
+  <!-- Falling Floral Petals Canvas -->
   <canvas id="leaves-canvas" aria-hidden="true"></canvas>
 
-  <!-- 16-Flower Rapid Scroll-Blooming Botanical Garden Canvas -->
+  <!-- 10-Species Scroll-Blooming Botanical Garden Canvas (Sunflower, Rose, Tulip, Lily, Bougainvillea, Lotus, Orchid, Sakura, Hibiscus, Dahlia) -->
   <canvas id="flowers-canvas" aria-hidden="true"></canvas>
 
   <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
@@ -743,8 +743,8 @@
     <section id="sec-a" class="reveal-section">
       <div class="section-header-row">
         <svg class="zen-emblem-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
-          <circle cx="30" cy="30" r="24" stroke="#be123c" stroke-width="2.2" stroke-dasharray="110 18" />
-          <polygon points="30,14 44,22 44,38 30,46 16,38 16,22" stroke="#0284c7" stroke-width="2" />
+          <circle cx="30" cy="30" r="24" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="110 18" />
+          <polygon points="30,14 44,22 44,38 30,46 16,38 16,22" stroke="#0891b2" stroke-width="2" />
         </svg>
         <div>
           <span class="section-kicker">SECTION A // PROFILE &amp; DIRECTION</span>
@@ -806,7 +806,7 @@
           </div>
           <div class="telemetry-row" style="border-bottom:none;">
             <span>SECTOR FOCUS</span>
-            <span style="color:var(--crimson-primary);">FinTech &amp; Connected Systems</span>
+            <span style="color:var(--crimson-red);">FinTech &amp; Connected Systems</span>
           </div>
 
           <div class="terminal-shell">
@@ -816,7 +816,7 @@
             </div>
             <div class="terminal-body" id="terminal-output" aria-live="polite">
               <div class="term-line term-success">JHAYA//OS Botanical Cyber Shell Ready.</div>
-              <div class="term-line">Scroll gently to watch 16 Sunflowers, Roses, Tulips, Lilies &amp; Bougainvillea bloom.</div>
+              <div class="term-line">Scroll down &amp; up to watch Sunflowers, Roses, Tulips, Lilies &amp; Bougainvillea bloom.</div>
             </div>
             <div class="terminal-input-row">
               <span class="term-prompt">$</span>
@@ -844,8 +844,8 @@
     <section id="sec-b" class="reveal-section">
       <div class="section-header-row">
         <svg class="zen-emblem-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
-          <circle cx="30" cy="30" r="24" stroke="#b45309" stroke-width="2.2" stroke-dasharray="105 20" />
-          <path d="M18 38 L30 20 L42 38 Z" stroke="#be123c" stroke-width="2" />
+          <circle cx="30" cy="30" r="24" stroke="#d97706" stroke-width="2.2" stroke-dasharray="105 20" />
+          <path d="M18 38 L30 20 L42 38 Z" stroke="#dc2626" stroke-width="2" />
         </svg>
         <div>
           <span class="section-kicker">SECTION B // PATHWAY ANALYSIS</span>
@@ -919,8 +919,8 @@
     <section id="sec-c" class="reveal-section">
       <div class="section-header-row">
         <svg class="zen-emblem-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
-          <circle cx="30" cy="30" r="24" stroke="#be123c" stroke-width="2.2" />
-          <circle cx="30" cy="30" r="10" stroke="#0284c7" stroke-width="2" />
+          <circle cx="30" cy="30" r="24" stroke="#e11d74" stroke-width="2.2" />
+          <circle cx="30" cy="30" r="10" stroke="#0891b2" stroke-width="2" />
         </svg>
         <div>
           <span class="section-kicker">SECTION C // ROLE DEEP DIVE</span>
@@ -962,8 +962,8 @@
     <section id="sec-d" class="reveal-section">
       <div class="section-header-row">
         <svg class="zen-emblem-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
-          <circle cx="30" cy="30" r="24" stroke="#0284c7" stroke-width="2.2" />
-          <path d="M20 40 L30 18 L40 40" stroke="#be123c" stroke-width="2" />
+          <circle cx="30" cy="30" r="24" stroke="#0891b2" stroke-width="2.2" />
+          <path d="M20 40 L30 18 L40 40" stroke="#dc2626" stroke-width="2" />
         </svg>
         <div>
           <span class="section-kicker">SECTION D // FUTURE HORIZON</span>
@@ -1009,8 +1009,8 @@
     <section id="sec-e" class="reveal-section">
       <div class="section-header-row">
         <svg class="zen-emblem-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
-          <circle cx="30" cy="30" r="24" stroke="#be123c" stroke-width="2.2" />
-          <rect x="20" y="20" width="20" height="20" stroke="#6d28d9" stroke-width="2" />
+          <circle cx="30" cy="30" r="24" stroke="#dc2626" stroke-width="2.2" />
+          <rect x="20" y="20" width="20" height="20" stroke="#7c3aed" stroke-width="2" />
         </svg>
         <div>
           <span class="section-kicker">SECTION E // READINESS AUDIT</span>
@@ -1091,8 +1091,8 @@
     <section id="sec-f" class="reveal-section">
       <div class="section-header-row">
         <svg class="zen-emblem-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
-          <circle cx="30" cy="30" r="24" stroke="#b45309" stroke-width="2.2" />
-          <circle cx="30" cy="30" r="12" stroke="#be123c" stroke-width="2" />
+          <circle cx="30" cy="30" r="24" stroke="#d97706" stroke-width="2.2" />
+          <circle cx="30" cy="30" r="12" stroke="#dc2626" stroke-width="2" />
         </svg>
         <div>
           <span class="section-kicker">SECTION F // ACTION ROADMAP</span>
@@ -1160,8 +1160,8 @@
     <section id="sec-g" class="reveal-section">
       <div class="section-header-row">
         <svg class="zen-emblem-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
-          <circle cx="30" cy="30" r="24" stroke="#be123c" stroke-width="2.2" />
-          <ellipse cx="30" cy="30" rx="14" ry="8" stroke="#b45309" stroke-width="2" />
+          <circle cx="30" cy="30" r="24" stroke="#e11d74" stroke-width="2.2" />
+          <ellipse cx="30" cy="30" rx="14" ry="8" stroke="#d97706" stroke-width="2" />
         </svg>
         <div>
           <span class="section-kicker">SECTION G // SELF-REFLECTION</span>
@@ -1217,8 +1217,8 @@
     <section id="sec-h" class="reveal-section">
       <div class="section-header-row">
         <svg class="zen-emblem-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
-          <circle cx="30" cy="30" r="24" stroke="#0284c7" stroke-width="2.2" />
-          <circle cx="30" cy="30" r="8" fill="#be123c" />
+          <circle cx="30" cy="30" r="24" stroke="#0891b2" stroke-width="2.2" />
+          <circle cx="30" cy="30" r="8" fill="#dc2626" />
         </svg>
         <div>
           <span class="section-kicker">SECTION H // VERIFICATION &amp; CITATIONS</span>
@@ -1424,7 +1424,7 @@
 
           const coreGeo = new THREE.TorusKnotGeometry(1.5, 0.4, 120, 16);
           coreMat = new THREE.MeshBasicMaterial({
-            color: 0xbe123c,
+            color: 0xdc2626,
             wireframe: true,
             transparent: true,
             opacity: 0.22
@@ -1435,23 +1435,23 @@
 
           const innerGeo = new THREE.OctahedronGeometry(0.92, 1);
           innerMat = new THREE.MeshBasicMaterial({
-            color: 0x0284c7,
+            color: 0x0891b2,
             wireframe: true,
             transparent: true,
-            opacity: 0.34
+            opacity: 0.32
           });
           const innerMesh = new THREE.Mesh(innerGeo, innerMat);
           coreMesh.add(innerMesh);
 
-          const particleCount = 320;
+          const particleCount = 340;
           const posArray = new Float32Array(particleCount * 3);
           const colArray = new Float32Array(particleCount * 3);
           const pPalette = [
-            new THREE.Color(0xbe123c),
-            new THREE.Color(0xe11d48),
-            new THREE.Color(0x0284c7),
-            new THREE.Color(0xd97706),
-            new THREE.Color(0x6d28d9)
+            new THREE.Color(0xdc2626), // Crimson
+            new THREE.Color(0xe11d74), // Cyber Magenta
+            new THREE.Color(0x0891b2), // Cyber Cyan
+            new THREE.Color(0xd97706), // Warm Gold
+            new THREE.Color(0x7c3aed)  // Violet
           ];
           for (let i = 0; i < particleCount; i++) {
             posArray[i * 3] = (Math.random() - 0.5) * 20;
@@ -1469,7 +1469,7 @@
             size: 0.042,
             vertexColors: true,
             transparent: true,
-            opacity: 0.36
+            opacity: 0.38
           });
           const particleCloud = new THREE.Points(particlesGeo, particlesMat);
           scene.add(particleCloud);
@@ -1524,11 +1524,11 @@
         });
 
         const petalColors = [
-          'rgba(190, 18, 60, 0.34)',
-          'rgba(234, 179, 8, 0.42)',
-          'rgba(225, 29, 72, 0.32)',
-          'rgba(2, 132, 199, 0.28)',
-          'rgba(244, 114, 182, 0.36)'
+          'rgba(220, 38, 38, 0.34)',   // Crimson Rose
+          'rgba(234, 179, 8, 0.42)',   // Sunflower Gold
+          'rgba(225, 29, 116, 0.32)',  // Bougainvillea Magenta
+          'rgba(8, 145, 178, 0.28)',   // Cyber Aqua Mist
+          'rgba(244, 114, 182, 0.36)'  // Sakura / Tulip Pink
         ];
 
         const petals = Array.from({ length: 42 }, (_, idx) => ({
@@ -1581,8 +1581,9 @@
         drawPetals();
       }
 
-      /* 6. 16-FLOWER RAPID SCROLL-BLOOMING BOTANICAL GARDEN:
-            Blooms fast on gentle reading scrolls & stays open while reading!
+      /* 6. 10-SPECIES SCROLL-BLOOMING & CLOSING BOTANICAL GARDEN:
+            Sunflower, Crimson Rose, Tulip, Stargazer Lily, Bougainvillea,
+            Lotus, Orchid, Cherry Blossom, Hibiscus, and Dahlia
       ------------------------------------------------------------------ */
       const flowersCanvas = document.getElementById('flowers-canvas');
       if (flowersCanvas) {
@@ -1595,42 +1596,29 @@
           fh = flowersCanvas.height = window.innerHeight;
         });
 
-        // 16 distinct flowers positioned along left (0.04) and right (0.96) borders + corner accents
-        // Wide plateau windows (openStart -> openEnd) so flowers bloom quickly and stay open while reading
         const garden = [
-          { type: 'sunflower',     rx: 0.04, ry: 0.14, size: 50, start: -0.05, openStart: 0.00, openEnd: 0.24, end: 0.34, currentBloom: 0.85 },
-          { type: 'rose',          rx: 0.96, ry: 0.16, size: 48, start: -0.02, openStart: 0.03, openEnd: 0.28, end: 0.38, currentBloom: 0.60 },
-          { type: 'tulip',         rx: 0.04, ry: 0.26, size: 50, start:  0.03, openStart: 0.08, openEnd: 0.34, end: 0.44, currentBloom: 0.20 },
-          { type: 'lily',          rx: 0.96, ry: 0.28, size: 54, start:  0.08, openStart: 0.14, openEnd: 0.40, end: 0.50, currentBloom: 0.08 },
-          { type: 'bougainvillea', rx: 0.04, ry: 0.38, size: 52, start:  0.14, openStart: 0.20, openEnd: 0.46, end: 0.56, currentBloom: 0.08 },
-          { type: 'lotus',         rx: 0.96, ry: 0.40, size: 52, start:  0.20, openStart: 0.26, openEnd: 0.52, end: 0.62, currentBloom: 0.08 },
-          { type: 'orchid',        rx: 0.04, ry: 0.50, size: 50, start:  0.26, openStart: 0.32, openEnd: 0.58, end: 0.68, currentBloom: 0.08 },
-          { type: 'hibiscus',      rx: 0.96, ry: 0.52, size: 52, start:  0.32, openStart: 0.38, openEnd: 0.64, end: 0.74, currentBloom: 0.08 },
-          { type: 'sakura',        rx: 0.04, ry: 0.62, size: 48, start:  0.38, openStart: 0.44, openEnd: 0.70, end: 0.80, currentBloom: 0.08 },
-          { type: 'dahlia',        rx: 0.96, ry: 0.64, size: 52, start:  0.44, openStart: 0.50, openEnd: 0.76, end: 0.86, currentBloom: 0.08 },
-          { type: 'sunflower',     rx: 0.04, ry: 0.74, size: 50, start:  0.50, openStart: 0.56, openEnd: 0.82, end: 0.92, currentBloom: 0.08 },
-          { type: 'rose',          rx: 0.96, ry: 0.76, size: 48, start:  0.56, openStart: 0.62, openEnd: 0.88, end: 0.98, currentBloom: 0.08 },
-          { type: 'bougainvillea', rx: 0.04, ry: 0.86, size: 52, start:  0.62, openStart: 0.68, openEnd: 0.95, end: 1.05, currentBloom: 0.08 },
-          { type: 'lily',          rx: 0.96, ry: 0.88, size: 54, start:  0.68, openStart: 0.74, openEnd: 1.00, end: 1.10, currentBloom: 0.08 },
-          { type: 'tulip',         rx: 0.08, ry: 0.94, size: 46, start:  0.74, openStart: 0.80, openEnd: 1.05, end: 1.15, currentBloom: 0.08 },
-          { type: 'lotus',         rx: 0.92, ry: 0.94, size: 50, start:  0.80, openStart: 0.86, openEnd: 1.05, end: 1.15, currentBloom: 0.08 }
+          { type: 'sunflower',     rx: 0.045, ry: 0.18, size: 54, start: 0.00, peak: 0.12, end: 0.28, currentBloom: 0.55 },
+          { type: 'rose',          rx: 0.955, ry: 0.22, size: 52, start: 0.06, peak: 0.20, end: 0.36, currentBloom: 0.25 },
+          { type: 'tulip',         rx: 0.045, ry: 0.38, size: 54, start: 0.16, peak: 0.30, end: 0.48, currentBloom: 0.00 },
+          { type: 'lily',          rx: 0.955, ry: 0.42, size: 58, start: 0.24, peak: 0.38, end: 0.56, currentBloom: 0.00 },
+          { type: 'bougainvillea', rx: 0.045, ry: 0.58, size: 56, start: 0.34, peak: 0.48, end: 0.66, currentBloom: 0.00 },
+          { type: 'lotus',         rx: 0.955, ry: 0.62, size: 56, start: 0.44, peak: 0.58, end: 0.76, currentBloom: 0.00 },
+          { type: 'orchid',        rx: 0.045, ry: 0.76, size: 54, start: 0.54, peak: 0.68, end: 0.86, currentBloom: 0.00 },
+          { type: 'hibiscus',      rx: 0.955, ry: 0.80, size: 56, start: 0.62, peak: 0.76, end: 0.94, currentBloom: 0.00 },
+          { type: 'sakura',        rx: 0.045, ry: 0.91, size: 50, start: 0.70, peak: 0.84, end: 1.02, currentBloom: 0.00 },
+          { type: 'dahlia',        rx: 0.955, ry: 0.92, size: 54, start: 0.78, peak: 0.92, end: 1.08, currentBloom: 0.00 }
         ];
 
-        function computeRapidBloom(progress, flower) {
-          if (prefersReducedMotion) return 0.9;
-          if (progress <= flower.start || progress >= flower.end) return 0.1;
-          if (progress < flower.openStart) {
-            // Fast opening ramp over just 6% scroll distance
-            const t = (progress - flower.start) / (flower.openStart - flower.start);
-            return 0.1 + 0.9 * (t * t * (3 - 2 * t));
+        function computeTargetBloom(progress, flower) {
+          if (prefersReducedMotion) return 0.88;
+          if (progress <= flower.start || progress >= flower.end) return 0.08;
+          if (progress <= flower.peak) {
+            const t = (progress - flower.start) / (flower.peak - flower.start);
+            return 0.08 + 0.92 * (t * t * (3 - 2 * t));
+          } else {
+            const t = (progress - flower.peak) / (flower.end - flower.peak);
+            return 1.0 - 0.92 * (t * t * (3 - 2 * t));
           }
-          if (progress <= flower.openEnd) {
-            // Stays in full bloom while the user reads the section
-            return 1.0;
-          }
-          // Gentle closing ramp as the user moves far away
-          const t = (progress - flower.openEnd) / (flower.end - flower.openEnd);
-          return 1.0 - 0.9 * (t * t * (3 - 2 * t));
         }
 
         function drawBotanicalSpecies(ctx, x, y, r, bloom, type) {
@@ -1639,6 +1627,7 @@
           ctx.rotate(bloom * 0.35);
 
           if (type === 'sunflower') {
+            // 18 Golden-Yellow Ray Petals + Dark Chocolate-Crimson Seed Disk
             const rays = 18;
             const len = r * (0.45 + bloom * 0.55);
             const w = r * (0.09 + bloom * 0.13);
@@ -1649,9 +1638,9 @@
               ctx.moveTo(0, 0);
               ctx.quadraticCurveTo(-w, -len * 0.6, 0, -len);
               ctx.quadraticCurveTo(w, -len * 0.6, 0, 0);
-              ctx.fillStyle = i % 2 === 0 ? 'rgba(234, 179, 8, 0.85)' : 'rgba(245, 158, 11, 0.8)';
+              ctx.fillStyle = i % 2 === 0 ? 'rgba(234, 179, 8, 0.78)' : 'rgba(245, 158, 11, 0.72)';
               ctx.strokeStyle = '#b45309';
-              ctx.lineWidth = 0.85;
+              ctx.lineWidth = 0.8;
               ctx.fill();
               ctx.stroke();
               ctx.restore();
@@ -1665,10 +1654,11 @@
             ctx.stroke();
 
           } else if (type === 'rose') {
+            // Layered Spiral Crimson Rose Petals
             const rings = [
-              { count: 7, scale: 1.0, col: 'rgba(190, 18, 60, 0.65)', stroke: '#9f1239' },
-              { count: 6, scale: 0.72, col: 'rgba(225, 29, 72, 0.78)', stroke: '#be123c' },
-              { count: 5, scale: 0.45, col: 'rgba(254, 205, 211, 0.92)', stroke: '#e11d48' }
+              { count: 7, scale: 1.0, col: 'rgba(220, 38, 38, 0.55)', stroke: '#b91c1c' },
+              { count: 6, scale: 0.72, col: 'rgba(239, 68, 68, 0.68)', stroke: '#dc2626' },
+              { count: 5, scale: 0.45, col: 'rgba(254, 202, 202, 0.85)', stroke: '#ef4444' }
             ];
             rings.forEach((ring, rIdx) => {
               const rad = r * ring.scale * (0.38 + bloom * 0.62);
@@ -1691,6 +1681,7 @@
             ctx.fill();
 
           } else if (type === 'tulip') {
+            // 3 Cupped Crimson-Coral & Cream Tulip Petals Opening Outward
             const spread = 0.12 + bloom * 0.42;
             const len = r * (0.65 + bloom * 0.35);
             const angles = [-spread, 0, spread];
@@ -1701,8 +1692,8 @@
               ctx.moveTo(0, r * 0.25);
               ctx.bezierCurveTo(-r * 0.34, -len * 0.25, -r * 0.28, -len * 0.85, 0, -len);
               ctx.bezierCurveTo(r * 0.28, -len * 0.85, r * 0.34, -len * 0.25, 0, r * 0.25);
-              ctx.fillStyle = idx === 1 ? 'rgba(225, 29, 72, 0.78)' : 'rgba(251, 113, 133, 0.75)';
-              ctx.strokeStyle = '#9f1239';
+              ctx.fillStyle = idx === 1 ? 'rgba(225, 29, 72, 0.72)' : 'rgba(251, 113, 133, 0.68)';
+              ctx.strokeStyle = '#be123c';
               ctx.lineWidth = 1.2;
               ctx.fill();
               ctx.stroke();
@@ -1710,6 +1701,7 @@
             });
 
           } else if (type === 'lily') {
+            // 6 Pointed Stargazer Lily Petals with Crimson Freckles & Stamens
             const petals = 6;
             const len = r * (0.45 + bloom * 0.58);
             const w = r * (0.12 + bloom * 0.22);
@@ -1720,13 +1712,14 @@
               ctx.moveTo(0, 0);
               ctx.bezierCurveTo(-w, -len * 0.35, -w * 0.8, -len * 0.8, 0, -len);
               ctx.bezierCurveTo(w * 0.8, -len * 0.8, w, -len * 0.35, 0, 0);
-              ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
-              ctx.strokeStyle = '#be123c';
+              ctx.fillStyle = 'rgba(255, 255, 255, 0.86)';
+              ctx.strokeStyle = '#e11d74';
               ctx.lineWidth = 1.3;
               ctx.fill();
               ctx.stroke();
 
-              ctx.strokeStyle = 'rgba(225, 29, 72, 0.7)';
+              // Magenta-crimson center stripe
+              ctx.strokeStyle = 'rgba(225, 29, 116, 0.65)';
               ctx.beginPath();
               ctx.moveTo(0, -len * 0.15);
               ctx.lineTo(0, -len * 0.72);
@@ -1739,6 +1732,7 @@
             ctx.fill();
 
           } else if (type === 'bougainvillea') {
+            // 3 Vibrant Magenta-Crimson Paper Bracts + Tiny White Tubular Flowers
             const bracts = 3;
             const len = r * (0.42 + bloom * 0.55);
             const w = r * (0.2 + bloom * 0.34);
@@ -1749,17 +1743,18 @@
               ctx.moveTo(0, 0);
               ctx.bezierCurveTo(-w, -len * 0.3, -w * 0.85, -len * 0.85, 0, -len);
               ctx.bezierCurveTo(w * 0.85, -len * 0.85, w, -len * 0.3, 0, 0);
-              ctx.fillStyle = 'rgba(219, 39, 119, 0.72)';
-              ctx.strokeStyle = '#9d174d';
+              ctx.fillStyle = 'rgba(219, 39, 119, 0.62)';
+              ctx.strokeStyle = '#be185d';
               ctx.lineWidth = 1.2;
               ctx.fill();
               ctx.stroke();
               ctx.restore();
             }
+            // 3 Tiny Cream-White Center Florets
             for (let j = 0; j < 3; j++) {
               const a = (j * Math.PI * 2) / 3 + 0.5;
               ctx.fillStyle = '#fef9c3';
-              ctx.strokeStyle = '#be123c';
+              ctx.strokeStyle = '#dc2626';
               ctx.beginPath();
               ctx.arc(Math.cos(a) * r * 0.14, Math.sin(a) * r * 0.14, r * (0.06 + bloom * 0.06), 0, Math.PI * 2);
               ctx.fill();
@@ -1767,14 +1762,15 @@
             }
 
           } else if (type === 'orchid') {
+            // 5 Exotic Lavender-Magenta & Gold-Lipped Orchid Petals
             const len = r * (0.42 + bloom * 0.55);
             for (let i = 0; i < 5; i++) {
               ctx.save();
               ctx.rotate((i * Math.PI * 2) / 5);
               ctx.beginPath();
               ctx.ellipse(0, -len * 0.52, r * (0.12 + bloom * 0.16), len * 0.46, 0, 0, Math.PI * 2);
-              ctx.fillStyle = i === 2 ? 'rgba(190, 18, 60, 0.78)' : 'rgba(167, 139, 250, 0.72)';
-              ctx.strokeStyle = '#6d28d9';
+              ctx.fillStyle = i === 2 ? 'rgba(220, 38, 38, 0.72)' : 'rgba(192, 132, 252, 0.65)';
+              ctx.strokeStyle = '#7c3aed';
               ctx.lineWidth = 1.1;
               ctx.fill();
               ctx.stroke();
@@ -1786,6 +1782,7 @@
             ctx.fill();
 
           } else if (type === 'hibiscus') {
+            // 5 Broad Crimson-Scarlet Hibiscus Petals + Golden Stamen Column
             const len = r * (0.44 + bloom * 0.55);
             const w = r * (0.18 + bloom * 0.28);
             for (let i = 0; i < 5; i++) {
@@ -1795,7 +1792,7 @@
               ctx.moveTo(0, 0);
               ctx.bezierCurveTo(-w, -len * 0.4, -w * 0.9, -len, 0, -len * 0.95);
               ctx.bezierCurveTo(w * 0.9, -len, w, -len * 0.4, 0, 0);
-              ctx.fillStyle = 'rgba(220, 38, 38, 0.72)';
+              ctx.fillStyle = 'rgba(220, 38, 38, 0.64)';
               ctx.strokeStyle = '#991b1b';
               ctx.lineWidth = 1.2;
               ctx.fill();
@@ -1808,6 +1805,7 @@
             ctx.fill();
 
           } else if (type === 'sakura') {
+            // 5 Notched Pastel Pink & Crimson-Heart Cherry Blossom Petals
             const len = r * (0.42 + bloom * 0.54);
             const w = r * (0.14 + bloom * 0.22);
             for (let i = 0; i < 5; i++) {
@@ -1819,19 +1817,20 @@
               ctx.lineTo(0, -len * 0.85);
               ctx.lineTo(w * 0.25, -len);
               ctx.quadraticCurveTo(w, -len * 0.65, 0, 0);
-              ctx.fillStyle = 'rgba(251, 207, 232, 0.92)';
-              ctx.strokeStyle = '#be123c';
+              ctx.fillStyle = 'rgba(251, 207, 232, 0.88)';
+              ctx.strokeStyle = '#e11d48';
               ctx.lineWidth = 1.1;
               ctx.fill();
               ctx.stroke();
               ctx.restore();
             }
-            ctx.fillStyle = '#be123c';
+            ctx.fillStyle = '#dc2626';
             ctx.beginPath();
             ctx.arc(0, 0, r * 0.1, 0, Math.PI * 2);
             ctx.fill();
 
           } else {
+            // Lotus & Dahlia Multi-Tiered Sacred Petals
             const isDahlia = type === 'dahlia';
             const outerCount = isDahlia ? 14 : 8;
             const outerLen = r * (0.42 + bloom * 0.58);
@@ -1844,8 +1843,8 @@
               ctx.moveTo(0, 0);
               ctx.bezierCurveTo(-outerSpread, -outerLen * 0.45, -outerSpread * 0.7, -outerLen * 0.9, 0, -outerLen);
               ctx.bezierCurveTo(outerSpread * 0.7, -outerLen * 0.9, outerSpread, -outerLen * 0.45, 0, 0);
-              ctx.fillStyle = isDahlia ? 'rgba(234, 179, 8, 0.68)' : 'rgba(190, 18, 60, 0.52)';
-              ctx.strokeStyle = isDahlia ? '#b45309' : '#be123c';
+              ctx.fillStyle = isDahlia ? 'rgba(234, 179, 8, 0.58)' : 'rgba(220, 38, 38, 0.42)';
+              ctx.strokeStyle = isDahlia ? '#d97706' : '#dc2626';
               ctx.lineWidth = 1.2;
               ctx.fill();
               ctx.stroke();
@@ -1862,8 +1861,8 @@
               ctx.moveTo(0, 0);
               ctx.bezierCurveTo(-innerSpread, -innerLen * 0.45, -innerSpread * 0.65, -innerLen * 0.88, 0, -innerLen);
               ctx.bezierCurveTo(innerSpread * 0.65, -innerLen * 0.88, innerSpread, -innerLen * 0.45, 0, 0);
-              ctx.fillStyle = isDahlia ? 'rgba(254, 240, 138, 0.9)' : 'rgba(254, 205, 211, 0.88)';
-              ctx.strokeStyle = '#be123c';
+              ctx.fillStyle = isDahlia ? 'rgba(254, 240, 138, 0.85)' : 'rgba(254, 202, 202, 0.82)';
+              ctx.strokeStyle = '#dc2626';
               ctx.lineWidth = 1;
               ctx.fill();
               ctx.stroke();
@@ -1885,9 +1884,8 @@
           const scrollProgress = Math.min(1, Math.max(0, window.scrollY / docHeight));
 
           garden.forEach((f) => {
-            const target = computeRapidBloom(scrollProgress, f);
-            // Fast 0.22 interpolation so flowers respond briskly to gentle reading scrolls
-            f.currentBloom += (target - f.currentBloom) * 0.22;
+            const target = computeTargetBloom(scrollProgress, f);
+            f.currentBloom += (target - f.currentBloom) * 0.1;
             drawBotanicalSpecies(fCtx, f.rx * fw, f.ry * fh, f.size, f.currentBloom, f.type);
           });
 
@@ -1898,16 +1896,16 @@
 
       /* 7. THEME SWITCHER */
       const themes = {
-        ivory: { red: '#be123c', vivid: '#e11d48', cyan: '#0284c7', coreHex: 0xbe123c, innerHex: 0x0284c7 },
-        cyber: { red: '#6d28d9', vivid: '#db2777', cyan: '#0891b2', coreHex: 0x0891b2, innerHex: 0xdb2777 },
-        sunlight: { red: '#b45309', vivid: '#dc2626', cyan: '#0369a1', coreHex: 0xd97706, innerHex: 0xbe123c }
+        ivory: { red: '#dc2626', magenta: '#e11d74', cyan: '#0891b2', coreHex: 0xdc2626, innerHex: 0x0891b2 },
+        cyber: { red: '#e11d74', magenta: '#7c3aed', cyan: '#06b6d4', coreHex: 0x06b6d4, innerHex: 0xe11d74 },
+        sunlight: { red: '#b91c1c', magenta: '#d97706', cyan: '#0284c7', coreHex: 0xd97706, innerHex: 0xdc2626 }
       };
 
       function applyTheme(key) {
         const t = themes[key] || themes.ivory;
         const root = document.documentElement;
-        root.style.setProperty('--crimson-primary', t.red);
-        root.style.setProperty('--crimson-vivid', t.vivid);
+        root.style.setProperty('--crimson-red', t.red);
+        root.style.setProperty('--cyber-magenta', t.magenta);
         root.style.setProperty('--cyber-cyan', t.cyan);
         if (coreMat) coreMat.color.setHex(t.coreHex);
         if (innerMat) innerMat.color.setHex(t.innerHex);
