@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Jhayaganeish — Futuristic Interactive Developer Portfolio | Computer Science, IoT, AI & Robotics" />
-  <title>JHAYAGANEISH // Futuristic Digital Universe</title>
+  <meta name="description" content="Jhayaganeish A/L Yogamanalan — CSA30203 Special Topics in Computer Network Security Individual E-Portfolio" />
+  <title>JHAYAGANEISH // CSA30203 Network Security E-Portfolio</title>
 
   <!-- Google Fonts: Orbitron, Space Grotesk, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,8 +20,8 @@
     :root {
       --bg-void: #05050a;
       --bg-carbon: #0b0e17;
-      --glass-bg: rgba(13, 18, 30, 0.72);
-      --glass-border: rgba(0, 240, 255, 0.22);
+      --glass-bg: rgba(13, 18, 30, 0.78);
+      --glass-border: rgba(0, 240, 255, 0.24);
       --cyan: #00f0ff;
       --magenta: #ff0055;
       --violet: #8a2be2;
@@ -59,7 +59,6 @@
       .cursor-dot, .cursor-ring { display: none !important; }
     }
 
-    /* Accessibility: Respect Reduced Motion */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -76,9 +75,9 @@
       inset: 0;
       pointer-events: none;
       z-index: 900;
-      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.22) 50%);
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.2) 50%);
       background-size: 100% 4px;
-      opacity: 0.45;
+      opacity: 0.4;
     }
 
     .cyber-grid-bg {
@@ -142,15 +141,15 @@
       width: 100%;
       max-width: 480px;
       border: 1px solid var(--glass-border);
-      background: rgba(10, 14, 24, 0.9);
+      background: rgba(10, 14, 24, 0.94);
       padding: 1.75rem;
       border-radius: 8px;
-      box-shadow: 0 0 40px rgba(0, 240, 255, 0.12);
+      box-shadow: 0 0 40px rgba(0, 240, 255, 0.14);
     }
 
     .boot-title {
       font-family: var(--font-display);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--cyan);
       letter-spacing: 2px;
       margin-bottom: 1rem;
@@ -189,44 +188,44 @@
       left: 0;
       width: 100%;
       z-index: 800;
-      padding: 0.9rem 5%;
+      padding: 0.85rem 4%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(5, 5, 10, 0.78);
+      background: rgba(5, 5, 10, 0.85);
       backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(0, 240, 255, 0.14);
+      border-bottom: 1px solid rgba(0, 240, 255, 0.16);
     }
 
     .brand-logo {
       font-family: var(--font-display);
       font-weight: 900;
-      font-size: 1.05rem;
-      letter-spacing: 2.5px;
+      font-size: 0.98rem;
+      letter-spacing: 2px;
       color: var(--text-main);
       text-decoration: none;
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
+      white-space: nowrap;
     }
 
-    .brand-logo span {
-      color: var(--cyan);
-    }
+    .brand-logo span { color: var(--cyan); }
 
     .nav-links {
       display: flex;
-      gap: 1.5rem;
+      gap: 1rem;
       align-items: center;
+      flex-wrap: wrap;
     }
 
     .nav-links a {
       font-family: var(--font-mono);
-      font-size: 0.8rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
       text-decoration: none;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 0.8px;
       transition: color 0.25s, text-shadow 0.25s;
     }
 
@@ -238,14 +237,15 @@
     .hud-telemetry {
       display: flex;
       align-items: center;
-      gap: 1rem;
+      gap: 0.65rem;
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       color: var(--emerald);
       background: rgba(0, 255, 136, 0.06);
       border: 1px solid rgba(0, 255, 136, 0.25);
-      padding: 0.35rem 0.75rem;
+      padding: 0.3rem 0.65rem;
       border-radius: 6px;
+      white-space: nowrap;
     }
 
     .pulse-dot {
@@ -273,7 +273,7 @@
       cursor: pointer;
     }
 
-    @media (max-width: 920px) {
+    @media (max-width: 1120px) {
       .nav-links {
         display: none;
         position: absolute;
@@ -281,7 +281,7 @@
         left: 0;
         width: 100%;
         flex-direction: column;
-        background: rgba(5, 5, 10, 0.96);
+        background: rgba(5, 5, 10, 0.97);
         padding: 1.5rem;
         border-bottom: 1px solid var(--glass-border);
       }
@@ -303,28 +303,29 @@
     }
 
     section {
-      padding: 6.5rem 6% 4.5rem;
-      max-width: 1280px;
+      padding: 5.5rem 5% 3.5rem;
+      max-width: 1240px;
       margin: 0 auto;
+      scroll-margin-top: 68px;
     }
 
     .section-kicker {
       font-family: var(--font-mono);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--cyan);
-      letter-spacing: 3px;
+      letter-spacing: 2.5px;
       text-transform: uppercase;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.45rem;
       display: block;
     }
 
     .section-heading {
       font-family: var(--font-display);
-      font-size: clamp(1.8rem, 3.6vw, 2.75rem);
+      font-size: clamp(1.5rem, 3vw, 2.3rem);
       font-weight: 800;
-      letter-spacing: 1.5px;
-      margin-bottom: 2.5rem;
-      background: linear-gradient(90deg, #ffffff 0%, var(--cyan) 60%, var(--violet) 100%);
+      letter-spacing: 1.2px;
+      margin-bottom: 1.8rem;
+      background: linear-gradient(90deg, #ffffff 0%, var(--cyan) 65%, var(--violet) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -336,33 +337,32 @@
       flex-direction: column;
       justify-content: center;
       align-items: flex-start;
-      padding-top: 7rem;
+      padding-top: 6.5rem;
       position: relative;
     }
 
     .hero-status-pill {
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--cyan);
       border: 1px solid rgba(0, 240, 255, 0.35);
       background: rgba(0, 240, 255, 0.06);
       padding: 0.4rem 0.9rem;
       border-radius: 999px;
-      margin-bottom: 1.4rem;
-      letter-spacing: 1.5px;
+      margin-bottom: 1.3rem;
+      letter-spacing: 1.4px;
     }
 
-    /* Glitch Name */
     .glitch-wrapper {
       position: relative;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.5rem;
     }
 
     .hero-name {
       font-family: var(--font-display);
-      font-size: clamp(2.4rem, 6.2vw, 5.2rem);
+      font-size: clamp(2.1rem, 5.6vw, 4.6rem);
       font-weight: 900;
-      letter-spacing: 4px;
+      letter-spacing: 3px;
       color: #ffffff;
       text-shadow: 0 0 24px rgba(0, 240, 255, 0.35);
       position: relative;
@@ -407,25 +407,25 @@
 
     .hero-headline {
       font-family: var(--font-display);
-      font-size: clamp(1.1rem, 2.4vw, 1.85rem);
+      font-size: clamp(1rem, 2.1vw, 1.65rem);
       font-weight: 700;
       color: var(--cyan);
-      letter-spacing: 2px;
-      margin-bottom: 1rem;
+      letter-spacing: 1.8px;
+      margin-bottom: 0.9rem;
     }
 
     .hero-subtitle {
-      font-size: clamp(1rem, 1.4vw, 1.2rem);
+      font-size: clamp(0.98rem, 1.3vw, 1.14rem);
       color: var(--text-muted);
-      max-width: 680px;
-      margin-bottom: 2.2rem;
+      max-width: 720px;
+      margin-bottom: 2rem;
       line-height: 1.7;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 1.1rem;
+      gap: 1rem;
       align-items: center;
     }
 
@@ -433,12 +433,12 @@
       position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 0.65rem;
-      padding: 0.95rem 2rem;
+      gap: 0.6rem;
+      padding: 0.85rem 1.75rem;
       font-family: var(--font-display);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      letter-spacing: 2px;
+      letter-spacing: 1.8px;
       text-transform: uppercase;
       text-decoration: none;
       color: var(--bg-void);
@@ -447,12 +447,12 @@
       clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
       cursor: pointer;
       transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease;
-      box-shadow: 0 0 22px rgba(0, 240, 255, 0.4);
+      box-shadow: 0 0 22px rgba(0, 240, 255, 0.35);
     }
 
     .btn-cyber:hover {
       background: #ffffff;
-      box-shadow: 0 0 32px rgba(0, 240, 255, 0.8);
+      box-shadow: 0 0 32px rgba(0, 240, 255, 0.75);
     }
 
     .btn-cyber-outline {
@@ -469,22 +469,22 @@
 
     .scroll-indicator {
       position: absolute;
-      bottom: 2rem;
+      bottom: 1.75rem;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--text-muted);
       letter-spacing: 2px;
     }
 
     .scroll-line {
       width: 1px;
-      height: 44px;
+      height: 38px;
       background: linear-gradient(to bottom, var(--cyan), transparent);
       animation: scrollPulse 2s infinite;
     }
@@ -496,133 +496,177 @@
       100% { transform: scaleY(0); transform-origin: bottom; }
     }
 
-    /* ABOUT SECTION — Asymmetric Holographic Storytelling */
-    .about-layout {
-      display: grid;
-      grid-template-columns: 1.25fr 0.95fr;
-      gap: 2.5rem;
-      align-items: center;
+    /* GLASS PANELS & TYPOGRAPHY */
+    .cyber-panel {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      padding: 2rem;
+      backdrop-filter: blur(14px);
+      border-radius: 8px;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45);
     }
 
-    @media (max-width: 880px) {
-      .about-layout { grid-template-columns: 1fr; }
+    .cyber-panel h3 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      color: var(--cyan);
+      margin: 1.4rem 0 0.6rem;
+      letter-spacing: 0.8px;
     }
 
-    .about-narrative p {
-      font-size: 1.06rem;
+    .cyber-panel h3:first-child { margin-top: 0; }
+
+    .cyber-panel p, .cyber-panel li {
       color: #cbd5e1;
-      line-height: 1.85;
-      margin-bottom: 1.25rem;
+      font-size: 0.98rem;
+      line-height: 1.75;
+      margin-bottom: 0.7rem;
+    }
+
+    .cyber-panel ul {
+      padding-left: 1.4rem;
+      margin-bottom: 1rem;
     }
 
     .highlight-cyan { color: var(--cyan); font-weight: 600; }
     .highlight-magenta { color: var(--magenta); font-weight: 600; }
 
-    .domain-orbit {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-      margin-top: 1.5rem;
+    /* SECTION A GRID */
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 2rem;
+      align-items: start;
     }
 
-    .domain-chip {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      padding: 0.45rem 0.9rem;
-      border-radius: 4px;
-      background: rgba(138, 43, 226, 0.12);
-      border: 1px solid rgba(138, 43, 226, 0.45);
-      color: #e2e8f0;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-
-    .domain-chip:hover {
-      transform: translateY(-2px);
-      border-color: var(--cyan);
-      color: var(--cyan);
+    @media (max-width: 900px) {
+      .about-layout { grid-template-columns: 1fr; }
     }
 
     .holo-identity-panel {
-      position: relative;
       background: var(--glass-bg);
       border: 1px solid var(--glass-border);
-      padding: 2rem;
-      clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 24px 100%, 0 calc(100% - 24px));
+      padding: 1.8rem;
+      clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
       backdrop-filter: blur(14px);
     }
 
     .holo-identity-panel::before {
-      content: "SYS.IDENTITY // VERIFIED";
+      content: "STUDENT.TELEMETRY // UNISZA";
       font-family: var(--font-mono);
       font-size: 0.72rem;
       color: var(--cyan);
       display: block;
-      margin-bottom: 1.2rem;
+      margin-bottom: 1rem;
       letter-spacing: 2px;
     }
 
     .telemetry-row {
       display: flex;
       justify-content: space-between;
-      padding: 0.75rem 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      gap: 1rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       font-family: var(--font-mono);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
     }
 
     .telemetry-row span:first-child { color: var(--text-muted); }
     .telemetry-row span:last-child { color: #ffffff; text-align: right; }
 
-    /* INTERACTIVE TERMINAL SECTION */
+    /* RESPONSIVE CYBER TABLES (Sections B, E, F) */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--glass-border);
+      border-radius: 8px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      border: 1px solid rgba(0, 240, 255, 0.14);
+      padding: 0.95rem 1rem;
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.6;
+    }
+
+    th {
+      background: rgba(0, 240, 255, 0.1);
+      color: var(--cyan);
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      letter-spacing: 1px;
+    }
+
+    td { color: #cbd5e1; }
+    tr:nth-child(even) td { background: rgba(5, 8, 18, 0.45); }
+
+    .badge {
+      display: inline-block;
+      padding: 0.22rem 0.6rem;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .gap-min { background: rgba(0, 255, 136, 0.14); color: var(--emerald); border: 1px solid var(--emerald); }
+    .gap-mod { background: rgba(250, 204, 21, 0.14); color: #facc15; border: 1px solid #eab308; }
+    .gap-maj { background: rgba(255, 0, 85, 0.15); color: var(--magenta); border: 1px solid var(--magenta); }
+
+    /* TWO-COLUMN CARDS (Sections C & D) */
+    .dual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    /* INTERACTIVE TERMINAL */
     .terminal-shell {
-      background: rgba(7, 10, 18, 0.92);
+      background: rgba(7, 10, 18, 0.94);
       border: 1px solid rgba(0, 240, 255, 0.32);
       border-radius: 10px;
       overflow: hidden;
       box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+      margin-top: 2rem;
     }
 
     .terminal-header {
       background: rgba(15, 23, 42, 0.95);
-      padding: 0.75rem 1.2rem;
+      padding: 0.7rem 1.2rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       border-bottom: 1px solid rgba(0, 240, 255, 0.18);
     }
 
-    .term-dots {
-      display: flex;
-      gap: 0.45rem;
-    }
-
-    .term-dots span {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-    }
-
+    .term-dots { display: flex; gap: 0.45rem; }
+    .term-dots span { width: 11px; height: 11px; border-radius: 50%; }
     .term-dots span:nth-child(1) { background: #ff5f56; }
     .term-dots span:nth-child(2) { background: #ffbd2e; }
     .term-dots span:nth-child(3) { background: #27c93f; }
 
-    .term-title {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
+    .term-title { font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted); }
 
     .terminal-body {
-      padding: 1.4rem;
+      padding: 1.2rem 1.4rem;
       font-family: var(--font-mono);
-      font-size: 0.86rem;
-      height: 310px;
+      font-size: 0.84rem;
+      height: 230px;
       overflow-y: auto;
       color: #cbd5e1;
       line-height: 1.65;
     }
 
-    .term-line { margin-bottom: 0.45rem; }
+    .term-line { margin-bottom: 0.4rem; }
     .term-cmd { color: var(--cyan); }
     .term-success { color: var(--emerald); }
     .term-warn { color: var(--magenta); }
@@ -630,18 +674,13 @@
     .terminal-input-row {
       display: flex;
       align-items: center;
-      padding: 0.85rem 1.4rem;
+      padding: 0.8rem 1.4rem;
       background: rgba(11, 15, 26, 0.98);
       border-top: 1px solid rgba(0, 240, 255, 0.15);
       gap: 0.6rem;
     }
 
-    .term-prompt {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      color: var(--emerald);
-      white-space: nowrap;
-    }
+    .term-prompt { font-family: var(--font-mono); font-size: 0.84rem; color: var(--emerald); white-space: nowrap; }
 
     #terminal-input {
       flex: 1;
@@ -650,423 +689,120 @@
       outline: none;
       color: #ffffff;
       font-family: var(--font-mono);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
 
-    .quick-cmds {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 0.9rem;
-    }
+    .quick-cmds { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
 
     .quick-cmd-btn {
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       background: rgba(0, 240, 255, 0.08);
       border: 1px solid rgba(0, 240, 255, 0.25);
       color: var(--cyan);
       padding: 0.3rem 0.7rem;
       border-radius: 4px;
       cursor: pointer;
-      transition: background 0.2s;
     }
-
     .quick-cmd-btn:hover { background: rgba(0, 240, 255, 0.2); }
 
-    /* PROJECT SHOWCASE — Interactive Hex/Angled Modules */
-    .filter-bar {
+    /* SECTION G TIMELINE REFLECTION */
+    .reflection-list {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.7rem;
-      margin-bottom: 2rem;
+      flex-direction: column;
+      gap: 1.25rem;
     }
 
-    .filter-btn {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      padding: 0.5rem 1.1rem;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: var(--text-muted);
-      cursor: pointer;
-      border-radius: 4px;
-      transition: all 0.25s;
-    }
-
-    .filter-btn.active, .filter-btn:hover {
-      border-color: var(--cyan);
-      color: var(--cyan);
-      background: rgba(0, 240, 255, 0.1);
-    }
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.75rem;
-    }
-
-    .project-module {
-      position: relative;
+    .reflection-item {
       background: var(--glass-bg);
-      border: 1px solid rgba(0, 240, 255, 0.2);
-      padding: 1.75rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
-      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      border-left: 3px solid var(--cyan);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-right: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: 1.4rem 1.6rem;
+      backdrop-filter: blur(12px);
     }
 
-    .project-module:hover {
-      transform: translateY(-6px);
+    .reflection-item h3 {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      color: var(--cyan);
+      margin-bottom: 0.5rem;
+    }
+
+    .reflection-item p {
+      color: #cbd5e1;
+      font-size: 0.96rem;
+      line-height: 1.75;
+    }
+
+    /* SECTION H EVIDENCE GRID */
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.4rem;
+      margin: 1rem 0 2rem;
+    }
+
+    .evidence-card {
+      background: var(--glass-bg);
+      border: 1px solid rgba(0, 240, 255, 0.22);
+      padding: 1.35rem;
+      clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+      backdrop-filter: blur(12px);
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .evidence-card:hover {
+      transform: translateY(-4px);
       border-color: var(--cyan);
-      box-shadow: 0 12px 30px rgba(0, 240, 255, 0.15);
     }
 
-    .project-preview-canvas {
+    .evidence-card img {
       width: 100%;
-      height: 130px;
-      border-radius: 6px;
-      margin-bottom: 1.2rem;
-      background: linear-gradient(135deg, rgba(0, 240, 255, 0.08), rgba(138, 43, 226, 0.14));
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .preview-grid-anim {
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(0, 240, 255, 0.35) 1px, transparent 1px);
-      background-size: 16px 16px;
-      opacity: 0.45;
-    }
-
-    .preview-badge {
-      position: relative;
-      z-index: 2;
-      font-family: var(--font-display);
-      font-size: 0.85rem;
-      letter-spacing: 2px;
-      color: var(--cyan);
-      padding: 0.45rem 0.9rem;
-      border: 1px solid var(--cyan);
-      background: rgba(5, 5, 10, 0.8);
-    }
-
-    .project-cat {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--magenta);
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      margin-bottom: 0.4rem;
-    }
-
-    .project-title {
-      font-family: var(--font-display);
-      font-size: 1.22rem;
-      color: #ffffff;
-      margin-bottom: 0.65rem;
-    }
-
-    .project-desc {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      line-height: 1.65;
-      margin-bottom: 1.1rem;
-    }
-
-    .tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .tech-tag {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      padding: 0.25rem 0.55rem;
-      background: rgba(0, 240, 255, 0.08);
-      color: var(--cyan);
-      border-radius: 3px;
-    }
-
-    .inspect-btn {
-      align-self: flex-start;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--cyan);
-      background: transparent;
-      border: 1px solid rgba(0, 240, 255, 0.4);
-      padding: 0.5rem 1rem;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .inspect-btn:hover {
-      background: var(--cyan);
-      color: var(--bg-void);
-    }
-
-    /* Project Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(3, 5, 10, 0.86);
-      backdrop-filter: blur(10px);
-      z-index: 2000;
-      display: none;
-      justify-content: center;
-      align-items: center;
-      padding: 1.5rem;
-    }
-
-    .modal-backdrop.active { display: flex; }
-
-    .modal-panel {
-      width: 100%;
-      max-width: 680px;
+      height: 175px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      margin-bottom: 0.85rem;
       background: #0b0f1c;
-      border: 1px solid var(--cyan);
-      padding: 2.2rem;
-      position: relative;
-      box-shadow: 0 0 50px rgba(0, 240, 255, 0.22);
-      max-height: 88vh;
-      overflow-y: auto;
     }
 
-    .modal-close {
-      position: absolute;
-      top: 1.2rem;
-      right: 1.2rem;
-      background: transparent;
-      border: 1px solid var(--magenta);
+    .evidence-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
       color: var(--magenta);
-      font-family: var(--font-mono);
-      padding: 0.3rem 0.65rem;
-      cursor: pointer;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.3rem;
     }
 
-    .placeholder-note {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: #fbbf24;
-      background: rgba(251, 191, 36, 0.08);
-      border-left: 3px solid #fbbf24;
-      padding: 0.65rem 0.9rem;
-      margin-top: 1rem;
-    }
-
-    /* EDUCATION & ACHIEVEMENTS — Vertical Quantum Timeline */
-    .timeline-container {
-      position: relative;
-      padding-left: 2.2rem;
-      border-left: 2px solid rgba(0, 240, 255, 0.3);
-      display: flex;
-      flex-direction: column;
-      gap: 2rem;
-    }
-
-    .timeline-node {
-      position: relative;
-      padding-left: 1rem;
-    }
-
-    .timeline-node::before {
-      content: "";
-      position: absolute;
-      left: -2.68rem;
-      top: 0.35rem;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: var(--bg-void);
-      border: 2.5px solid var(--cyan);
-      box-shadow: 0 0 12px var(--cyan);
-    }
-
-    .timeline-date {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--emerald);
-      letter-spacing: 1px;
-      margin-bottom: 0.25rem;
-    }
-
-    .timeline-title {
+    .evidence-card h4 {
       font-family: var(--font-display);
-      font-size: 1.15rem;
+      font-size: 1rem;
       color: #ffffff;
-      margin-bottom: 0.35rem;
-    }
-
-    .timeline-org {
-      font-size: 0.92rem;
-      color: var(--cyan);
       margin-bottom: 0.45rem;
     }
 
-    .timeline-detail {
-      font-size: 0.92rem;
+    .evidence-card p {
+      font-size: 0.9rem;
       color: var(--text-muted);
       line-height: 1.6;
     }
 
-    /* TECHNICAL SKILLS — Interactive Node Matrix (No Invented Percentages) */
-    .skills-matrix {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .skill-cluster {
-      background: rgba(11, 15, 27, 0.78);
-      border-left: 3px solid var(--cyan);
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      border-right: 1px solid rgba(255, 255, 255, 0.06);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      padding: 1.5rem;
-      transition: border-left-color 0.25s, transform 0.25s;
-    }
-
-    .skill-cluster:hover {
-      border-left-color: var(--magenta);
-      transform: translateX(4px);
-    }
-
-    .skill-cluster h3 {
+    .sub-heading-h {
       font-family: var(--font-display);
-      font-size: 0.98rem;
+      font-size: 1.12rem;
       color: #ffffff;
-      margin-bottom: 1rem;
+      margin: 2rem 0 0.75rem;
       letter-spacing: 1px;
-    }
-
-    .skill-nodes {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.55rem;
-    }
-
-    .skill-node {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      padding: 0.4rem 0.75rem;
-      background: rgba(0, 240, 255, 0.05);
-      border: 1px solid rgba(0, 240, 255, 0.22);
-      color: #e2e8f0;
-      border-radius: 4px;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      transition: all 0.2s;
-    }
-
-    .skill-node::before {
-      content: "▸";
-      color: var(--cyan);
-    }
-
-    .skill-node:hover {
-      background: rgba(0, 240, 255, 0.16);
-      border-color: var(--cyan);
-      color: #ffffff;
-    }
-
-    /* CONTACT SECTION */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.1fr;
-      gap: 2.5rem;
-      align-items: start;
-    }
-
-    @media (max-width: 860px) {
-      .contact-grid { grid-template-columns: 1fr; }
-    }
-
-    .contact-channels {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      margin-top: 1.5rem;
-    }
-
-    .channel-link {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1rem 1.25rem;
-      background: var(--glass-bg);
-      border: 1px solid rgba(0, 240, 255, 0.2);
-      color: #ffffff;
-      text-decoration: none;
-      font-family: var(--font-mono);
-      font-size: 0.86rem;
-      transition: all 0.25s;
-    }
-
-    .channel-link:hover {
-      border-color: var(--cyan);
-      background: rgba(0, 240, 255, 0.1);
-      transform: translateX(5px);
-    }
-
-    .cyber-form {
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-border);
-      padding: 2rem;
-      backdrop-filter: blur(12px);
-    }
-
-    .form-group {
-      margin-bottom: 1.2rem;
-    }
-
-    .form-group label {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--cyan);
-      margin-bottom: 0.45rem;
-      letter-spacing: 1px;
-    }
-
-    .form-group input,
-    .form-group textarea {
-      width: 100%;
-      padding: 0.8rem 1rem;
-      background: rgba(5, 8, 16, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #ffffff;
-      font-family: var(--font-body);
-      font-size: 0.95rem;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .form-group input:focus,
-    .form-group textarea:focus {
-      border-color: var(--cyan);
-    }
-
-    .form-feedback {
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      margin-top: 0.85rem;
-      min-height: 1.2rem;
     }
 
     footer {
       text-align: center;
       padding: 2.5rem 5%;
-      border-top: 1px solid rgba(0, 240, 255, 0.12);
+      border-top: 1px solid rgba(0, 240, 255, 0.14);
       font-family: var(--font-mono);
       font-size: 0.78rem;
       color: var(--text-muted);
@@ -1076,7 +812,6 @@
   </style>
 </head>
 <body>
-  <!-- CRT Scanlines & Grid -->
   <div class="scanlines" aria-hidden="true"></div>
   <div class="cyber-grid-bg" aria-hidden="true"></div>
 
@@ -1088,7 +823,7 @@
   <div id="preloader" role="status" aria-live="polite">
     <div class="boot-box">
       <div class="boot-title">
-        <span>JHAYAGANEISH // OS v2.6</span>
+        <span>JHAYAGANEISH // CSA30203</span>
         <span id="boot-percent">0%</span>
       </div>
       <div class="boot-log" id="boot-log"></div>
@@ -1101,20 +836,22 @@
   <!-- Three.js Spatial Background -->
   <canvas id="webgl-canvas" aria-hidden="true"></canvas>
 
-  <!-- HUD Navigation -->
+  <!-- HUD Navigation mapped directly to Rubric Sections A–H -->
   <header class="hud-nav">
-    <a href="#hero" class="brand-logo magnetic">JHAYA<span>//</span>SYS</a>
+    <a href="#hero" class="brand-logo magnetic">JHAYA<span>//</span>CSA30203</a>
 
-    <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
-      <a href="#about">About</a>
-      <a href="#terminal">Terminal</a>
-      <a href="#projects">Projects</a>
-      <a href="#education">Timeline</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
+    <nav class="nav-links" id="nav-links" aria-label="E-Portfolio Navigation">
+      <a href="#sec-a">a) About</a>
+      <a href="#sec-b">b) Careers</a>
+      <a href="#sec-c">c) Selected Role</a>
+      <a href="#sec-d">d) Future</a>
+      <a href="#sec-e">e) Skills &amp; Gaps</a>
+      <a href="#sec-f">f) Dev Plan</a>
+      <a href="#sec-g">g) Reflection</a>
+      <a href="#sec-h">h) Evidence</a>
     </nav>
 
-    <div style="display:flex; align-items:center; gap:0.75rem;">
+    <div style="display:flex; align-items:center; gap:0.65rem;">
       <div class="hud-telemetry" title="Live Malaysia Standard Time (UTC+8)">
         <span class="pulse-dot"></span>
         <span id="my-clock">MYT --:--:--</span>
@@ -1124,20 +861,19 @@
   </header>
 
   <main>
-    <!-- 1. HERO SECTION -->
+    <!-- HERO SECTION -->
     <section id="hero">
-      <div class="hero-status-pill">SYSTEM ONLINE // UNISZA COMPUTER SCIENCE</div>
+      <div class="hero-status-pill">CSA30203 SPECIAL TOPICS IN COMPUTER NETWORK SECURITY &bull; INDIVIDUAL E-PORTFOLIO</div>
       <div class="glitch-wrapper">
         <h1 class="hero-name" data-text="JHAYAGANEISH">JHAYAGANEISH</h1>
       </div>
       <p class="hero-headline">ENGINEERING THE FUTURE. ONE IDEA AT A TIME.</p>
       <p class="hero-subtitle">
-        Computer Science Student | Aspiring Software Engineer | IoT &amp; AI Enthusiast.
-        Building intelligent connected systems, autonomous robotics, and resilient software architectures.
+        Jhayaganeish A/L Yogamanalan &bull; Bachelor of Computer Science Student at Universiti Sultan Zainal Abidin (UniSZA) &bull; Aspiring Application Security Engineer (FinTech) &amp; IoT/AI Builder.
       </p>
       <div class="hero-actions">
-        <a href="#about" class="btn-cyber magnetic" id="enter-btn">ENTER EXPERIENCE &rarr;</a>
-        <a href="#terminal" class="btn-cyber btn-cyber-outline magnetic">LAUNCH TERMINAL</a>
+        <a href="#sec-a" class="btn-cyber magnetic">ENTER E-PORTFOLIO &rarr;</a>
+        <a href="#sec-h" class="btn-cyber btn-cyber-outline magnetic">VIEW EVIDENCE &amp; CV</a>
       </div>
 
       <div class="scroll-indicator" aria-hidden="true">
@@ -1146,401 +882,495 @@
       </div>
     </section>
 
-    <!-- 2. ABOUT ME — Storytelling Layout -->
-    <section id="about" class="reveal-section">
-      <span class="section-kicker">01 // ORIGIN STORY</span>
-      <h2 class="section-heading">ARCHITECTING ACROSS HARDWARE &amp; CODE</h2>
+    <!-- SECTION A: Academic Background, Interests and Career Direction -->
+    <section id="sec-a" class="reveal-section">
+      <span class="section-kicker">SECTION A // PROFILE &amp; DIRECTION</span>
+      <h2 class="section-heading">a) My Academic Background, Interests and Career Direction</h2>
 
       <div class="about-layout">
-        <div class="about-narrative">
+        <div class="cyber-panel">
+          <h3>1. Current Academic Background</h3>
           <p>
-            Every breakthrough starts with curiosity—taking an abstract line of logic and watching it move physical hardware, analyze live sensor streams, or secure a network. I am <span class="highlight-cyan">Jhayaganeish</span>, a Computer Science undergraduate at <span class="highlight-cyan">Universiti Sultan Zainal Abidin (UniSZA), Malaysia</span>.
-          </p>
-          <p>
-            Rather than confining myself to a single stack, I treat computing as an interconnected ecosystem. From writing full-stack web and mobile software to wiring microcontrollers for autonomous fire-response robotics, my journey is driven by continuous experimentation, rapid prototyping, and disciplined engineering.
-          </p>
-          <p>
-            Whether debugging distributed Java nodes, training edge vision models, or hardening web APIs against cyber threats, my focus remains constant: <span class="highlight-magenta">build systems that solve real problems reliably</span>.
+            I am <span class="highlight-cyan">Jhayaganeish A/L Yogamanalan</span>, an undergraduate Bachelor of Computer Science student at the Faculty of Informatics and Computing (FIK), <span class="highlight-cyan">Universiti Sultan Zainal Abidin (UniSZA)</span>, Malaysia. My core academic foundation covers <em>Computer Network Security (CSA30203)</em>, <em>Cybersecurity</em>, <em>Distributed Systems</em>, <em>Operating Systems</em>, <em>Database Systems</em>, <em>Mobile Application Development</em>, and <em>Algorithm Design and Analysis</em>.
           </p>
 
-          <div class="domain-orbit">
-            <span class="domain-chip">Software Development</span>
-            <span class="domain-chip">Internet of Things (IoT)</span>
-            <span class="domain-chip">Artificial Intelligence</span>
-            <span class="domain-chip">Robotics</span>
-            <span class="domain-chip">Cybersecurity</span>
-            <span class="domain-chip">Emerging Technologies</span>
-          </div>
+          <h3>2. Computing Areas That Interest Me</h3>
+          <ul>
+            <li><strong>Financial Technology (FinTech) &amp; Secure Web/Mobile Systems:</strong> Engineering reliable currency exchange, payment, and digital banking applications protected against API abuse and transaction tampering.</li>
+            <li><strong>Online Gaming Infrastructure &amp; Real-Time Networking:</strong> Exploring low-latency client-server protocols, anti-cheat validation, and DDoS mitigation for multiplayer environments.</li>
+            <li><strong>Internet of Things (IoT), Robotics &amp; Edge AI:</strong> Building autonomous hardware-software prototypes that integrate sensors, microcontrollers, and real-time network telemetry.</li>
+          </ul>
+
+          <h3>3. Existing Technical and Personal Skills</h3>
+          <ul>
+            <li><strong>Technical Skills:</strong> Web &amp; Mobile Development (Flutter/Dart, PHP with Laravel, Java, HTML5/CSS3/JS, XML &amp; REST APIs), Programming &amp; Embedded Systems (Python, Arduino C++), Relational Database Design (SQL/ERD), and Distributed Node Simulation.</li>
+            <li><strong>Personal &amp; Professional Skills:</strong> Analytical troubleshooting, technical documentation, cross-functional teamwork, event logistics coordination, and structured presentation delivery.</li>
+          </ul>
+
+          <h3>4. Type of Work That Interests Me</h3>
+          <p>
+            I enjoy hands-on engineering work where I can architect full-stack applications or connected hardware systems, trace how data travels across network layers, and proactively harden software against real-world security vulnerabilities.
+          </p>
+
+          <h3>5. Initial Career Aspiration</h3>
+          <p>
+            My initial career aspiration is to become an <span class="highlight-magenta">Application Security (AppSec) Engineer</span> in the <span class="highlight-cyan">FinTech and digital banking sector</span>, safeguarding financial APIs, user authentication flows, and payment platforms.
+          </p>
         </div>
 
         <aside class="holo-identity-panel">
           <div class="telemetry-row">
-            <span>ENTITY</span>
-            <span>Jhayaganeish</span>
+            <span>FULL NAME</span>
+            <span>Jhayaganeish A/L Yogamanalan</span>
           </div>
           <div class="telemetry-row">
-            <span>INSTITUTION</span>
-            <span>UniSZA, Malaysia</span>
+            <span>UNIVERSITY</span>
+            <span>Universiti Sultan Zainal Abidin (UniSZA)</span>
           </div>
           <div class="telemetry-row">
-            <span>DISCIPLINE</span>
-            <span>Computer Science</span>
+            <span>PROGRAMME</span>
+            <span>Bachelor of Computer Science</span>
           </div>
           <div class="telemetry-row">
-            <span>PRIMARY FOCUS</span>
-            <span>Software, IoT, AI &amp; Robotics</span>
+            <span>COURSE</span>
+            <span>CSA30203 Network Security</span>
           </div>
           <div class="telemetry-row">
-            <span>TIMEZONE</span>
-            <span>UTC+8 (Kuala Lumpur)</span>
+            <span>TARGET ROLE</span>
+            <span>Application Security Engineer</span>
           </div>
           <div class="telemetry-row" style="border-bottom:none;">
-            <span>STATUS</span>
-            <span style="color:var(--emerald);">OPEN TO OPPORTUNITIES</span>
+            <span>SECTOR FOCUS</span>
+            <span style="color:var(--emerald);">FinTech &amp; Connected Systems</span>
+          </div>
+
+          <!-- Interactive Terminal Embedded Right Below Identity Card -->
+          <div class="terminal-shell">
+            <div class="terminal-header">
+              <div class="term-dots"><span></span><span></span><span></span></div>
+              <div class="term-title">jhaya@unisza:~</div>
+            </div>
+            <div class="terminal-body" id="terminal-output" aria-live="polite">
+              <div class="term-line term-success">JHAYA//OS Security Shell Ready.</div>
+              <div class="term-line">Type <span class="term-cmd">'help'</span> or click a button below to query portfolio data.</div>
+            </div>
+            <div class="terminal-input-row">
+              <span class="term-prompt">$</span>
+              <input type="text" id="terminal-input" placeholder="help, career, security, matrix..." autocomplete="off" aria-label="Terminal Command Input" />
+            </div>
+          </div>
+          <div class="quick-cmds">
+            <button class="quick-cmd-btn" data-cmd="help">help</button>
+            <button class="quick-cmd-btn" data-cmd="career">career</button>
+            <button class="quick-cmd-btn" data-cmd="security">security</button>
+            <button class="quick-cmd-btn" data-cmd="matrix">matrix</button>
+            <button class="quick-cmd-btn" data-cmd="clear">clear</button>
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- 3. INTERACTIVE CYBER TERMINAL -->
-    <section id="terminal" class="reveal-section">
-      <span class="section-kicker">02 // COMMAND INTERFACE</span>
-      <h2 class="section-heading">INTERACTIVE PORTFOLIO TERMINAL</h2>
+    <!-- SECTION B: Career Exploration (3 Pathways) -->
+    <section id="sec-b" class="reveal-section">
+      <span class="section-kicker">SECTION B // PATHWAY ANALYSIS</span>
+      <h2 class="section-heading">b) Career Exploration (Three Security-Related Pathways)</h2>
+      <p style="color:#cbd5e1; margin-bottom:1.25rem;">
+        Comparative investigation of three computing career pathways that integrate network and application security across financial systems, online gaming, and IoT hardware:
+      </p>
 
-      <div class="terminal-shell">
-        <div class="terminal-header">
-          <div class="term-dots"><span></span><span></span><span></span></div>
-          <div class="term-title">jhayaganeish@unisza-universe:~</div>
-          <div class="term-title">BASH // ES6</div>
-        </div>
-        <div class="terminal-body" id="terminal-output" aria-live="polite">
-          <div class="term-line term-success">Welcome to JHAYA//OS Interactive Shell.</div>
-          <div class="term-line">Type <span class="term-cmd">'help'</span> to view available commands, or click a quick command below.</div>
-        </div>
-        <div class="terminal-input-row">
-          <span class="term-prompt">guest@jhaya:~$</span>
-          <input type="text" id="terminal-input" placeholder="Enter command (e.g., help, about, projects, skills, matrix)..." autocomplete="off" aria-label="Terminal Command Input" />
-        </div>
-      </div>
-
-      <div class="quick-cmds">
-        <button class="quick-cmd-btn" data-cmd="help">help</button>
-        <button class="quick-cmd-btn" data-cmd="about">about</button>
-        <button class="quick-cmd-btn" data-cmd="projects">projects</button>
-        <button class="quick-cmd-btn" data-cmd="skills">skills</button>
-        <button class="quick-cmd-btn" data-cmd="education">education</button>
-        <button class="quick-cmd-btn" data-cmd="matrix">matrix</button>
-        <button class="quick-cmd-btn" data-cmd="clear">clear</button>
-      </div>
-    </section>
-
-    <!-- 4. PROJECT SHOWCASE -->
-    <section id="projects" class="reveal-section">
-      <span class="section-kicker">03 // ENGINEERING ARCHIVE</span>
-      <h2 class="section-heading">SELECTED PROJECTS &amp; PROTOTYPES</h2>
-
-      <div class="filter-bar" role="tablist" aria-label="Project Categories">
-        <button class="filter-btn active" data-filter="all">ALL SYSTEMS</button>
-        <button class="filter-btn" data-filter="iot">IOT &amp; ROBOTICS</button>
-        <button class="filter-btn" data-filter="web">WEB &amp; MOBILE</button>
-        <button class="filter-btn" data-filter="software">SOFTWARE &amp; AI</button>
-      </div>
-
-      <div class="projects-grid" id="projects-grid">
-        <!-- Project 1: FireSentrix -->
-        <article class="project-module" data-category="iot">
-          <div>
-            <div class="project-preview-canvas">
-              <div class="preview-grid-anim"></div>
-              <span class="preview-badge">FIRESENTRIX // IOT</span>
-            </div>
-            <div class="project-cat">IoT &amp; Autonomous Robotics</div>
-            <h3 class="project-title">FireSentrix</h3>
-            <p class="project-desc">
-              An intelligent IoT-based mobile fire detection and suppression prototype engineered on a wheeled chassis with flame sensing, actuation control, and real-time telemetry display.
-            </p>
-            <div class="tag-row">
-              <span class="tech-tag">Arduino / Embedded C++</span>
-              <span class="tech-tag">IR Flame Sensors</span>
-              <span class="tech-tag">2WD Chassis</span>
-              <span class="tech-tag">OLED &amp; Servo</span>
-            </div>
-          </div>
-          <button class="inspect-btn" data-project="firesetrix">INSPECT MODULE &rarr;</button>
-        </article>
-
-        <!-- Project 2: Robotics & Competition -->
-        <article class="project-module" data-category="iot">
-          <div>
-            <div class="project-preview-canvas">
-              <div class="preview-grid-anim"></div>
-              <span class="preview-badge">MECHATRONICS // LAB</span>
-            </div>
-            <div class="project-cat">Robotics &amp; Competitions</div>
-            <h3 class="project-title">Autonomous Robotics &amp; Competition Builds</h3>
-            <p class="project-desc">
-              Hardware-software integration projects built for university robotics challenges and technical showcases, focusing on sensor fusion, motor control, and embedded logic.
-            </p>
-            <div class="tag-row">
-              <span class="tech-tag">Microcontrollers</span>
-              <span class="tech-tag">Sensor Integration</span>
-              <span class="tech-tag">C/C++</span>
-              <span class="tech-tag">[PLACEHOLDER: COMPETITION NAME]</span>
-            </div>
-          </div>
-          <button class="inspect-btn" data-project="robotics">INSPECT MODULE &rarr;</button>
-        </article>
-
-        <!-- Project 3: Web Development -->
-        <article class="project-module" data-category="web">
-          <div>
-            <div class="project-preview-canvas">
-              <div class="preview-grid-anim"></div>
-              <span class="preview-badge">WEB // FULL-STACK</span>
-            </div>
-            <div class="project-cat">Web Development</div>
-            <h3 class="project-title">Full-Stack Web &amp; API Applications</h3>
-            <p class="project-desc">
-              Responsive web applications built with modern frontend interfaces, backend business logic, relational database integration, and live external XML/REST data parsing.
-            </p>
-            <div class="tag-row">
-              <span class="tech-tag">HTML5 / CSS3 / JS</span>
-              <span class="tech-tag">PHP / Laravel</span>
-              <span class="tech-tag">SQL / ERD</span>
-              <span class="tech-tag">XML / REST APIs</span>
-            </div>
-          </div>
-          <button class="inspect-btn" data-project="webdev">INSPECT MODULE &rarr;</button>
-        </article>
-
-        <!-- Project 4: Software & AI -->
-        <article class="project-module" data-category="software">
-          <div>
-            <div class="project-preview-canvas">
-              <div class="preview-grid-anim"></div>
-              <span class="preview-badge">CORE // SYSTEMS</span>
-            </div>
-            <div class="project-cat">Software &amp; Emerging Tech</div>
-            <h3 class="project-title">Cross-Platform Apps &amp; Distributed Systems</h3>
-            <p class="project-desc">
-              Multi-screen mobile apps developed in Flutter/Dart alongside distributed system simulations exploring node consistency, fault recovery, and algorithm optimization.
-            </p>
-            <div class="tag-row">
-              <span class="tech-tag">Flutter / Dart</span>
-              <span class="tech-tag">Java</span>
-              <span class="tech-tag">Python</span>
-              <span class="tech-tag">Network Security</span>
-            </div>
-          </div>
-          <button class="inspect-btn" data-project="software">INSPECT MODULE &rarr;</button>
-        </article>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:17%;">Criterion</th>
+              <th style="width:28%;">Career 1: Application Security (AppSec) Engineer (FinTech)</th>
+              <th style="width:27%;">Career 2: Game Security &amp; Anti-Cheat Engineer</th>
+              <th style="width:28%;">Career 3: IoT Security Engineer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Main Responsibilities</strong></td>
+              <td>Conduct secure code reviews, API penetration testing, threat modeling, and vulnerability remediation across digital banking web/mobile apps and payment gateways.</td>
+              <td>Protect multiplayer game servers from DDoS attacks, prevent packet spoofing and client memory tampering, secure virtual economies, and engineer anti-cheat detection.</td>
+              <td>Secure embedded device firmware, hardware interfaces, edge-to-cloud telemetry protocols (MQTT/TLS), and wireless networks against physical and remote exploits.</td>
+            </tr>
+            <tr>
+              <td><strong>Technical Skills</strong></td>
+              <td>Web/Mobile stacks (Java, PHP/Laravel, Flutter/Dart), REST/XML APIs, OWASP Top 10 &amp; MASVS, OAuth 2.0/JWT, TLS 1.3/HTTPS, Burp Suite, SAST/DAST pipelines.</td>
+              <td>C++, Python, UDP/TCP network protocol inspection, reverse engineering, memory protection, DDoS mitigation, server-side authority validation, cryptography.</td>
+              <td>Embedded C/C++, Python, RTOS/Linux, TCP/IP, Wi-Fi/BLE/MQTT protocols, X.509 device certificates, firmware extraction/auditing, hardware debugging.</td>
+            </tr>
+            <tr>
+              <td><strong>Personal / Professional Skills</strong></td>
+              <td>Clear communication with software developers, risk prioritization, regulatory compliance awareness, and structured analytical problem-solving.</td>
+              <td>Adversarial mindset, rapid incident response during live operations, attention to low-latency performance trade-offs, and cross-team collaboration.</td>
+              <td>Cross-disciplinary teamwork (hardware + software), meticulous troubleshooting under resource constraints, and clear technical documentation.</td>
+            </tr>
+            <tr>
+              <td><strong>Qualifications &amp; Certifications</strong></td>
+              <td>B.Sc. in Computer Science / Software Engineering; CompTIA Security+, Certified Secure Software Lifecycle Professional (CSSLP), Burp Suite Certified Practitioner (BSCP).</td>
+              <td>B.Sc. in Computer Science / Game Engineering; CompTIA Security+, GIAC Reverse Engineering Malware (GREM), Offensive Security Certified Professional (OSCP).</td>
+              <td>B.Sc. in Computer Science / Embedded Systems; CompTIA Security+, Certified IoT Security Practitioner (CIoTSP), GIAC Global Industrial Cyber Security Professional (GICSP).</td>
+            </tr>
+            <tr>
+              <td><strong>Possible Industries</strong></td>
+              <td>Digital banking, e-wallets, payment gateways, FinTech startups, InsurTech, enterprise e-commerce platforms.</td>
+              <td>AAA &amp; mobile game studios, esports platforms, cloud gaming providers, digital distribution storefronts.</td>
+              <td>Smart manufacturing (Industry 4.0), autonomous robotics, smart buildings, medical devices, connected automotive.</td>
+            </tr>
+            <tr>
+              <td><strong>Career Progression</strong></td>
+              <td>Software Developer &rarr; Junior AppSec Engineer &rarr; Senior AppSec Engineer &rarr; Product Security Architect / CISO track.</td>
+              <td>Game Network Programmer &rarr; Anti-Cheat / Game Security Engineer &rarr; Lead Game Security Architect &rarr; Director of Trust &amp; Safety.</td>
+              <td>Embedded / IoT Developer &rarr; IoT Security Engineer &rarr; Senior CPS / IoT Security Architect &rarr; Principal Hardware Security Lead.</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
-    <!-- 5. EDUCATION AND ACHIEVEMENTS -->
-    <section id="education" class="reveal-section">
-      <span class="section-kicker">04 // VERIFIED CHRONOLOGY</span>
-      <h2 class="section-heading">EDUCATION &amp; TECHNICAL MILESTONES</h2>
+    <!-- SECTION C: Selected Career and Relevance to Network Security -->
+    <section id="sec-c" class="reveal-section">
+      <span class="section-kicker">SECTION C // ROLE DEEP DIVE</span>
+      <h2 class="section-heading">c) My Selected Career and Its Relevance to Network Security</h2>
 
-      <div class="timeline-container">
-        <div class="timeline-node">
-          <div class="timeline-date">ONGOING // HIGHER EDUCATION</div>
-          <h3 class="timeline-title">Bachelor of Computer Science</h3>
-          <div class="timeline-org">Universiti Sultan Zainal Abidin (UniSZA), Terengganu, Malaysia</div>
-          <p class="timeline-detail">
-            Pursuing undergraduate studies in Computer Science with hands-on coursework spanning Software Engineering, Computer Network Security, Distributed Systems, Databases, Mobile Development, and Algorithm Design.
+      <div class="cyber-panel">
+        <p><span class="highlight-cyan">Selected Career Pathway:</span> <strong>Application Security (AppSec) Engineer — FinTech &amp; Financial Systems</strong></p>
+
+        <h3>1. Why I Selected This Career &amp; How It Relates to My Interests</h3>
+        <p>
+          I selected <strong>Application Security Engineering</strong> because it combines my passion for building functional web and mobile software with the high-impact responsibility of defending financial platforms. Money-based applications—such as digital banks, e-wallets, and cross-border currency exchange platforms—handle sensitive financial transactions over public networks, making robust security engineering essential to maintaining user trust.
+        </p>
+
+        <h3>2. Connection to My Existing Academic Background</h3>
+        <p>
+          My Computer Science coursework and practical projects at UniSZA directly support this career path. Developing a <strong>Currency Exchange Web Application</strong> that consumes live XML exchange-rate data gave me hands-on experience implementing input sanitization and network error handling for financial data feeds. Additionally, building mobile applications in <strong>Flutter</strong> (<em>Jhaya Travel Agency</em>, <em>LABTEST</em>), designing relational schemas (<em>Seri Mawar Wedding Hall ERD</em>), and simulating replication and node failure recovery in my <strong>Java Distributed Library Management System</strong> provided practical insight into how client-server architectures communicate and where network vulnerabilities emerge.
+        </p>
+
+        <h3>3. Where Network Security Is Relevant &amp; Key Security Responsibilities</h3>
+        <ul>
+          <li><strong>Secure Network Communication (TLS / HTTPS &amp; Certificate Pinning):</strong> Configuring TLS 1.3 encryption and mobile certificate pinning so attackers on untrusted public Wi-Fi networks cannot perform Man-in-the-Middle (MitM) interception or session hijacking.</li>
+          <li><strong>API Security &amp; Integrity Verification:</strong> Protecting REST and XML financial APIs against replay attacks, injection payloads, and parameter tampering using HMAC request signing, strict schema validation, and API gateway rate limiting.</li>
+          <li><strong>Authentication &amp; Access Control:</strong> Implementing multi-factor authentication (MFA), short-lived OAuth 2.0 / OpenID Connect tokens, and role-based access control to block credential stuffing and unauthorized account access.</li>
+          <li><strong>Application Vulnerability Auditing:</strong> Reviewing source code and network traffic against the <em>OWASP Top 10</em> and <em>OWASP Mobile Application Security Verification Standard (MASVS)</em> to eliminate SQL injection, Cross-Site Scripting (XSS), and Broken Object Level Authorization (BOLA).</li>
+          <li><strong>Data Protection &amp; Regulatory Compliance:</strong> Ensuring personally identifiable information (PII) and payment data are encrypted in transit and at rest in alignment with Bank Negara Malaysia's Risk Management in Technology (RMiT) and PCI-DSS standards.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION D: Future Prospects and Emerging Developments -->
+    <section id="sec-d" class="reveal-section">
+      <span class="section-kicker">SECTION D // FUTURE HORIZON</span>
+      <h2 class="section-heading">d) Future Prospects and Emerging Developments</h2>
+
+      <div class="dual-grid">
+        <div class="cyber-panel">
+          <h3>1. AI-Driven Cyber Threats &amp; Automated AppSec</h3>
+          <p>
+            <strong>(a) How It Changes the Selected Career:</strong> Threat actors increasingly leverage generative AI and automated botnets to discover zero-day API flaws, bypass traditional CAPTCHAs, and execute adaptive credential-stuffing attacks against financial apps. Consequently, AppSec Engineers are transitioning from manual, periodic security audits toward orchestrating automated, AI-assisted Static and Dynamic Application Security Testing (SAST/DAST) inside continuous deployment pipelines.
           </p>
+          <p><strong>(b) New Security Knowledge &amp; Skills Required:</strong></p>
+          <ul>
+            <li>Integrating automated SAST/DAST scanners into CI/CD pipelines (DevSecOps) and filtering false positives efficiently.</li>
+            <li>Defending AI-powered FinTech services (chatbots, credit/fraud scoring models) against prompt injection and adversarial input manipulation.</li>
+            <li>Implementing behavioral bot detection and adaptive API throttling to stop automated network-level abuse.</li>
+          </ul>
         </div>
 
-        <div class="timeline-node">
-          <div class="timeline-date">TECHNICAL COMPETITIONS &amp; HACKATHONS</div>
-          <h3 class="timeline-title">National-Level &amp; Coding Competition Participation</h3>
-          <div class="timeline-org">Verified Event &amp; Hackathon Engagements</div>
-          <p class="timeline-detail">
-            Active participant in national-level digital innovation hackathons, software testing challenges, and university coding events—collaborating in agile teams to architect rapid prototypes under strict deadlines. [EDITABLE PLACEHOLDER: Add specific medal/ranking details if applicable]
+        <div class="cyber-panel">
+          <h3>2. Zero Trust Architecture (ZTA) &amp; Post-Quantum Cryptography</h3>
+          <p>
+            <strong>(a) How It Changes the Selected Career:</strong> Modern cloud-native financial platforms have outgrown traditional firewall-perimeter defenses. Under <em>Zero Trust</em>, every microservice and API call must be continuously authenticated and encrypted regardless of network origin. Simultaneously, banks and payment networks are preparing for <em>Post-Quantum Cryptography (PQC)</em> to prevent "harvest now, decrypt later" attacks against long-lived financial records.
           </p>
-        </div>
-
-        <div class="timeline-node">
-          <div class="timeline-date">ROBOTICS &amp; HARDWARE PROTOTYPING</div>
-          <h3 class="timeline-title">Robotics Competitions &amp; Embedded Systems</h3>
-          <div class="timeline-org">Hardware Innovation &amp; Engineering Teams</div>
-          <p class="timeline-detail">
-            Designed, wired, and programmed microcontroller-driven robotics prototypes including FireSentrix, bridging sensor telemetry with autonomous physical actuation.
-          </p>
-        </div>
-
-        <div class="timeline-node">
-          <div class="timeline-date">COMMUNITY &amp; CAMPUS ENGAGEMENT</div>
-          <h3 class="timeline-title">Leadership, Volunteering &amp; Technical Events</h3>
-          <div class="timeline-org">University Initiatives &amp; Student Programs</div>
-          <p class="timeline-detail">
-            Contributed to event logistics, program coordination, and university debating activities—building communication, teamwork, and organizational discipline alongside technical execution.
-          </p>
+          <p><strong>(b) New Security Knowledge &amp; Skills Required:</strong></p>
+          <ul>
+            <li>Configuring mutual TLS (mTLS), workload identity verification, and fine-grained Identity and Access Management (IAM) across cloud microservices.</li>
+            <li>Designing cryptographically agile applications capable of migrating smoothly to NIST-standardized post-quantum encryption algorithms (such as ML-KEM) without breaking core services.</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- 6. TECHNICAL SKILLS (No Invented Proficiency Bars) -->
-    <section id="skills" class="reveal-section">
-      <span class="section-kicker">05 // CAPABILITY MATRIX</span>
-      <h2 class="section-heading">TECHNICAL ARSENAL</h2>
+    <!-- SECTION E: Transferable Skills and Competency Gaps -->
+    <section id="sec-e" class="reveal-section">
+      <span class="section-kicker">SECTION E // READINESS AUDIT</span>
+      <h2 class="section-heading">e) My Transferable Skills and Competency Gaps</h2>
+      <p style="color:#cbd5e1; margin-bottom:1.25rem;">
+        Self-evaluation comparing my current technical and professional capabilities against the industry requirements of a FinTech Application Security Engineer:
+      </p>
 
-      <div class="skills-matrix">
-        <div class="skill-cluster">
-          <h3>PROGRAMMING LANGUAGES</h3>
-          <div class="skill-nodes">
-            <span class="skill-node">Java</span>
-            <span class="skill-node">Python</span>
-            <span class="skill-node">C / C++</span>
-            <span class="skill-node">JavaScript (ES6+)</span>
-            <span class="skill-node">PHP</span>
-            <span class="skill-node">Dart</span>
-            <span class="skill-node">SQL</span>
-          </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Career Requirement</th>
+              <th>My Current Capability</th>
+              <th>Evidence</th>
+              <th>Gap</th>
+              <th>Improvement Needed</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Software &amp; API Development</strong></td>
+              <td>Intermediate</td>
+              <td>Currency Exchange Web App (live XML API validation), <em>Jhaya Travel Agency</em> &amp; <em>LABTEST</em> (Flutter), PHP/Laravel &amp; Java coursework</td>
+              <td><span class="badge gap-min">Minor</span></td>
+              <td>Implementing OAuth 2.0 / JWT authentication, HMAC request signing, and OWASP MASVS mobile hardening</td>
+            </tr>
+            <tr>
+              <td><strong>Programming &amp; Scripting</strong></td>
+              <td>Intermediate</td>
+              <td>Java, Python, PHP, Dart, and Arduino C++ coursework &amp; <em>FireSentrix</em> autonomous robotics prototype</td>
+              <td><span class="badge gap-min">Minor</span></td>
+              <td>Writing Python security automation scripts for API fuzzing and HTTP log analysis</td>
+            </tr>
+            <tr>
+              <td><strong>Database &amp; Data Protection</strong></td>
+              <td>Intermediate</td>
+              <td><em>Seri Mawar Wedding Hall</em> ERD &amp; relational database design; SQL coursework</td>
+              <td><span class="badge gap-mod">Moderate</span></td>
+              <td>Database encryption at rest, parameterized query auditing against SQL injection, and secrets management</td>
+            </tr>
+            <tr>
+              <td><strong>Networking &amp; Distributed Systems</strong></td>
+              <td>Foundational&ndash;Intermediate</td>
+              <td>Java Distributed Library Management System (3-node replication, consistency, fault recovery) &amp; CSA30203 coursework</td>
+              <td><span class="badge gap-mod">Moderate</span></td>
+              <td>Hands-on TLS packet analysis in Wireshark, mutual TLS (mTLS), and API gateway firewall rules</td>
+            </tr>
+            <tr>
+              <td><strong>Web/API Penetration Testing &amp; SAST/DAST</strong></td>
+              <td>Beginner</td>
+              <td>Incident analysis of phishing and ransomware defense controls (MFA, EDR, SIEM)</td>
+              <td><span class="badge gap-maj">Major</span></td>
+              <td>Practical proficiency with Burp Suite, OWASP ZAP, and automated CI/CD vulnerability scanners</td>
+            </tr>
+            <tr>
+              <td><strong>Problem Solving, Teamwork &amp; Communication</strong></td>
+              <td>Strong</td>
+              <td>Multi-member web service presentation, <em>NexG GodamLah 2.0</em> Smart ID hackathon, technical reports &amp; literature reviews</td>
+              <td><span class="badge gap-min">Minimal</span></td>
+              <td>Authoring formal STRIDE threat models and developer-ready vulnerability remediation reports</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION F: Personal Career Development Plan -->
+    <section id="sec-f" class="reveal-section">
+      <span class="section-kicker">SECTION F // ACTION ROADMAP</span>
+      <h2 class="section-heading">f) My Personal Career Development Plan</h2>
+      <p style="color:#cbd5e1; margin-bottom:1.25rem;">
+        A structured 12-month action plan designed to close my identified competency gaps and prepare for entry-level Application Security roles:
+      </p>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:22%;">Goal</th>
+              <th style="width:36%;">Action</th>
+              <th style="width:26%;">Expected Evidence</th>
+              <th style="width:16%;">Timeline</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Master Web &amp; API Security Fundamentals</strong></td>
+              <td>Complete PortSwigger Web Security Academy learning paths (SQLi, XSS, Authentication, API Testing) and OWASP Top 10 labs.</td>
+              <td>PortSwigger profile progress screenshots &amp; lab write-up notes</td>
+              <td>Months 1&ndash;3</td>
+            </tr>
+            <tr>
+              <td><strong>2. Harden Existing Software Portfolio</strong></td>
+              <td>Conduct a formal STRIDE threat model and implement HTTPS/TLS enforcement, rate limiting, and JWT authentication on my Currency Exchange and Flutter apps.</td>
+              <td>Updated GitHub repository commits, architecture diagram, and security audit write-up</td>
+              <td>Months 2&ndash;4</td>
+            </tr>
+            <tr>
+              <td><strong>3. Build Practical AppSec &amp; Network Tooling Skills</strong></td>
+              <td>Practice TLS packet inspection in Wireshark and complete TryHackMe <em>Web Application Pentesting</em> and <em>DevSecOps</em> rooms.</td>
+              <td>TryHackMe public profile badges &amp; Wireshark packet analysis screenshots</td>
+              <td>Months 3&ndash;6</td>
+            </tr>
+            <tr>
+              <td><strong>4. Earn Industry Security Certification</strong></td>
+              <td>Prepare for and pass the <strong>CompTIA Security+ (SY0-701)</strong> certification exam to validate core network and application security competency.</td>
+              <td>Official CompTIA digital certificate &amp; Credly verification badge</td>
+              <td>Months 6&ndash;9</td>
+            </tr>
+            <tr>
+              <td><strong>5. Gain FinTech / AppSec Industry Experience</strong></td>
+              <td>Apply for Application Security or Secure Software Engineering internships/graduate roles at Malaysian banks and FinTech organizations.</td>
+              <td>Tailored technical CV, LinkedIn portfolio, and internship completion logbook</td>
+              <td>Months 6&ndash;12</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION G: Personal Reflection -->
+    <section id="sec-g" class="reveal-section">
+      <span class="section-kicker">SECTION G // SELF-REFLECTION</span>
+      <h2 class="section-heading">g) Personal Reflection</h2>
+
+      <div class="reflection-list">
+        <div class="reflection-item">
+          <h3>1. What I Learned About My Selected Career</h3>
+          <p>
+            Exploring Application Security Engineering showed me that security is not a gatekeeping barrier added after coding finishes—it is an engineering discipline integrated into every stage of software design. In financial systems, every API endpoint, currency feed, and user session carries direct monetary risk, requiring an engineer who understands both clean software architecture and adversarial attack paths.
+          </p>
         </div>
 
-        <div class="skill-cluster">
-          <h3>WEB DEVELOPMENT</h3>
-          <div class="skill-nodes">
-            <span class="skill-node">HTML5</span>
-            <span class="skill-node">CSS3</span>
-            <span class="skill-node">Laravel</span>
-            <span class="skill-node">REST &amp; XML APIs</span>
-            <span class="skill-node">Responsive UI/UX</span>
-            <span class="skill-node">Three.js / GSAP</span>
-          </div>
+        <div class="reflection-item">
+          <h3>2. How My Understanding of Network Security Has Changed</h3>
+          <p>
+            Before taking CSA30203 and completing this career exploration, I associated network security primarily with perimeter hardware such as firewalls and routers. I now understand how deeply network security operates inside the application layer—from TLS 1.3 handshakes and certificate validation to JWT session tokens, API gateway throttling, and Zero Trust micro-segmentation.
+          </p>
         </div>
 
-        <div class="skill-cluster">
-          <h3>IOT &amp; EMBEDDED SYSTEMS</h3>
-          <div class="skill-nodes">
-            <span class="skill-node">Arduino</span>
-            <span class="skill-node">ESP Microcontrollers</span>
-            <span class="skill-node">Sensor Integration</span>
-            <span class="skill-node">Servo &amp; Motor Drivers</span>
-            <span class="skill-node">OLED Displays</span>
-            <span class="skill-node">Hardware Prototyping</span>
-          </div>
+        <div class="reflection-item">
+          <h3>3. Which of My Existing Skills Could Help Me Enter This Career</h3>
+          <p>
+            My strongest advantage is my hands-on software and systems development background. Having built Flutter mobile apps, a live XML Currency Exchange web application, a Java distributed node simulation, and the <em>FireSentrix</em> embedded IoT project, I already understand how developers build systems and where network requests break—allowing me to identify flaws and propose practical code-level fixes.
+          </p>
         </div>
 
-        <div class="skill-cluster">
-          <h3>ARTIFICIAL INTELLIGENCE</h3>
-          <div class="skill-nodes">
-            <span class="skill-node">Edge Computer Vision</span>
-            <span class="skill-node">Machine Learning Basics</span>
-            <span class="skill-node">Data Analytics</span>
-            <span class="skill-node">AI-Assisted Workflows</span>
-          </div>
+        <div class="reflection-item">
+          <h3>4. My Most Important Competency Gap</h3>
+          <p>
+            My most significant competency gap is hands-on offensive and defensive AppSec tooling—specifically intercepting and manipulating HTTP/API traffic with <strong>Burp Suite</strong>, analyzing encrypted handshakes in <strong>Wireshark</strong>, and configuring automated SAST/DAST vulnerability checks inside CI/CD pipelines.
+          </p>
         </div>
 
-        <div class="skill-cluster">
-          <h3>DEVELOPMENT TOOLS</h3>
-          <div class="skill-nodes">
-            <span class="skill-node">Git &amp; GitHub</span>
-            <span class="skill-node">VS Code</span>
-            <span class="skill-node">Android Studio</span>
-            <span class="skill-node">Arduino IDE</span>
-            <span class="skill-node">XAMPP</span>
-          </div>
-        </div>
-
-        <div class="skill-cluster">
-          <h3>OTHER TECHNICAL SKILLS</h3>
-          <div class="skill-nodes">
-            <span class="skill-node">Flutter Mobile Dev</span>
-            <span class="skill-node">Network Security Basics</span>
-            <span class="skill-node">Database Design (ERD)</span>
-            <span class="skill-node">Distributed Systems</span>
-            <span class="skill-node">System Analysis</span>
-          </div>
+        <div class="reflection-item">
+          <h3>5. The First Action I Am Personally Committed to Taking</h3>
+          <p>
+            Within the next two weeks, I am personally committed to registering for PortSwigger Web Security Academy, completing the <em>Authentication</em> and <em>API Testing</em> lab modules, and publishing a documented <strong>STRIDE Threat Model &amp; Security Hardening Report</strong> for my Currency Exchange web application on GitHub.
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- 7. CONTACT SECTION -->
-    <section id="contact" class="reveal-section">
-      <span class="section-kicker">06 // ESTABLISH UPLINK</span>
-      <h2 class="section-heading">LET'S BUILD SOMETHING EXTRAORDINARY.</h2>
+    <!-- SECTION H: Supporting Evidence and References -->
+    <section id="sec-h" class="reveal-section">
+      <span class="section-kicker">SECTION H // VERIFICATION &amp; CITATIONS</span>
+      <h2 class="section-heading">h) Supporting Evidence and References</h2>
+      <p style="color:#cbd5e1; margin-bottom:1rem;">
+        Documented evidence of my personal projects, hackathon certifications, industry job market research, professional profile, and cited references:
+      </p>
 
-      <div class="contact-grid">
-        <div>
-          <p style="color:#cbd5e1; line-height:1.8; margin-bottom:1.5rem;">
-            Looking for a driven Computer Science intern, software engineering collaborator, or IoT/AI builder? Transmit a signal through any channel below.
-          </p>
-
-          <a href="#" class="btn-cyber magnetic" id="download-cv-btn" download>DOWNLOAD CV (PDF) &darr;</a>
-
-          <div class="contact-channels">
-            <a href="mailto:[YOUR_EMAIL@EXAMPLE.COM]" class="channel-link">
-              <span>EMAIL // [YOUR_EMAIL@EXAMPLE.COM]</span>
-              <span>&nearr;</span>
-            </a>
-            <a href="https://github.com/jhayaganeishyogamanalan" target="_blank" rel="noopener noreferrer" class="channel-link">
-              <span>GITHUB // @jhayaganeishyogamanalan</span>
-              <span>&nearr;</span>
-            </a>
-            <a href="[YOUR_LINKEDIN_URL]" target="_blank" rel="noopener noreferrer" class="channel-link">
-              <span>LINKEDIN // [ADD YOUR LINKEDIN PROFILE]</span>
-              <span>&nearr;</span>
-            </a>
-          </div>
+      <h3 class="sub-heading-h">1. Relevant Personal Projects</h3>
+      <div class="evidence-grid">
+        <div class="evidence-card">
+          <img src="assets/project-currency.png" alt="Currency Exchange XML Web Application" onerror="this.style.display='none'">
+          <span class="evidence-tag">WEB SERVICE &amp; API VALIDATION</span>
+          <h4>Currency Exchange Web Application</h4>
+          <p>Built a web service converting US Dollars using live XML exchange-rate data with strict input validation and network error handling—demonstrating secure external API consumption.</p>
         </div>
 
-        <form class="cyber-form" id="contact-form" novalidate>
-          <div class="form-group">
-            <label for="sender-name">IDENTIFIER // YOUR NAME</label>
-            <input type="text" id="sender-name" name="name" placeholder="Enter your name" required />
-          </div>
-          <div class="form-group">
-            <label for="sender-email">RETURN ADDRESS // YOUR EMAIL</label>
-            <input type="email" id="sender-email" name="email" placeholder="you@domain.com" required />
-          </div>
-          <div class="form-group">
-            <label for="sender-msg">PAYLOAD // MESSAGE</label>
-            <textarea id="sender-msg" name="message" rows="4" placeholder="Write your message, opportunity, or collaboration idea..." required></textarea>
-          </div>
-          <button type="submit" class="btn-cyber magnetic" style="width:100%; justify-content:center;">TRANSMIT MESSAGE &rarr;</button>
-          <div class="form-feedback" id="form-feedback" role="status" aria-live="polite"></div>
-        </form>
+        <div class="evidence-card">
+          <img src="assets/project-distributed.png" alt="Java Distributed Library Management System" onerror="this.style.display='none'">
+          <span class="evidence-tag">DISTRIBUTED SYSTEMS</span>
+          <h4>Java Distributed Library Management System</h4>
+          <p>Engineered a 3-node distributed simulation evaluating naming lookup services, sequential vs. eventual consistency, and automated node failure recovery.</p>
+        </div>
+
+        <div class="evidence-card">
+          <img src="assets/project-firesentrix.png" alt="FireSentrix Autonomous IoT Robotics Project" onerror="this.style.display='none'">
+          <span class="evidence-tag">IOT &amp; EMBEDDED HARDWARE</span>
+          <h4>FireSentrix Autonomous Robotics Prototype</h4>
+          <p>Designed a mobile 2WD fire-localization and suppression system integrating IR flame sensors, OLED telemetry display, and servo-actuated response mechanisms.</p>
+        </div>
+      </div>
+
+      <h3 class="sub-heading-h">2. Certifications &amp; Technical Competitions</h3>
+      <div class="evidence-grid">
+        <div class="evidence-card">
+          <img src="assets/cert-godamlah.png" alt="NexG GodamLah 2.0 Smart ID Hackathon" onerror="this.style.display='none'">
+          <span class="evidence-tag">NATIONAL HACKATHON</span>
+          <h4>NexG GodamLah 2.0 &mdash; Smart ID Hackathon</h4>
+          <p>Participated in designing digital identity and smart verification workflows, applying authentication and identity protection concepts.</p>
+        </div>
+
+        <div class="evidence-card">
+          <img src="assets/cert-novitech.png" alt="NoviTech R&D AI & Data Analytics Masterclasses" onerror="this.style.display='none'">
+          <span class="evidence-tag">TECHNICAL TRAINING</span>
+          <h4>NoviTech R&amp;D &mdash; AI &amp; Data Analytics</h4>
+          <p>Completed structured training challenges in Artificial Intelligence and Data Analytics, supporting anomaly detection and security analytics foundations.</p>
+        </div>
+      </div>
+
+      <h3 class="sub-heading-h">3. Industry Job Advertisements (Career Market Evidence)</h3>
+      <div class="evidence-grid">
+        <div class="evidence-card">
+          <img src="assets/job-appsec.png" alt="Application Security Engineer Job Posting" onerror="this.style.display='none'">
+          <span class="evidence-tag">JOB AD 01 // FINTECH</span>
+          <h4>Application Security Engineer (Malaysia)</h4>
+          <p>Sourced from JobStreet / LinkedIn Malaysia &mdash; verifies industry demand for OWASP Top 10 auditing, REST API security, SAST/DAST tools, and secure SDLC knowledge.</p>
+        </div>
+
+        <div class="evidence-card">
+          <img src="assets/job-gamesec.png" alt="Game Security Engineer Job Posting" onerror="this.style.display='none'">
+          <span class="evidence-tag">JOB AD 02 // GAMING</span>
+          <h4>Game Security &amp; Anti-Cheat Engineer</h4>
+          <p>Sourced from LinkedIn &mdash; verifies requirements in C++, network packet validation, DDoS mitigation, and reverse-engineering defense.</p>
+        </div>
+
+        <div class="evidence-card">
+          <img src="assets/job-iotsec.png" alt="IoT Security Engineer Job Posting" onerror="this.style.display='none'">
+          <span class="evidence-tag">JOB AD 03 // EMBEDDED &amp; IOT</span>
+          <h4>IoT / Embedded Security Engineer</h4>
+          <p>Sourced from LinkedIn &mdash; verifies requirements in firmware auditing, MQTT/TLS encryption, and hardware device authentication.</p>
+        </div>
+      </div>
+
+      <h3 class="sub-heading-h">4. Curriculum Vitae &amp; Professional Profiles</h3>
+      <div class="cyber-panel" style="margin-bottom:1.5rem;">
+        <p>Access my updated Curriculum Vitae and source code repositories below:</p>
+        <div style="display:flex; flex-wrap:wrap; gap:0.85rem; margin-top:0.8rem;">
+          <a href="assets/Jhayaganeish_CV.pdf" target="_blank" rel="noopener noreferrer" class="btn-cyber magnetic">DOWNLOAD CV (PDF) &darr;</a>
+          <a href="https://github.com/jhayaganeishyogamanalan" target="_blank" rel="noopener noreferrer" class="btn-cyber btn-cyber-outline magnetic">GITHUB PROFILE &nearr;</a>
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="btn-cyber btn-cyber-outline magnetic">LINKEDIN PROFILE &nearr;</a>
+        </div>
+      </div>
+
+      <h3 class="sub-heading-h">5. References</h3>
+      <div class="cyber-panel">
+        <ul>
+          <li>Bank Negara Malaysia (BNM). (2020). <em>Risk Management in Technology (RMiT) Policy Document</em>. Kuala Lumpur: Bank Negara Malaysia.</li>
+          <li>CompTIA. (2024). <em>CompTIA Security+ (SY0-701) Certification Exam Objectives</em>. Downers Grove, IL: CompTIA, Inc.</li>
+          <li>National Institute of Standards and Technology (NIST). (2020). <em>Zero Trust Architecture (NIST Special Publication 800-207)</em>. U.S. Department of Commerce.</li>
+          <li>OWASP Foundation. (2023). <em>OWASP API Security Top 10 &amp; Mobile Application Security Verification Standard (MASVS)</em>. Retrieved from https://owasp.org</li>
+        </ul>
       </div>
     </section>
   </main>
 
   <footer>
-    <p>SYSTEM ARCHITECTED BY JHAYAGANEISH // UNIVERSITI SULTAN ZAINAL ABIDIN (UNISZA)</p>
-    <p style="margin-top:0.4rem; opacity:0.7;">HINT: TRY TYPING 'matrix' IN THE TERMINAL OR ENTERING THE KONAMI CODE ON YOUR KEYBOARD.</p>
+    <p>JHAYAGANEISH A/L YOGAMANALAN &bull; BACHELOR OF COMPUTER SCIENCE, UNIVERSITI SULTAN ZAINAL ABIDIN (UNISZA)</p>
+    <p style="margin-top:0.35rem; opacity:0.75;">CSA30203 SPECIAL TOPICS IN COMPUTER NETWORK SECURITY &bull; INDIVIDUAL E-PORTFOLIO</p>
   </footer>
-
-  <!-- Project Detail Modal -->
-  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-panel">
-      <button class="modal-close" id="modal-close" aria-label="Close Modal">ESC // CLOSE</button>
-      <div class="project-cat" id="modal-cat">CATEGORY</div>
-      <h3 class="project-title" id="modal-title" style="font-size:1.5rem; margin-bottom:1rem;">PROJECT TITLE</h3>
-      <p id="modal-body" style="color:#cbd5e1; line-height:1.75; margin-bottom:1.2rem;"></p>
-      <div class="tag-row" id="modal-tags"></div>
-      <div class="placeholder-note" id="modal-placeholder"></div>
-    </div>
-  </div>
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      /* ---------------------------------------------------------
-         1. BOOT PRELOADER SEQUENCE
-      --------------------------------------------------------- */
+      /* 1. BOOT PRELOADER */
       const preloader = document.getElementById('preloader');
       const bootLog = document.getElementById('boot-log');
       const bootBar = document.getElementById('boot-bar');
       const bootPercent = document.getElementById('boot-percent');
 
       const bootSteps = [
-        '> Initializing JHAYA//OS kernel...',
-        '> Mounting Three.js spatial environment...',
-        '> Synchronizing Asia/Kuala_Lumpur telemetry...',
-        '> Access granted. Welcome to the universe.'
+        '> Initializing CSA30203 E-Portfolio environment...',
+        '> Loading Three.js spatial security mesh...',
+        '> Verifying sections [A] through [H]...',
+        '> System online. Welcome, Lecturer & Visitors.'
       ];
 
       if (prefersReducedMotion) {
@@ -1562,21 +1392,19 @@
               if (window.gsap) {
                 gsap.to(preloader, {
                   opacity: 0,
-                  duration: 0.65,
+                  duration: 0.6,
                   ease: 'power2.inOut',
                   onComplete: () => { preloader.style.display = 'none'; }
                 });
               } else {
                 preloader.style.display = 'none';
               }
-            }, 300);
+            }, 250);
           }
-        }, 280);
+        }, 250);
       }
 
-      /* ---------------------------------------------------------
-         2. LIVE MALAYSIAN DIGITAL CLOCK (Asia/Kuala_Lumpur)
-      --------------------------------------------------------- */
+      /* 2. LIVE MALAYSIAN DIGITAL CLOCK (Asia/Kuala_Lumpur) */
       const clockEl = document.getElementById('my-clock');
       function updateMalaysiaClock() {
         try {
@@ -1596,9 +1424,7 @@
       updateMalaysiaClock();
       setInterval(updateMalaysiaClock, 1000);
 
-      /* ---------------------------------------------------------
-         3. CUSTOM ANIMATED CURSOR & MAGNETIC BUTTONS
-      --------------------------------------------------------- */
+      /* 3. CUSTOM ANIMATED CURSOR & MAGNETIC BUTTONS */
       const dot = document.getElementById('cursor-dot');
       const ring = document.getElementById('cursor-ring');
       let mouseX = window.innerWidth / 2;
@@ -1622,7 +1448,7 @@
       }
       if (!prefersReducedMotion) animateCursor();
 
-      document.querySelectorAll('a, button, input, textarea, .project-module, .skill-node').forEach((el) => {
+      document.querySelectorAll('a, button, input, .evidence-card, .reflection-item').forEach((el) => {
         el.addEventListener('mouseenter', () => ring.classList.add('hovered'));
         el.addEventListener('mouseleave', () => ring.classList.remove('hovered'));
       });
@@ -1631,8 +1457,8 @@
         btn.addEventListener('mousemove', (e) => {
           if (prefersReducedMotion) return;
           const rect = btn.getBoundingClientRect();
-          const x = (e.clientX - rect.left - rect.width / 2) * 0.22;
-          const y = (e.clientY - rect.top - rect.height / 2) * 0.22;
+          const x = (e.clientX - rect.left - rect.width / 2) * 0.2;
+          const y = (e.clientY - rect.top - rect.height / 2) * 0.2;
           btn.style.transform = `translate(${x}px, ${y}px)`;
         });
         btn.addEventListener('mouseleave', () => {
@@ -1640,9 +1466,7 @@
         });
       });
 
-      /* ---------------------------------------------------------
-         4. THREE.JS 3D HOLOGRAPHIC CORE & PARTICLE UNIVERSE
-      --------------------------------------------------------- */
+      /* 4. THREE.JS 3D HOLOGRAPHIC CORE & PARTICLE UNIVERSE */
       const canvas = document.getElementById('webgl-canvas');
       let matrixMode = false;
       let coreMat, particlesMat;
@@ -1657,31 +1481,28 @@
           renderer.setSize(window.innerWidth, window.innerHeight);
           renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-          // Holographic TorusKnot Neural Core
-          const coreGeo = new THREE.TorusKnotGeometry(1.55, 0.42, 120, 16);
+          const coreGeo = new THREE.TorusKnotGeometry(1.5, 0.4, 120, 16);
           coreMat = new THREE.MeshBasicMaterial({
             color: 0x00f0ff,
             wireframe: true,
             transparent: true,
-            opacity: 0.22
+            opacity: 0.2
           });
           const coreMesh = new THREE.Mesh(coreGeo, coreMat);
           coreMesh.position.set(2.3, 0.2, -1);
           scene.add(coreMesh);
 
-          // Inner Octahedron
-          const innerGeo = new THREE.OctahedronGeometry(0.95, 1);
+          const innerGeo = new THREE.OctahedronGeometry(0.92, 1);
           const innerMat = new THREE.MeshBasicMaterial({
             color: 0xff0055,
             wireframe: true,
             transparent: true,
-            opacity: 0.28
+            opacity: 0.25
           });
           const innerMesh = new THREE.Mesh(innerGeo, innerMat);
           coreMesh.add(innerMesh);
 
-          // Background Starfield / Data Particles
-          const particleCount = 650;
+          const particleCount = 600;
           const posArray = new Float32Array(particleCount * 3);
           for (let i = 0; i < particleCount * 3; i++) {
             posArray[i] = (Math.random() - 0.5) * 22;
@@ -1692,7 +1513,7 @@
             size: 0.032,
             color: 0x00f0ff,
             transparent: true,
-            opacity: 0.65
+            opacity: 0.6
           });
           const particleCloud = new THREE.Points(particlesGeo, particlesMat);
           scene.add(particleCloud);
@@ -1700,13 +1521,12 @@
           let targetX = 0;
           let targetY = 0;
           window.addEventListener('mousemove', (e) => {
-            targetX = (e.clientX / window.innerWidth - 0.5) * 0.8;
-            targetY = (e.clientY / window.innerHeight - 0.5) * 0.8;
+            targetX = (e.clientX / window.innerWidth - 0.5) * 0.75;
+            targetY = (e.clientY / window.innerHeight - 0.5) * 0.75;
           });
 
           window.addEventListener('scroll', () => {
-            const scrollY = window.scrollY;
-            coreMesh.position.y = 0.2 - scrollY * 0.0012;
+            coreMesh.position.y = 0.2 - window.scrollY * 0.001;
           });
 
           window.addEventListener('resize', () => {
@@ -1721,7 +1541,7 @@
               coreMesh.rotation.x += 0.003;
               coreMesh.rotation.y += 0.005;
               innerMesh.rotation.y -= 0.008;
-              particleCloud.rotation.y += 0.0007;
+              particleCloud.rotation.y += 0.0006;
 
               camera.position.x += (targetX - camera.position.x) * 0.04;
               camera.position.y += (-targetY - camera.position.y) * 0.04;
@@ -1735,59 +1555,49 @@
         }
       }
 
-      /* ---------------------------------------------------------
-         5. GSAP SCROLL REVEAL ANIMATIONS
-      --------------------------------------------------------- */
+      /* 5. GSAP SCROLL REVEAL */
       if (window.gsap && window.ScrollTrigger && !prefersReducedMotion) {
         gsap.registerPlugin(ScrollTrigger);
         gsap.utils.toArray('.reveal-section').forEach((sec) => {
           gsap.from(sec, {
             opacity: 0,
-            y: 36,
-            duration: 0.8,
+            y: 32,
+            duration: 0.75,
             ease: 'power3.out',
             scrollTrigger: {
               trigger: sec,
-              start: 'top 84%',
+              start: 'top 85%',
               once: true
             }
           });
         });
       }
 
-      /* ---------------------------------------------------------
-         6. MOBILE MENU TOGGLE
-      --------------------------------------------------------- */
+      /* 6. MOBILE MENU */
       const mobileMenuBtn = document.getElementById('mobile-menu-btn');
       const navLinks = document.getElementById('nav-links');
-      mobileMenuBtn.addEventListener('click', () => {
-        navLinks.classList.toggle('open');
-      });
+      mobileMenuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
       navLinks.querySelectorAll('a').forEach((link) => {
         link.addEventListener('click', () => navLinks.classList.remove('open'));
       });
 
-      /* ---------------------------------------------------------
-         7. INTERACTIVE TERMINAL & EASTER EGGS
-      --------------------------------------------------------- */
+      /* 7. INTERACTIVE TERMINAL */
       const termOutput = document.getElementById('terminal-output');
       const termInput = document.getElementById('terminal-input');
 
       const commands = {
-        help: 'Available commands: <span class="term-cmd">about</span>, <span class="term-cmd">projects</span>, <span class="term-cmd">skills</span>, <span class="term-cmd">education</span>, <span class="term-cmd">contact</span>, <span class="term-cmd">matrix</span>, <span class="term-cmd">clear</span>',
-        about: 'JHAYAGANEISH // Computer Science undergraduate at Universiti Sultan Zainal Abidin (UniSZA), Malaysia. Focused on Software Engineering, IoT, AI, Robotics & Cybersecurity.',
-        projects: 'Loaded modules: [1] FireSentrix (IoT Fire Detection & Suppression) | [2] Autonomous Robotics | [3] Full-Stack Web Apps | [4] Cross-Platform & Distributed Software.',
-        skills: 'Core stack: Java, Python, C/C++, JavaScript, PHP/Laravel, Flutter/Dart, SQL, Arduino/ESP, Edge AI, Git.',
-        education: 'Universiti Sultan Zainal Abidin (UniSZA) — Bachelor of Computer Science + Robotics & National-Level Hackathon Participation.',
-        contact: 'Scroll to #contact or email [YOUR_EMAIL@EXAMPLE.COM] | GitHub: @jhayaganeishyogamanalan',
-        sudo: '<span class="term-warn">PERMISSION DENIED:</span> Nice try! Security protocols active.',
-        hack: '<span class="term-warn">INTRUSION DETECTED:</span> Countermeasures deployed. Ethical hacking only!'
+        help: 'Commands: <span class="term-cmd">career</span>, <span class="term-cmd">security</span>, <span class="term-cmd">projects</span>, <span class="term-cmd">plan</span>, <span class="term-cmd">matrix</span>, <span class="term-cmd">clear</span>',
+        career: 'Selected Role: Application Security (AppSec) Engineer (FinTech). Explored: FinTech AppSec, Game Security & Anti-Cheat, IoT Security.',
+        security: 'Focus: TLS 1.3, API signing (HMAC), OAuth 2.0/JWT, OWASP Top 10 & MASVS, Zero Trust Architecture, Post-Quantum Cryptography.',
+        projects: 'Evidence: Currency Exchange XML Web App, Java Distributed Library System, FireSentrix IoT Robotics, NexG GodamLah 2.0.',
+        plan: '12-Month Roadmap: PortSwigger Labs (M1-3) -> STRIDE & TLS Hardening (M2-4) -> Wireshark/TryHackMe (M3-6) -> CompTIA Security+ (M6-9) -> FinTech Internship (M6-12).',
+        sudo: '<span class="term-warn">ACCESS DENIED:</span> Zero Trust policy active.'
       };
 
       function printToTerminal(html, isCmd = false) {
         const div = document.createElement('div');
         div.className = 'term-line';
-        div.innerHTML = isCmd ? `<span class="term-prompt">guest@jhaya:~$</span> ${html}` : html;
+        div.innerHTML = isCmd ? `<span class="term-prompt">$</span> ${html}` : html;
         termOutput.appendChild(div);
         termOutput.scrollTop = termOutput.scrollHeight;
       }
@@ -1798,30 +1608,19 @@
         document.documentElement.style.setProperty('--cyan', newColor);
         if (coreMat) coreMat.color.set(matrixMode ? 0x00ff88 : 0x00f0ff);
         if (particlesMat) particlesMat.color.set(matrixMode ? 0x00ff88 : 0x00f0ff);
-        printToTerminal(
-          matrixMode
-            ? '<span class="term-success">MATRIX OVERDRIVE ENABLED.</span>'
-            : '<span class="term-cmd">CYBER CYAN THEME RESTORED.</span>'
-        );
+        printToTerminal(matrixMode ? '<span class="term-success">MATRIX MODE ENABLED.</span>' : '<span class="term-cmd">CYBER CYAN RESTORED.</span>');
       }
 
       function handleCommand(raw) {
         const cmd = raw.trim().toLowerCase();
         if (!cmd) return;
         printToTerminal(raw, true);
-
-        if (cmd === 'clear') {
-          termOutput.innerHTML = '';
-          return;
-        }
-        if (cmd === 'matrix') {
-          toggleMatrixTheme();
-          return;
-        }
+        if (cmd === 'clear') { termOutput.innerHTML = ''; return; }
+        if (cmd === 'matrix') { toggleMatrixTheme(); return; }
         if (commands[cmd]) {
           printToTerminal(commands[cmd]);
         } else {
-          printToTerminal(`Command not found: '${cmd}'. Type <span class="term-cmd">'help'</span> for options.`);
+          printToTerminal(`Unknown command '${cmd}'. Type <span class="term-cmd">'help'</span>.`);
         }
       }
 
@@ -1834,150 +1633,6 @@
 
       document.querySelectorAll('.quick-cmd-btn').forEach((btn) => {
         btn.addEventListener('click', () => handleCommand(btn.dataset.cmd));
-      });
-
-      // Hidden Easter Egg: Konami Code
-      const konamiSequence = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
-      let konamiIndex = 0;
-      window.addEventListener('keydown', (e) => {
-        if (e.key === konamiSequence[konamiIndex]) {
-          konamiIndex++;
-          if (konamiIndex === konamiSequence.length) {
-            konamiIndex = 0;
-            toggleMatrixTheme();
-          }
-        } else {
-          konamiIndex = 0;
-        }
-      });
-
-      /* ---------------------------------------------------------
-         8. PROJECT FILTERING & DETAIL MODAL
-      --------------------------------------------------------- */
-      const filterBtns = document.querySelectorAll('.filter-btn');
-      const projectModules = document.querySelectorAll('.project-module');
-
-      filterBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          filterBtns.forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          const filter = btn.dataset.filter;
-
-          projectModules.forEach((mod) => {
-            if (filter === 'all' || mod.dataset.category === filter) {
-              mod.style.display = 'flex';
-            } else {
-              mod.style.display = 'none';
-            }
-          });
-        });
-      });
-
-      const projectData = {
-        firesetrix: {
-          cat: 'IoT & Autonomous Robotics',
-          title: 'FireSentrix — Intelligent Fire Detection & Suppression Prototype',
-          body: 'FireSentrix is a mobile autonomous prototype designed to detect indoor fire hazards and execute targeted suppression. Built on a 2WD motorized chassis with infrared flame sensing, microcontroller decision logic, an OLED status display, and servo-actuated response mechanisms.',
-          tags: ['Arduino / C++', 'IR Flame Sensors', '2WD Smart Chassis', 'Servo Actuation', 'OLED Telemetry'],
-          placeholder: 'EDITABLE PLACEHOLDER: Insert GitHub repository link, circuit schematic, or demonstration video URL here.'
-        },
-        robotics: {
-          cat: 'Robotics & Competition Engineering',
-          title: 'Autonomous Robotics & Hardware Competition Builds',
-          body: 'Developed through university robotics initiatives and technical competitions. Focused on real-time sensor calibration, motor driver control, obstacle/target navigation, and reliable embedded firmware execution.',
-          tags: ['Embedded C/C++', 'Microcontrollers', 'Sensor Fusion', 'Hardware Debugging'],
-          placeholder: 'EDITABLE PLACEHOLDER: Add official competition title, year, and verified team role here.'
-        },
-        webdev: {
-          cat: 'Full-Stack Web Engineering',
-          title: 'Full-Stack Web & Live API Applications',
-          body: 'Engineered responsive web applications combining semantic HTML5, modern CSS3, JavaScript, PHP/Laravel backends, and relational SQL databases—including live XML exchange-rate parsing with input and network error validation.',
-          tags: ['HTML5 / CSS3 / JS', 'PHP / Laravel', 'SQL / ERD', 'XML & REST APIs'],
-          placeholder: 'EDITABLE PLACEHOLDER: Add live demo URL and GitHub source repository link here.'
-        },
-        software: {
-          cat: 'Software Engineering & Distributed Systems',
-          title: 'Mobile Applications & Distributed Node Simulations',
-          body: 'Built multi-screen cross-platform mobile applications in Flutter/Dart alongside Java distributed system simulations evaluating consistency models, replication, and node failure recovery.',
-          tags: ['Flutter / Dart', 'Java', 'Python', 'Distributed Systems', 'Network Security'],
-          placeholder: 'EDITABLE PLACEHOLDER: Add project screenshots, documentation PDF, or repository link here.'
-        }
-      };
-
-      const modal = document.getElementById('project-modal');
-      const modalClose = document.getElementById('modal-close');
-
-      document.querySelectorAll('.inspect-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const item = projectData[btn.dataset.project];
-          if (!item) return;
-          document.getElementById('modal-cat').textContent = item.cat;
-          document.getElementById('modal-title').textContent = item.title;
-          document.getElementById('modal-body').textContent = item.body;
-          document.getElementById('modal-placeholder').textContent = item.placeholder;
-
-          const tagsEl = document.getElementById('modal-tags');
-          tagsEl.innerHTML = '';
-          item.tags.forEach((t) => {
-            const span = document.createElement('span');
-            span.className = 'tech-tag';
-            span.textContent = t;
-            tagsEl.appendChild(span);
-          });
-
-          modal.classList.add('active');
-        });
-      });
-
-      modalClose.addEventListener('click', () => modal.classList.remove('active'));
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) modal.classList.remove('active');
-      });
-      window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') modal.classList.remove('active');
-      });
-
-      /* ---------------------------------------------------------
-         9. CONTACT FORM VALIDATION & CV PLACEHOLDER HANDLER
-      --------------------------------------------------------- */
-      const contactForm = document.getElementById('contact-form');
-      const feedbackEl = document.getElementById('form-feedback');
-
-      contactForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = document.getElementById('sender-name').value.trim();
-        const email = document.getElementById('sender-email').value.trim();
-        const msg = document.getElementById('sender-msg').value.trim();
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-        if (name.length < 2) {
-          feedbackEl.style.color = 'var(--magenta)';
-          feedbackEl.textContent = 'ERROR: Please enter a valid identifier (at least 2 characters).';
-          return;
-        }
-        if (!emailRegex.test(email)) {
-          feedbackEl.style.color = 'var(--magenta)';
-          feedbackEl.textContent = 'ERROR: Please provide a valid return email address.';
-          return;
-        }
-        if (msg.length < 10) {
-          feedbackEl.style.color = 'var(--magenta)';
-          feedbackEl.textContent = 'ERROR: Payload too short (minimum 10 characters).';
-          return;
-        }
-
-        feedbackEl.style.color = 'var(--emerald)';
-        feedbackEl.textContent = `TRANSMISSION QUEUED // Thank you, ${name}. Connect Formspree/EmailJS or mailto to finalize live routing.`;
-        contactForm.reset();
-      });
-
-      document.getElementById('download-cv-btn').addEventListener('click', (e) => {
-        const href = e.currentTarget.getAttribute('href');
-        if (href === '#') {
-          e.preventDefault();
-          feedbackEl.style.color = '#fbbf24';
-          feedbackEl.textContent = 'PLACEHOLDER NOTICE: Upload your CV PDF to GitHub and update the Download CV href attribute.';
-        }
       });
     });
   </script>
