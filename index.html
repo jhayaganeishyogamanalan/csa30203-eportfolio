@@ -3,47 +3,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Jhayaganeish A/L Yogamanalan — CSA30203 Special Topics in Computer Network Security Luxurious Pastel Lotus E-Portfolio" />
-  <title>JHAYAGANEISH // Luxurious Pastel Lotus E-Portfolio</title>
+  <meta name="description" content="Jhayaganeish A/L Yogamanalan — CSA30203 Special Topics in Computer Network Security Executive E-Portfolio" />
+  <title>Jhayaganeish A/L Yogamanalan — CSA30203 Network Security E-Portfolio</title>
 
-  <!-- Google Fonts: Orbitron, Space Grotesk, JetBrains Mono -->
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Three.js, GSAP & Lenis Smooth Scroll via CDN -->
+  <!-- Three.js & GSAP via CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
 
   <style>
     :root {
-      /* Deep Velvet Twilight Base */
-      --bg-velvet: #090814;
-      --bg-plum: #151129;
-      --glass-bg: rgba(18, 15, 34, 0.82);
+      --bg-obsidian: #090A0F;
+      --bg-charcoal: #11131C;
+      --glass-surface: rgba(17, 19, 28, 0.78);
+      --border-hairline: rgba(255, 255, 255, 0.09);
+      --border-sheen: rgba(229, 184, 105, 0.35);
 
-      /* Rich Luxurious Pastel Spectrum */
-      --pastel-peach: #ffb48a;
-      --pastel-gold: #f5d08a;
-      --pastel-rose: #f6a6c1;
-      --pastel-lilac: #c8a2ff;
-      --pastel-mint: #8ce8c4;
-      --pastel-sky: #96d7ff;
-      --pastel-pearl: #faf5ff;
+      --gold: #E5B869;
+      --gold-soft: rgba(229, 184, 105, 0.12);
+      --cyan: #38BDF8;
+      --cyan-soft: rgba(56, 189, 248, 0.12);
+      --emerald: #34D399;
+      --amber: #FBBF24;
+      --coral: #FB7185;
 
-      /* Active Theme Tokens (Default: Silk Lotus Pastel) */
-      --primary: var(--pastel-sky);
-      --secondary: var(--pastel-rose);
-      --tertiary: var(--pastel-gold);
-      --quaternary: var(--pastel-mint);
-      --accent-warm: var(--pastel-peach);
+      --text-primary: #F8FAFC;
+      --text-body: #CBD5E1;
+      --text-muted: #94A3B8;
 
-      --text-main: #faf7ff;
-      --text-muted: #d6cee6;
-      --font-display: 'Orbitron', sans-serif;
-      --font-body: 'Space Grotesk', sans-serif;
+      --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
     }
 
@@ -54,27 +48,22 @@
     }
 
     html {
-      background-color: var(--bg-velvet);
-      color: var(--text-main);
+      scroll-behavior: smooth;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
       font-family: var(--font-body);
+      font-size: 16px;
       overflow-x: hidden;
     }
 
     body {
       background:
-        radial-gradient(circle at 80% 16%, rgba(255, 180, 138, 0.16) 0%, transparent 42%),
-        radial-gradient(circle at 20% 24%, rgba(150, 215, 255, 0.15) 0%, transparent 44%),
-        radial-gradient(circle at 76% 62%, rgba(246, 166, 193, 0.15) 0%, transparent 46%),
-        radial-gradient(circle at 24% 85%, rgba(140, 232, 196, 0.14) 0%, transparent 45%),
-        linear-gradient(180deg, #131026 0%, #0d0b1c 48%, #070610 100%);
+        radial-gradient(ellipse 80% 50% at 75% 12%, rgba(56, 189, 248, 0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 70% 45% at 20% 25%, rgba(229, 184, 105, 0.07) 0%, transparent 60%),
+        var(--bg-obsidian);
       min-height: 100vh;
-      overflow-x: hidden;
-      cursor: none;
-    }
-
-    @media (pointer: coarse) {
-      body { cursor: auto; }
-      .cursor-dot, .cursor-ring { display: none !important; }
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -84,796 +73,681 @@
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
       }
-      .lantern-sway, .lantern-sway-slow { animation: none !important; }
     }
 
-    /* Live Floating Silk Lanterns & Scroll-Blooming Lotus Canvas */
-    #lantern-canvas {
+    /* Subtle Architectural Grid Overlay */
+    .architectural-grid {
       position: fixed;
       inset: 0;
-      z-index: 1;
       pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse at 50% 20%, black 35%, transparent 85%);
     }
 
-    #lotus-scroll-canvas {
-      position: fixed;
-      inset: 0;
-      z-index: 3;
-      pointer-events: none;
-    }
-
-    #webgl-canvas {
-      position: fixed;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-    }
-
-    /* Luxurious Pastel Silk Pillars Framing Left & Right Viewport Edges */
-    .neon-pillar-left, .neon-pillar-right {
-      position: fixed;
+    /* Sticky Frosted Top Navigation */
+    header.top-nav {
+      position: sticky;
       top: 0;
-      bottom: 0;
-      width: 4px;
-      pointer-events: none;
-      z-index: 4;
-      opacity: 0.72;
-    }
-    .neon-pillar-left {
-      left: 0;
-      background: linear-gradient(180deg, var(--pastel-sky), var(--pastel-lilac), var(--pastel-rose), var(--pastel-peach));
-      box-shadow: 0 0 18px rgba(150, 215, 255, 0.45);
-    }
-    .neon-pillar-right {
-      right: 0;
-      background: linear-gradient(180deg, var(--pastel-gold), var(--pastel-peach), var(--pastel-mint), var(--pastel-sky));
-      box-shadow: 0 0 18px rgba(245, 208, 138, 0.45);
-    }
-
-    /* Pastel Water Ripple on Click */
-    .lantern-ripple {
-      position: fixed;
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 890;
-      border: 1.5px solid var(--pastel-gold);
-      box-shadow: 0 0 18px rgba(246, 166, 193, 0.45), inset 0 0 14px rgba(150, 215, 255, 0.35);
-      transform: translate(-50%, -50%) scale(0);
-      animation: rippleExpand 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    @keyframes rippleExpand {
-      0% { width: 14px; height: 14px; opacity: 0.95; transform: translate(-50%, -50%) scale(0.2); }
-      100% { width: 260px; height: 260px; opacity: 0; transform: translate(-50%, -50%) scale(1); }
-    }
-
-    /* Custom Cursor */
-    .cursor-dot, .cursor-ring {
-      position: fixed;
-      top: 0;
-      left: 0;
-      pointer-events: none;
-      z-index: 9999;
-      border-radius: 50%;
-      transform: translate(-50%, -50%);
-    }
-
-    .cursor-dot {
-      width: 8px;
-      height: 8px;
-      background: var(--pastel-gold);
-      box-shadow: 0 0 14px var(--pastel-peach), 0 0 24px var(--pastel-gold);
-    }
-
-    .cursor-ring {
-      width: 40px;
-      height: 40px;
-      border: 1.5px solid var(--pastel-rose);
-      box-shadow: 0 0 12px rgba(246, 166, 193, 0.35);
-      transition: width 0.22s ease, height 0.22s ease, border-color 0.22s ease, background 0.22s ease;
-    }
-
-    .cursor-ring.hovered {
-      width: 58px;
-      height: 58px;
-      border-color: var(--pastel-mint);
-      background: rgba(140, 232, 196, 0.14);
-    }
-
-    /* Preloader */
-    #preloader {
-      position: fixed;
-      inset: 0;
-      background: #080712;
-      z-index: 10000;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 2rem;
-    }
-
-    .boot-box {
       width: 100%;
-      max-width: 510px;
-      border: 1.5px solid var(--pastel-gold);
-      background: rgba(18, 15, 34, 0.96);
-      padding: 1.85rem;
-      border-radius: 12px;
-      box-shadow: 0 0 50px rgba(246, 166, 193, 0.22), 0 0 35px rgba(150, 215, 255, 0.18);
-    }
-
-    .boot-title {
-      font-family: var(--font-display);
-      font-size: 0.86rem;
-      color: var(--pastel-gold);
-      letter-spacing: 2px;
-      margin-bottom: 1rem;
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .boot-log {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      line-height: 1.75;
-      min-height: 94px;
-      margin-bottom: 1rem;
-    }
-
-    .boot-bar-track {
-      width: 100%;
-      height: 6px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .boot-bar-fill {
-      width: 0%;
-      height: 100%;
-      background: linear-gradient(90deg, var(--pastel-peach), var(--pastel-gold), var(--pastel-rose), var(--pastel-sky), var(--pastel-mint));
-    }
-
-    /* Top HUD Navigation */
-    header.hud-nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      z-index: 800;
-      padding: 0.75rem 3.5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      background: rgba(11, 9, 22, 0.88);
+      z-index: 100;
+      background: rgba(9, 10, 15, 0.85);
       backdrop-filter: blur(16px);
-      border-bottom: 2px solid transparent;
-      border-image: linear-gradient(90deg, var(--pastel-peach), var(--pastel-gold), var(--pastel-rose), var(--pastel-sky), var(--pastel-mint)) 1;
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-hairline);
     }
 
-    .brand-logo {
+    .nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.9rem 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-mark {
       font-family: var(--font-display);
-      font-weight: 900;
-      font-size: 0.94rem;
-      letter-spacing: 2px;
-      color: var(--text-main);
+      font-weight: 800;
+      font-size: 0.98rem;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
       text-decoration: none;
       display: flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.5rem;
       white-space: nowrap;
     }
 
-    .brand-logo span { color: var(--pastel-gold); }
+    .brand-mark span {
+      color: var(--gold);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
 
     .nav-links {
       display: flex;
-      gap: 0.82rem;
       align-items: center;
+      gap: 1.15rem;
       flex-wrap: wrap;
     }
 
     .nav-links a {
       font-family: var(--font-mono);
-      font-size: 0.71rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
       text-decoration: none;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      transition: color 0.25s, text-shadow 0.25s;
+      letter-spacing: 0.03em;
+      transition: color 0.2s ease;
     }
 
-    .nav-links a:hover, .nav-links a.active {
-      color: var(--pastel-gold);
-      text-shadow: 0 0 10px rgba(245, 208, 138, 0.5);
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--gold);
     }
 
-    /* Luxurious Pastel Theme Switcher */
-    .theme-switcher {
+    .nav-right {
       display: flex;
       align-items: center;
-      gap: 0.3rem;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(245, 208, 138, 0.38);
-      padding: 0.22rem;
-      border-radius: 999px;
+      gap: 0.75rem;
     }
 
-    .theme-btn {
+    .telemetry-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
       font-family: var(--font-mono);
-      font-size: 0.65rem;
-      padding: 0.24rem 0.55rem;
+      font-size: 0.72rem;
+      color: var(--cyan);
+      background: var(--cyan-soft);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 0.32rem 0.7rem;
       border-radius: 999px;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: all 0.22s ease;
       white-space: nowrap;
     }
 
-    .theme-btn.active {
-      background: linear-gradient(90deg, var(--pastel-peach), var(--pastel-gold), var(--pastel-rose));
-      color: #090814;
-      font-weight: 700;
-    }
-
-    .hud-telemetry {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-family: var(--font-mono);
-      font-size: 0.71rem;
-      color: var(--pastel-mint);
-      background: rgba(140, 232, 196, 0.09);
-      border: 1px solid rgba(140, 232, 196, 0.35);
-      padding: 0.28rem 0.6rem;
-      border-radius: 6px;
-      white-space: nowrap;
-    }
-
-    .pulse-dot {
-      width: 7px;
-      height: 7px;
+    .status-dot {
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: var(--pastel-gold);
-      box-shadow: 0 0 8px var(--pastel-peach);
-      animation: pulse 1.6s infinite;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
     }
 
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.8); }
-    }
-
-    .mobile-menu-btn {
+    .mobile-toggle {
       display: none;
-      background: transparent;
-      border: 1px solid var(--pastel-gold);
-      color: var(--pastel-gold);
+      background: var(--bg-charcoal);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-primary);
       font-family: var(--font-mono);
-      padding: 0.32rem 0.6rem;
-      border-radius: 4px;
+      font-size: 0.75rem;
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
       cursor: pointer;
     }
 
-    @media (max-width: 1260px) {
+    @media (max-width: 1120px) {
       .nav-links {
         display: none;
         position: absolute;
         top: 100%;
         left: 0;
-        width: 100%;
+        right: 0;
         flex-direction: column;
-        background: rgba(11, 9, 22, 0.98);
-        padding: 1.5rem;
-        border-bottom: 1px solid var(--pastel-rose);
+        align-items: flex-start;
+        background: rgba(9, 10, 15, 0.98);
+        padding: 1.5rem 5%;
+        border-bottom: 1px solid var(--border-hairline);
+        gap: 0.9rem;
       }
-      .nav-links.open { display: flex; }
-      .mobile-menu-btn { display: inline-block; }
+      .nav-links.open {
+        display: flex;
+      }
+      .mobile-toggle {
+        display: inline-block;
+      }
     }
 
+    /* Main Container */
     main {
       position: relative;
       z-index: 10;
-    }
-
-    section {
-      padding: 5.5rem 5% 3.5rem;
       max-width: 1240px;
       margin: 0 auto;
-      scroll-margin-top: 72px;
-    }
-
-    /* Pastel Silk & Lotus Section Divider */
-    .lantern-string-divider {
-      width: 100%;
-      max-width: 1240px;
-      margin: 0 auto;
-      height: 36px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.9rem;
       padding: 0 5%;
     }
 
-    .divider-line {
-      flex: 1;
-      height: 1.5px;
-      background: linear-gradient(90deg, transparent, var(--pastel-peach), var(--pastel-gold), var(--pastel-rose), var(--pastel-sky), transparent);
-      opacity: 0.72;
-    }
-
-    .mini-lantern-cluster {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .mini-bulb {
-      width: 10px;
-      height: 14px;
-      border-radius: 5px;
-      box-shadow: 0 0 10px currentColor;
-    }
-
-    .section-header-row {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 1.8rem;
-    }
-
-    .lantern-badge-svg {
-      width: 44px;
-      height: 44px;
-      flex-shrink: 0;
-      filter: drop-shadow(0 0 10px rgba(246, 166, 193, 0.45));
-    }
-
-    .section-kicker {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--pastel-gold);
-      letter-spacing: 2.8px;
-      text-transform: uppercase;
-      margin-bottom: 0.35rem;
-      display: block;
-    }
-
-    .section-heading {
-      font-family: var(--font-display);
-      font-size: clamp(1.45rem, 3vw, 2.25rem);
-      font-weight: 800;
-      letter-spacing: 1.2px;
-      background: linear-gradient(90deg, #ffffff 0%, var(--pastel-gold) 28%, var(--pastel-peach) 52%, var(--pastel-rose) 76%, var(--pastel-sky) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    /* -----------------------------------------------------------
-       HERO SECTION — PASTEL TWILIGHT LANTERN TREE & BLOSSOM SKY
-    ----------------------------------------------------------- */
+    /* Hero Section */
     #hero {
-      min-height: 100vh;
+      min-height: calc(100vh - 64px);
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 2rem;
+      grid-template-columns: 1.2fr 0.8fr;
       align-items: center;
-      padding-top: 6.5rem;
-      position: relative;
+      gap: 2.5rem;
+      padding: 4rem 0 3rem;
     }
 
-    @media (max-width: 960px) {
-      #hero { grid-template-columns: 1fr; }
+    @media (max-width: 920px) {
+      #hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding: 4.5rem 0 3rem;
+      }
     }
 
-    .hero-tree-stage {
-      position: relative;
-      display: flex;
-      justify-content: center;
+    .hero-eyebrow {
+      display: inline-flex;
       align-items: center;
-      min-height: 400px;
-    }
-
-    .lantern-tree-svg {
-      width: min(460px, 88vw);
-      height: min(480px, 90vw);
-      filter: drop-shadow(0 0 32px rgba(246, 166, 193, 0.28)) drop-shadow(0 0 48px rgba(150, 215, 255, 0.22));
-      transition: transform 0.25s ease-out;
-    }
-
-    .lantern-sway {
-      animation: swayLantern 3.8s ease-in-out infinite alternate;
-      transform-origin: top center;
-    }
-
-    .lantern-sway-slow {
-      animation: swayLantern 5.2s ease-in-out infinite alternate-reverse;
-      transform-origin: top center;
-    }
-
-    @keyframes swayLantern {
-      from { transform: rotate(-3.5deg); }
-      to { transform: rotate(3.5deg); }
-    }
-
-    .hero-status-pill {
-      display: inline-block;
+      gap: 0.5rem;
       font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--pastel-gold);
-      border: 1px solid rgba(245, 208, 138, 0.55);
-      background: linear-gradient(90deg, rgba(255, 180, 138, 0.16), rgba(246, 166, 193, 0.14), rgba(150, 215, 255, 0.14));
-      padding: 0.45rem 1rem;
+      font-size: 0.76rem;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid rgba(229, 184, 105, 0.28);
+      padding: 0.38rem 0.85rem;
       border-radius: 999px;
-      margin-bottom: 1.2rem;
-      letter-spacing: 1.4px;
+      margin-bottom: 1.4rem;
+      letter-spacing: 0.04em;
     }
 
-    .hero-name {
+    .hero-title {
       font-family: var(--font-display);
-      font-size: clamp(2.1rem, 5.2vw, 4.4rem);
-      font-weight: 900;
-      letter-spacing: 3px;
-      color: #ffffff;
-      text-shadow: 0 0 28px rgba(246, 166, 193, 0.45), 0 0 45px rgba(150, 215, 255, 0.35);
-      margin-bottom: 0.5rem;
+      font-size: clamp(2.1rem, 4.4vw, 3.65rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      margin-bottom: 1.15rem;
     }
 
-    .hero-headline {
-      font-family: var(--font-display);
-      font-size: clamp(1rem, 2vw, 1.55rem);
-      font-weight: 700;
-      background: linear-gradient(90deg, var(--pastel-peach), var(--pastel-gold), var(--pastel-mint), var(--pastel-sky));
+    .hero-title span {
+      background: linear-gradient(135deg, #FFFFFF 20%, var(--gold) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      letter-spacing: 1.6px;
-      margin-bottom: 0.9rem;
     }
 
     .hero-subtitle {
-      font-size: clamp(0.98rem, 1.25vw, 1.12rem);
-      color: var(--text-muted);
-      max-width: 640px;
+      font-size: 1.08rem;
+      color: var(--text-body);
+      max-width: 62ch;
       margin-bottom: 2rem;
-      line-height: 1.78;
+      line-height: 1.75;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 1rem;
-      align-items: center;
+      gap: 0.9rem;
     }
 
-    .btn-cyber {
-      position: relative;
+    .btn-primary {
       display: inline-flex;
       align-items: center;
-      gap: 0.6rem;
-      padding: 0.88rem 1.8rem;
+      gap: 0.5rem;
+      background: var(--gold);
+      color: #090A0F;
       font-family: var(--font-display);
-      font-size: 0.82rem;
       font-weight: 700;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
+      font-size: 0.88rem;
+      padding: 0.82rem 1.5rem;
+      border-radius: 8px;
       text-decoration: none;
-      color: #090814;
-      background: linear-gradient(90deg, var(--pastel-peach), var(--pastel-gold), var(--pastel-mint));
-      border: none;
-      clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.25s ease;
-      box-shadow: 0 0 28px rgba(245, 208, 138, 0.38);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
 
-    .btn-cyber:hover {
-      filter: brightness(1.08);
-      box-shadow: 0 0 38px rgba(246, 166, 193, 0.55);
+    .btn-primary:hover {
+      background: #F0C679;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(229, 184, 105, 0.25);
     }
 
-    .btn-cyber-outline {
-      background: rgba(246, 166, 193, 0.14);
-      color: #ffffff;
-      border: 1.5px solid var(--pastel-rose);
-      box-shadow: 0 0 18px rgba(246, 166, 193, 0.2);
-    }
-
-    .btn-cyber-outline:hover {
-      background: rgba(246, 166, 193, 0.26);
-    }
-
-    /* LUXURIOUS PASTEL GLASS PANELS */
-    .cyber-panel {
-      position: relative;
-      background: var(--glass-bg);
-      border: 1px solid rgba(245, 208, 138, 0.28);
-      border-top: 3px solid transparent;
-      border-image: linear-gradient(90deg, var(--pastel-peach), var(--pastel-gold), var(--pastel-rose), var(--pastel-sky), var(--pastel-mint)) 1;
-      padding: 2rem;
-      backdrop-filter: blur(18px);
-      box-shadow: 0 14px 42px rgba(0, 0, 0, 0.48);
-    }
-
-    .cyber-panel h3 {
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-charcoal);
+      color: var(--text-primary);
+      border: 1px solid var(--border-hairline);
       font-family: var(--font-display);
-      font-size: 1.05rem;
-      color: var(--pastel-gold);
-      margin: 1.4rem 0 0.6rem;
-      letter-spacing: 0.8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 0.82rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
 
-    .cyber-panel h3:first-child { margin-top: 0; }
-
-    .cyber-panel p, .cyber-panel li {
-      color: #ede8f7;
-      font-size: 0.98rem;
-      line-height: 1.78;
-      margin-bottom: 0.7rem;
+    .btn-secondary:hover {
+      border-color: var(--cyan);
+      background: rgba(56, 189, 248, 0.08);
     }
 
-    .cyber-panel ul {
-      padding-left: 1.4rem;
+    .hero-visual {
+      position: relative;
+      width: 100%;
+      height: 390px;
+      border-radius: 16px;
+      background: radial-gradient(circle at center, rgba(56, 189, 248, 0.08) 0%, rgba(17, 19, 28, 0.4) 70%);
+      border: 1px solid var(--border-hairline);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #hero-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .hero-visual-caption {
+      position: absolute;
+      bottom: 0.9rem;
+      left: 1rem;
+      right: 1rem;
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    /* Section Styling */
+    section.portfolio-section {
+      padding: 4.5rem 0 1.5rem;
+      scroll-margin-top: 72px;
+    }
+
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-hairline), rgba(229, 184, 105, 0.25), var(--border-hairline), transparent);
+      margin-top: 3.5rem;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--cyan);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.45rem;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 1.75rem;
+    }
+
+    /* Frosted Glass Cards */
+    .glass-card {
+      background: var(--glass-surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-hairline);
+      border-top: 1px solid var(--border-sheen);
+      border-radius: 14px;
+      padding: 2rem;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    .glass-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin: 1.5rem 0 0.55rem;
+    }
+
+    .glass-card h3:first-child {
+      margin-top: 0;
+    }
+
+    .glass-card p,
+    .glass-card li {
+      color: var(--text-body);
+      max-width: 72ch;
+      margin-bottom: 0.75rem;
+    }
+
+    .glass-card ul {
+      padding-left: 1.35rem;
       margin-bottom: 1rem;
     }
 
-    .highlight-cyan { color: var(--pastel-sky); font-weight: 600; }
-    .highlight-crimson { color: var(--pastel-rose); font-weight: 600; }
-    .highlight-amber { color: var(--pastel-gold); font-weight: 600; }
+    .glass-card strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
 
-    /* SECTION A GRID */
-    .about-layout {
+    /* Section A Split Layout */
+    .about-grid {
       display: grid;
-      grid-template-columns: 1.3fr 0.9fr;
-      gap: 2rem;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 1.75rem;
       align-items: start;
     }
 
-    @media (max-width: 900px) {
-      .about-layout { grid-template-columns: 1fr; }
+    @media (max-width: 920px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
-    .holo-identity-panel {
-      background: var(--glass-bg);
-      border: 1.5px solid var(--pastel-lilac);
-      padding: 1.8rem;
-      clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
-      backdrop-filter: blur(18px);
-      box-shadow: 0 0 30px rgba(200, 162, 255, 0.16);
+    .sidebar-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
     }
 
-    .holo-identity-panel::before {
-      content: "LOTUS.NODE // UNISZA SANCTUARY";
+    .meta-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .meta-table tr {
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .meta-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .meta-table td {
+      padding: 0.65rem 0;
+      font-size: 0.85rem;
+      vertical-align: top;
+    }
+
+    .meta-table td:first-child {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      width: 38%;
+    }
+
+    .meta-table td:last-child {
+      color: var(--text-primary);
+      font-weight: 500;
+      text-align: right;
+    }
+
+    /* Compact Interactive Terminal */
+    .terminal-card {
+      background: #0B0D14;
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .terminal-bar {
+      background: #131622;
+      padding: 0.65rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .terminal-dots {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .terminal-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .terminal-dots span:nth-child(1) { background: #FB7185; }
+    .terminal-dots span:nth-child(2) { background: #FBBF24; }
+    .terminal-dots span:nth-child(3) { background: #34D399; }
+
+    .terminal-label {
       font-family: var(--font-mono);
       font-size: 0.72rem;
-      color: var(--pastel-gold);
-      display: block;
-      margin-bottom: 1rem;
-      letter-spacing: 2px;
+      color: var(--text-muted);
     }
 
-    .telemetry-row {
+    .terminal-screen {
+      padding: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.79rem;
+      line-height: 1.6;
+      height: 190px;
+      overflow-y: auto;
+      color: var(--text-body);
+    }
+
+    .term-entry {
+      margin-bottom: 0.45rem;
+    }
+
+    .term-accent { color: var(--cyan); }
+    .term-gold { color: var(--gold); }
+    .term-ok { color: var(--emerald); }
+
+    .terminal-form {
       display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 0.7rem 0;
-      border-bottom: 1px solid rgba(245, 208, 138, 0.16);
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1rem;
+      background: #0E111A;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .terminal-form span {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--gold);
+    }
+
+    .terminal-form input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
       font-family: var(--font-mono);
       font-size: 0.8rem;
     }
 
-    .telemetry-row span:first-child { color: var(--text-muted); }
-    .telemetry-row span:last-child { color: #ffffff; text-align: right; }
+    .cmd-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding: 0.65rem 1rem 0.85rem;
+      background: #0B0D14;
+    }
 
-    /* TABLES */
-    .table-scroll {
+    .cmd-pill {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--cyan);
+      background: var(--cyan-soft);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 0.22rem 0.55rem;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .cmd-pill:hover {
+      background: rgba(56, 189, 248, 0.22);
+    }
+
+    /* Responsive Data Tables (Sections B, E, F) */
+    .table-wrapper {
       width: 100%;
       overflow-x: auto;
-      border: 1.5px solid rgba(246, 166, 193, 0.35);
-      border-radius: 10px;
-      background: var(--glass-bg);
-      backdrop-filter: blur(18px);
+      background: var(--glass-surface);
+      border: 1px solid var(--border-hairline);
+      border-top: 1px solid var(--border-sheen);
+      border-radius: 14px;
     }
 
-    table {
+    table.data-table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 760px;
-      font-size: 0.9rem;
+      min-width: 780px;
+      font-size: 0.92rem;
     }
 
-    th, td {
-      border: 1px solid rgba(245, 208, 138, 0.14);
-      padding: 0.95rem 1rem;
+    table.data-table th,
+    table.data-table td {
+      padding: 1rem 1.1rem;
+      border-bottom: 1px solid var(--border-hairline);
+      border-right: 1px solid var(--border-hairline);
       text-align: left;
       vertical-align: top;
       line-height: 1.65;
     }
 
-    th {
-      background: linear-gradient(90deg, rgba(255, 180, 138, 0.22), rgba(246, 166, 193, 0.2), rgba(150, 215, 255, 0.2));
-      color: var(--pastel-gold);
-      font-family: var(--font-display);
-      font-size: 0.82rem;
-      letter-spacing: 1px;
+    table.data-table th:last-child,
+    table.data-table td:last-child {
+      border-right: none;
     }
 
-    td { color: #ede8f7; }
-    tr:nth-child(even) td { background: rgba(10, 8, 22, 0.5); }
+    table.data-table tr:last-child td {
+      border-bottom: none;
+    }
 
-    .badge {
-      display: inline-block;
-      padding: 0.22rem 0.6rem;
-      border-radius: 4px;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
+    table.data-table th {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--gold);
+      font-family: var(--font-display);
+      font-size: 0.85rem;
       font-weight: 700;
     }
-    .gap-min { background: rgba(140, 232, 196, 0.16); color: var(--pastel-mint); border: 1px solid var(--pastel-mint); }
-    .gap-mod { background: rgba(245, 208, 138, 0.16); color: var(--pastel-gold); border: 1px solid var(--pastel-gold); }
-    .gap-maj { background: rgba(246, 166, 193, 0.18); color: var(--pastel-rose); border: 1px solid var(--pastel-rose); }
 
-    .dual-grid {
+    table.data-table td {
+      color: var(--text-body);
+    }
+
+    table.data-table tbody tr:hover td {
+      background: rgba(255, 255, 255, 0.015);
+    }
+
+    /* Status Badges */
+    .badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .badge-minimal {
+      color: var(--emerald);
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+    }
+
+    .badge-moderate {
+      color: var(--amber);
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+    }
+
+    .badge-major {
+      color: var(--coral);
+      background: rgba(251, 113, 133, 0.12);
+      border: 1px solid rgba(251, 113, 133, 0.3);
+    }
+
+    /* Two-Column Grid (Section D) */
+    .two-col-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
       gap: 1.5rem;
     }
 
-    /* INTERACTIVE TERMINAL */
-    .terminal-shell {
-      background: rgba(10, 8, 22, 0.95);
-      border: 1px solid var(--pastel-sky);
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
-      margin-top: 1.6rem;
-    }
-
-    .terminal-header {
-      background: linear-gradient(90deg, rgba(246, 166, 193, 0.2), rgba(21, 17, 41, 0.95));
-      padding: 0.7rem 1.2rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid rgba(245, 208, 138, 0.28);
-    }
-
-    .term-dots { display: flex; gap: 0.45rem; }
-    .term-dots span { width: 11px; height: 11px; border-radius: 50%; }
-    .term-dots span:nth-child(1) { background: var(--pastel-rose); }
-    .term-dots span:nth-child(2) { background: var(--pastel-gold); }
-    .term-dots span:nth-child(3) { background: var(--pastel-mint); }
-
-    .term-title { font-family: var(--font-mono); font-size: 0.76rem; color: var(--pastel-gold); }
-
-    .terminal-body {
-      padding: 1.1rem 1.3rem;
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      height: 215px;
-      overflow-y: auto;
-      color: var(--text-muted);
-      line-height: 1.65;
-    }
-
-    .term-line { margin-bottom: 0.4rem; }
-    .term-cmd { color: var(--pastel-sky); }
-    .term-success { color: var(--pastel-mint); }
-    .term-warn { color: var(--pastel-rose); }
-
-    .terminal-input-row {
-      display: flex;
-      align-items: center;
-      padding: 0.75rem 1.3rem;
-      background: rgba(13, 11, 28, 0.98);
-      border-top: 1px solid rgba(150, 215, 255, 0.2);
-      gap: 0.6rem;
-    }
-
-    .term-prompt { font-family: var(--font-mono); font-size: 0.84rem; color: var(--pastel-gold); white-space: nowrap; }
-
-    #terminal-input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: #ffffff;
-      font-family: var(--font-mono);
-      font-size: 0.84rem;
-    }
-
-    .quick-cmds { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.8rem; }
-
-    .quick-cmd-btn {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      background: rgba(246, 166, 193, 0.14);
-      border: 1px solid var(--pastel-rose);
-      color: var(--pastel-gold);
-      padding: 0.28rem 0.65rem;
-      border-radius: 4px;
-      cursor: pointer;
-    }
-    .quick-cmd-btn:hover { background: rgba(246, 166, 193, 0.28); }
-
-    /* SECTION G REFLECTION */
-    .reflection-list {
+    /* Reflection Cards (Section G) */
+    .reflection-stack {
       display: flex;
       flex-direction: column;
-      gap: 1.25rem;
+      gap: 1.15rem;
     }
 
-    .reflection-item {
-      background: var(--glass-bg);
-      border-left: 4px solid var(--pastel-peach);
-      border-top: 1px solid rgba(245, 208, 138, 0.16);
-      border-right: 1px solid rgba(245, 208, 138, 0.16);
-      border-bottom: 1px solid rgba(245, 208, 138, 0.16);
-      padding: 1.4rem 1.6rem;
-      backdrop-filter: blur(16px);
+    .reflection-card {
+      background: var(--glass-surface);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
     }
 
-    .reflection-item:nth-child(2) { border-left-color: var(--pastel-sky); }
-    .reflection-item:nth-child(3) { border-left-color: var(--pastel-mint); }
-    .reflection-item:nth-child(4) { border-left-color: var(--pastel-rose); }
-    .reflection-item:nth-child(5) { border-left-color: var(--pastel-lilac); }
+    .reflection-card:nth-child(even) {
+      border-left-color: var(--cyan);
+    }
 
-    .reflection-item h3 {
+    .reflection-card h3 {
       font-family: var(--font-display);
-      font-size: 0.98rem;
-      color: var(--pastel-gold);
+      font-size: 1.02rem;
+      color: var(--text-primary);
       margin-bottom: 0.5rem;
     }
 
-    .reflection-item p {
-      color: #ede8f7;
-      font-size: 0.96rem;
-      line-height: 1.75;
+    .reflection-card p {
+      color: var(--text-body);
+      max-width: 75ch;
     }
 
-    /* SECTION H EVIDENCE GRID */
+    /* Supporting Evidence Grid (Section H) */
+    .subsection-heading {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      color: var(--text-primary);
+      margin: 2rem 0 1rem;
+    }
+
     .evidence-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 1.4rem;
-      margin: 1rem 0 2rem;
+      gap: 1.35rem;
     }
 
     .evidence-card {
-      background: var(--glass-bg);
-      border: 1.5px solid rgba(245, 208, 138, 0.32);
+      background: var(--glass-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
       padding: 1.35rem;
-      clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
-      backdrop-filter: blur(16px);
-      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      transition: transform 0.22s ease, border-color 0.22s ease;
     }
 
     .evidence-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--pastel-rose);
-      box-shadow: 0 12px 32px rgba(246, 166, 193, 0.22);
+      transform: translateY(-3px);
+      border-color: var(--border-sheen);
     }
 
     .evidence-card img {
       width: 100%;
-      height: 175px;
+      height: 170px;
       object-fit: cover;
-      border-radius: 4px;
-      border: 1px solid rgba(245, 208, 138, 0.32);
-      margin-bottom: 0.85rem;
-      background: #090814;
+      border-radius: 8px;
+      border: 1px solid var(--border-hairline);
+      margin-bottom: 0.9rem;
+      background: var(--bg-obsidian);
     }
 
-    .evidence-tag {
+    .evidence-kicker {
       font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--pastel-peach);
-      letter-spacing: 1.2px;
+      font-size: 0.68rem;
+      color: var(--cyan);
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       display: block;
       margin-bottom: 0.3rem;
@@ -882,246 +756,100 @@
     .evidence-card h4 {
       font-family: var(--font-display);
       font-size: 1rem;
-      color: #ffffff;
+      color: var(--text-primary);
       margin-bottom: 0.45rem;
     }
 
     .evidence-card p {
       font-size: 0.9rem;
       color: var(--text-muted);
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
-    .sub-heading-h {
-      font-family: var(--font-display);
-      font-size: 1.12rem;
-      color: var(--pastel-gold);
-      margin: 2rem 0 0.75rem;
-      letter-spacing: 1px;
+    .profile-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 1rem;
     }
 
     footer {
-      text-align: center;
+      border-top: 1px solid var(--border-hairline);
+      margin-top: 4rem;
       padding: 2.5rem 5%;
-      border-top: 2px solid transparent;
-      border-image: linear-gradient(90deg, var(--pastel-peach), var(--pastel-gold), var(--pastel-rose), var(--pastel-sky), var(--pastel-mint)) 1;
+      text-align: center;
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
-      position: relative;
-      z-index: 10;
     }
   </style>
 </head>
 <body>
-  <!-- Live Floating Silk Lanterns Canvas -->
-  <canvas id="lantern-canvas" aria-hidden="true"></canvas>
+  <div class="architectural-grid" aria-hidden="true"></div>
 
-  <!-- Three.js 3D Floating Lantern Polyhedra & Pastel Dust -->
-  <canvas id="webgl-canvas" aria-hidden="true"></canvas>
+  <!-- Sticky Frosted Navigation -->
+  <header class="top-nav">
+    <div class="nav-inner">
+      <a href="#hero" class="brand-mark">JHAYAGANEISH <span>// CSA30203</span></a>
 
-  <!-- Scroll-Reactive Blooming & Closing Lotus Flowers Canvas -->
-  <canvas id="lotus-scroll-canvas" aria-hidden="true"></canvas>
+      <nav class="nav-links" id="nav-links" aria-label="E-Portfolio Sections">
+        <a href="#sec-a">a) About</a>
+        <a href="#sec-b">b) Careers</a>
+        <a href="#sec-c">c) Selected Role</a>
+        <a href="#sec-d">d) Future</a>
+        <a href="#sec-e">e) Skills &amp; Gaps</a>
+        <a href="#sec-f">f) Dev Plan</a>
+        <a href="#sec-g">g) Reflection</a>
+        <a href="#sec-h">h) Evidence</a>
+      </nav>
 
-  <!-- Luxurious Pastel Pillars Framing Left & Right Viewport Edges -->
-  <div class="neon-pillar-left" aria-hidden="true"></div>
-  <div class="neon-pillar-right" aria-hidden="true"></div>
-
-  <!-- Custom Cursor -->
-  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
-  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
-
-  <!-- Initialization Preloader -->
-  <div id="preloader" role="status" aria-live="polite">
-    <div class="boot-box">
-      <div class="boot-title">
-        <span>JHAYAGANEISH // SILK LOTUS OS</span>
-        <span id="boot-percent">0%</span>
+      <div class="nav-right">
+        <div class="telemetry-pill" title="Malaysia Standard Time (UTC+8)">
+          <span class="status-dot"></span>
+          <span id="myt-clock">MYT --:--:--</span>
+        </div>
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Navigation Menu">MENU</button>
       </div>
-      <div class="boot-log" id="boot-log"></div>
-      <div class="boot-bar-track">
-        <div class="boot-bar-fill" id="boot-bar"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- HUD Navigation mapped directly to Rubric Sections A–H + Pastel Switcher -->
-  <header class="hud-nav">
-    <a href="#hero" class="brand-logo magnetic">JHAYA<span>//</span>CSA30203</a>
-
-    <nav class="nav-links" id="nav-links" aria-label="E-Portfolio Navigation">
-      <a href="#sec-a">a) About</a>
-      <a href="#sec-b">b) Careers</a>
-      <a href="#sec-c">c) Selected Role</a>
-      <a href="#sec-d">d) Future</a>
-      <a href="#sec-e">e) Skills &amp; Gaps</a>
-      <a href="#sec-f">f) Dev Plan</a>
-      <a href="#sec-g">g) Reflection</a>
-      <a href="#sec-h">h) Evidence</a>
-    </nav>
-
-    <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
-      <div class="theme-switcher" role="group" aria-label="Pastel Theme Switcher">
-        <button class="theme-btn active" data-theme="lotus">SILK LOTUS</button>
-        <button class="theme-btn" data-theme="dusk">PASTEL DUSK</button>
-        <button class="theme-btn" data-theme="jade">PEARL JADE</button>
-        <button class="theme-btn" data-theme="rosegold">ROSE GOLD</button>
-      </div>
-      <div class="hud-telemetry" title="Live Malaysia Standard Time (UTC+8)">
-        <span class="pulse-dot"></span>
-        <span id="my-clock">MYT --:--:--</span>
-      </div>
-      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu">MENU</button>
     </div>
   </header>
 
   <main>
-    <!-- HERO SECTION: PASTEL TWILIGHT LANTERN TREE -->
+    <!-- HERO SECTION -->
     <section id="hero">
       <div>
-        <div class="hero-status-pill">CSA30203 SPECIAL TOPICS IN COMPUTER NETWORK SECURITY &bull; INDIVIDUAL E-PORTFOLIO</div>
-        <h1 class="hero-name">JHAYAGANEISH</h1>
-        <p class="hero-headline">ENGINEERING THE FUTURE. ONE IDEA AT A TIME.</p>
+        <div class="hero-eyebrow">CSA30203 SPECIAL TOPICS IN COMPUTER NETWORK SECURITY</div>
+        <h1 class="hero-title"><span>JHAYAGANEISH A/L YOGAMANALAN</span></h1>
         <p class="hero-subtitle">
-          Jhayaganeish A/L Yogamanalan &bull; Bachelor of Computer Science Student at Universiti Sultan Zainal Abidin (UniSZA) &bull; Aspiring Application Security Engineer (FinTech) &amp; IoT/AI Builder.
+          Bachelor of Computer Science (Hons.) &bull; Universiti Sultan Zainal Abidin (UniSZA)<br />
+          Aspiring <strong>Application Security (AppSec) Engineer</strong> specializing in Financial Technology, API Defense, and Resilient Distributed Systems.
         </p>
         <div class="hero-actions">
-          <a href="#sec-a" class="btn-cyber magnetic">ENTER E-PORTFOLIO &rarr;</a>
-          <a href="#sec-h" class="btn-cyber btn-cyber-outline magnetic">VIEW EVIDENCE &amp; CV</a>
+          <a href="#sec-a" class="btn-primary">Explore E-Portfolio &rarr;</a>
+          <a href="#sec-h" class="btn-secondary">Jump to Evidence &amp; CV</a>
         </div>
       </div>
 
-      <!-- Twilight Silhouette Branch Canopy Hung With Luxurious Pastel Silk Lanterns -->
-      <div class="hero-tree-stage" aria-hidden="true">
-        <svg class="lantern-tree-svg" id="hero-tree" viewBox="0 0 460 480" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <radialGradient id="duskHalo" cx="50%" cy="46%" r="50%">
-              <stop offset="0%" stop-color="#ffb48a" stop-opacity="0.3" />
-              <stop offset="48%" stop-color="#96d7ff" stop-opacity="0.18" />
-              <stop offset="100%" stop-color="#090814" stop-opacity="0" />
-            </radialGradient>
-            <radialGradient id="warmBulb" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#fff8e7" />
-              <stop offset="55%" stop-color="#f5d08a" />
-              <stop offset="100%" stop-color="#ffb48a" />
-            </radialGradient>
-            <radialGradient id="skyBulb" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#f0f9ff" />
-              <stop offset="60%" stop-color="#96d7ff" />
-              <stop offset="100%" stop-color="#7dd3fc" />
-            </radialGradient>
-            <radialGradient id="jadeBulb" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#f0fdf4" />
-              <stop offset="60%" stop-color="#8ce8c4" />
-              <stop offset="100%" stop-color="#6ee7b7" />
-            </radialGradient>
-            <radialGradient id="pinkBulb" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#fff1f2" />
-              <stop offset="60%" stop-color="#f6a6c1" />
-              <stop offset="100%" stop-color="#f472b6" />
-            </radialGradient>
-            <radialGradient id="lavenderBulb" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#faf5ff" />
-              <stop offset="60%" stop-color="#c8a2ff" />
-              <stop offset="100%" stop-color="#a855f7" />
-            </radialGradient>
-          </defs>
-
-          <circle cx="230" cy="230" r="225" fill="url(#duskHalo)" />
-
-          <g stroke="#06050d" stroke-linecap="round" fill="none">
-            <path d="M235 470 Q232 360 225 270 Q218 190 230 110" stroke-width="14" />
-            <path d="M226 300 Q165 255 95 225 Q60 210 38 188" stroke-width="8" />
-            <path d="M228 265 Q295 220 365 195 Q405 180 426 155" stroke-width="8" />
-            <path d="M224 210 Q175 155 128 115 Q102 92 86 68" stroke-width="6" />
-            <path d="M228 185 Q278 135 325 96 Q350 74 368 50" stroke-width="6" />
-            <path d="M150 248 Q125 275 95 292" stroke-width="4" />
-            <path d="M312 214 Q348 238 382 252" stroke-width="4" />
-            <path d="M172 152 Q195 112 205 74" stroke-width="3.5" />
-            <path d="M282 132 Q265 92 255 56" stroke-width="3.5" />
-          </g>
-
-          <g class="lantern-sway">
-            <line x1="115" y1="234" x2="115" y2="262" stroke="#06050d" stroke-width="1.5" />
-            <ellipse cx="115" cy="284" rx="22" ry="20" fill="url(#warmBulb)" />
-            <line x1="115" y1="304" x2="115" y2="322" stroke="#ffb48a" stroke-width="2" />
-          </g>
-
-          <g class="lantern-sway-slow">
-            <line x1="168" y1="202" x2="168" y2="226" stroke="#06050d" stroke-width="1.5" />
-            <rect x="152" y="226" width="32" height="46" rx="14" fill="url(#skyBulb)" />
-            <line x1="168" y1="272" x2="168" y2="292" stroke="#96d7ff" stroke-width="2" />
-          </g>
-
-          <g class="lantern-sway">
-            <line x1="232" y1="185" x2="232" y2="212" stroke="#06050d" stroke-width="1.5" />
-            <rect x="214" y="212" width="36" height="50" rx="16" fill="url(#pinkBulb)" />
-            <line x1="232" y1="262" x2="232" y2="284" stroke="#f6a6c1" stroke-width="2" />
-          </g>
-
-          <g class="lantern-sway-slow">
-            <line x1="302" y1="220" x2="302" y2="256" stroke="#06050d" stroke-width="1.5" />
-            <ellipse cx="302" cy="284" rx="20" ry="28" fill="url(#jadeBulb)" />
-            <line x1="302" y1="312" x2="302" y2="334" stroke="#8ce8c4" stroke-width="2" />
-          </g>
-
-          <g class="lantern-sway">
-            <line x1="336" y1="118" x2="336" y2="142" stroke="#06050d" stroke-width="1.5" />
-            <circle cx="336" cy="162" r="21" fill="url(#lavenderBulb)" />
-            <line x1="336" y1="183" x2="336" y2="200" stroke="#c8a2ff" stroke-width="2" />
-          </g>
-
-          <g class="lantern-sway-slow">
-            <line x1="142" y1="126" x2="142" y2="148" stroke="#06050d" stroke-width="1.5" />
-            <ellipse cx="142" cy="166" rx="19" ry="17" fill="url(#warmBulb)" />
-            <line x1="142" y1="183" x2="142" y2="198" stroke="#f5d08a" stroke-width="2" />
-          </g>
-
-          <g class="lantern-sway">
-            <line x1="382" y1="252" x2="382" y2="274" stroke="#06050d" stroke-width="1.5" />
-            <ellipse cx="382" cy="292" rx="19" ry="17" fill="url(#pinkBulb)" />
-            <line x1="382" y1="309" x2="382" y2="326" stroke="#f6a6c1" stroke-width="2" />
-          </g>
-
-          <g class="lantern-sway-slow">
-            <line x1="230" y1="78" x2="230" y2="95" stroke="#06050d" stroke-width="1.5" />
-            <circle cx="230" cy="110" r="15" fill="url(#warmBulb)" />
-          </g>
-        </svg>
+      <div class="hero-visual" aria-hidden="true">
+        <canvas id="hero-canvas"></canvas>
+        <div class="hero-visual-caption">
+          <span>NETSEC // TOPOLOGY MESH</span>
+          <span>TLS 1.3 &bull; ZERO TRUST</span>
+        </div>
       </div>
     </section>
 
-    <!-- Pastel Silk Divider -->
-    <div class="lantern-string-divider" aria-hidden="true">
-      <div class="divider-line"></div>
-      <div class="mini-lantern-cluster">
-        <span class="mini-bulb" style="background:#ffb48a; color:#ffb48a;"></span>
-        <span class="mini-bulb" style="background:#96d7ff; color:#96d7ff;"></span>
-        <span class="mini-bulb" style="background:#f6a6c1; color:#f6a6c1;"></span>
-        <span class="mini-bulb" style="background:#8ce8c4; color:#8ce8c4;"></span>
-      </div>
-      <div class="divider-line"></div>
-    </div>
+    <div class="section-divider" aria-hidden="true"></div>
 
-    <!-- SECTION A: Academic Background, Interests and Career Direction -->
-    <section id="sec-a" class="reveal-section">
-      <div class="section-header-row">
-        <svg class="lantern-badge-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <line x1="24" y1="2" x2="24" y2="10" stroke="#f5d08a" stroke-width="2" />
-          <rect x="13" y="10" width="22" height="26" rx="10" fill="#ffb48a" fill-opacity="0.3" stroke="#f5d08a" stroke-width="2" />
-          <line x1="24" y1="36" x2="24" y2="45" stroke="#f6a6c1" stroke-width="2" />
-        </svg>
-        <div>
-          <span class="section-kicker">SECTION A // PROFILE &amp; DIRECTION</span>
-          <h2 class="section-heading">a) My Academic Background, Interests and Career Direction</h2>
-        </div>
-      </div>
+    <!-- SECTION A -->
+    <section id="sec-a" class="portfolio-section reveal">
+      <span class="section-kicker">Section 01 // Profile &amp; Direction</span>
+      <h2 class="section-title">a) My Academic Background, Interests and Career Direction</h2>
 
-      <div class="about-layout">
-        <div class="cyber-panel">
+      <div class="about-grid">
+        <div class="glass-card">
           <h3>1. Current Academic Background</h3>
           <p>
-            I am <span class="highlight-amber">Jhayaganeish A/L Yogamanalan</span>, an undergraduate Bachelor of Computer Science student at the Faculty of Informatics and Computing (FIK), <span class="highlight-cyan">Universiti Sultan Zainal Abidin (UniSZA)</span>, Malaysia. My core academic foundation covers <em>Computer Network Security (CSA30203)</em>, <em>Cybersecurity</em>, <em>Distributed Systems</em>, <em>Operating Systems</em>, <em>Database Systems</em>, <em>Mobile Application Development</em>, and <em>Algorithm Design and Analysis</em>.
+            I am <strong>Jhayaganeish A/L Yogamanalan</strong>, an undergraduate Bachelor of Computer Science student at the Faculty of Informatics and Computing (FIK), <strong>Universiti Sultan Zainal Abidin (UniSZA)</strong>, Malaysia. My core academic foundation covers <em>Computer Network Security (CSA30203)</em>, <em>Cybersecurity</em>, <em>Distributed Systems</em>, <em>Operating Systems</em>, <em>Database Systems</em>, <em>Mobile Application Development</em>, and <em>Algorithm Design and Analysis</em>.
           </p>
 
           <h3>2. Computing Areas That Interest Me</h3>
@@ -1144,99 +872,82 @@
 
           <h3>5. Initial Career Aspiration</h3>
           <p>
-            My initial career aspiration is to become an <span class="highlight-crimson">Application Security (AppSec) Engineer</span> in the <span class="highlight-amber">FinTech and digital banking sector</span>, safeguarding financial APIs, user authentication flows, and payment platforms.
+            My initial career aspiration is to become an <strong>Application Security (AppSec) Engineer</strong> in the <strong>FinTech and digital banking sector</strong>, safeguarding financial APIs, user authentication flows, and payment platforms.
           </p>
         </div>
 
-        <aside class="holo-identity-panel">
-          <div class="telemetry-row">
-            <span>FULL NAME</span>
-            <span>Jhayaganeish A/L Yogamanalan</span>
-          </div>
-          <div class="telemetry-row">
-            <span>UNIVERSITY</span>
-            <span>Universiti Sultan Zainal Abidin (UniSZA)</span>
-          </div>
-          <div class="telemetry-row">
-            <span>PROGRAMME</span>
-            <span>Bachelor of Computer Science</span>
-          </div>
-          <div class="telemetry-row">
-            <span>COURSE</span>
-            <span>CSA30203 Network Security</span>
-          </div>
-          <div class="telemetry-row">
-            <span>TARGET ROLE</span>
-            <span>Application Security Engineer</span>
-          </div>
-          <div class="telemetry-row" style="border-bottom:none;">
-            <span>SECTOR FOCUS</span>
-            <span style="color:var(--pastel-mint);">FinTech &amp; Connected Systems</span>
+        <aside class="sidebar-stack">
+          <div class="glass-card" style="padding: 1.5rem;">
+            <table class="meta-table">
+              <tr>
+                <td>FULL NAME</td>
+                <td>Jhayaganeish A/L Yogamanalan</td>
+              </tr>
+              <tr>
+                <td>UNIVERSITY</td>
+                <td>Universiti Sultan Zainal Abidin</td>
+              </tr>
+              <tr>
+                <td>PROGRAMME</td>
+                <td>Bachelor of Computer Science</td>
+              </tr>
+              <tr>
+                <td>COURSE</td>
+                <td>CSA30203 Network Security</td>
+              </tr>
+              <tr>
+                <td>TARGET ROLE</td>
+                <td>Application Security Engineer</td>
+              </tr>
+              <tr>
+                <td>SECTOR FOCUS</td>
+                <td style="color: var(--emerald);">FinTech &amp; Connected Systems</td>
+              </tr>
+            </table>
           </div>
 
-          <!-- Interactive Terminal -->
-          <div class="terminal-shell">
-            <div class="terminal-header">
-              <div class="term-dots"><span></span><span></span><span></span></div>
-              <div class="term-title">jhaya@lotus-sanctuary:~</div>
+          <!-- Compact Interactive Security Audit Terminal -->
+          <div class="terminal-card">
+            <div class="terminal-bar">
+              <div class="terminal-dots"><span></span><span></span><span></span></div>
+              <div class="terminal-label">jhaya@unisza-sec:~</div>
             </div>
-            <div class="terminal-body" id="terminal-output" aria-live="polite">
-              <div class="term-line term-success">JHAYA//OS Silk Lotus Shell Ready.</div>
-              <div class="term-line">Scroll smoothly to watch the lotus blossoms unfold and close.</div>
+            <div class="terminal-screen" id="terminal-screen" aria-live="polite">
+              <div class="term-entry term-ok">Security Portfolio Shell initialized.</div>
+              <div class="term-entry">Type <span class="term-accent">help</span> or select a quick command below.</div>
             </div>
-            <div class="terminal-input-row">
-              <span class="term-prompt">$</span>
-              <input type="text" id="terminal-input" placeholder="help, career, security, lotus, jade, rosegold..." autocomplete="off" aria-label="Terminal Command Input" />
+            <form class="terminal-form" id="terminal-form">
+              <span>$</span>
+              <input type="text" id="terminal-input" placeholder="help, career, security, projects, plan..." autocomplete="off" aria-label="Terminal Command Input" />
+            </form>
+            <div class="cmd-pills">
+              <button type="button" class="cmd-pill" data-cmd="help">help</button>
+              <button type="button" class="cmd-pill" data-cmd="career">career</button>
+              <button type="button" class="cmd-pill" data-cmd="security">security</button>
+              <button type="button" class="cmd-pill" data-cmd="projects">projects</button>
+              <button type="button" class="cmd-pill" data-cmd="plan">plan</button>
+              <button type="button" class="cmd-pill" data-cmd="clear">clear</button>
             </div>
-          </div>
-          <div class="quick-cmds">
-            <button class="quick-cmd-btn" data-cmd="help">help</button>
-            <button class="quick-cmd-btn" data-cmd="career">career</button>
-            <button class="quick-cmd-btn" data-cmd="security">security</button>
-            <button class="quick-cmd-btn" data-cmd="jade">jade</button>
-            <button class="quick-cmd-btn" data-cmd="rosegold">rosegold</button>
-            <button class="quick-cmd-btn" data-cmd="clear">clear</button>
           </div>
         </aside>
       </div>
     </section>
 
-    <div class="lantern-string-divider" aria-hidden="true">
-      <div class="divider-line"></div>
-      <div class="mini-lantern-cluster">
-        <span class="mini-bulb" style="background:#f5d08a; color:#f5d08a;"></span>
-        <span class="mini-bulb" style="background:#c8a2ff; color:#c8a2ff;"></span>
-        <span class="mini-bulb" style="background:#f6a6c1; color:#f6a6c1;"></span>
-      </div>
-      <div class="divider-line"></div>
-    </div>
+    <div class="section-divider" aria-hidden="true"></div>
 
-    <!-- SECTION B: Career Exploration (3 Pathways) -->
-    <section id="sec-b" class="reveal-section">
-      <div class="section-header-row">
-        <svg class="lantern-badge-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <line x1="24" y1="2" x2="24" y2="10" stroke="#96d7ff" stroke-width="2" />
-          <ellipse cx="24" cy="23" rx="12" ry="13" fill="#96d7ff" fill-opacity="0.25" stroke="#96d7ff" stroke-width="2" />
-          <line x1="24" y1="36" x2="24" y2="45" stroke="#8ce8c4" stroke-width="2" />
-        </svg>
-        <div>
-          <span class="section-kicker">SECTION B // PATHWAY ANALYSIS</span>
-          <h2 class="section-heading">b) Career Exploration (Three Security-Related Pathways)</h2>
-        </div>
-      </div>
+    <!-- SECTION B -->
+    <section id="sec-b" class="portfolio-section reveal">
+      <span class="section-kicker">Section 02 // Pathway Exploration</span>
+      <h2 class="section-title">b) Career Exploration (Three Security-Related Pathways)</h2>
 
-      <p style="color:#ede8f7; margin-bottom:1.25rem;">
-        Comparative investigation of three computing career pathways that integrate network and application security across financial systems, online gaming, and IoT hardware:
-      </p>
-
-      <div class="table-scroll">
-        <table>
+      <div class="table-wrapper">
+        <table class="data-table">
           <thead>
             <tr>
-              <th style="width:17%;">Criterion</th>
-              <th style="width:28%;">Career 1: Application Security (AppSec) Engineer (FinTech)</th>
-              <th style="width:27%;">Career 2: Game Security &amp; Anti-Cheat Engineer</th>
-              <th style="width:28%;">Career 3: IoT Security Engineer</th>
+              <th style="width: 17%;">Criterion</th>
+              <th style="width: 28%;">Career 1: Application Security (AppSec) Engineer (FinTech)</th>
+              <th style="width: 27%;">Career 2: Game Security &amp; Anti-Cheat Engineer</th>
+              <th style="width: 28%;">Career 3: IoT Security Engineer</th>
             </tr>
           </thead>
           <tbody>
@@ -1281,32 +992,15 @@
       </div>
     </section>
 
-    <div class="lantern-string-divider" aria-hidden="true">
-      <div class="divider-line"></div>
-      <div class="mini-lantern-cluster">
-        <span class="mini-bulb" style="background:#8ce8c4; color:#8ce8c4;"></span>
-        <span class="mini-bulb" style="background:#ffb48a; color:#ffb48a;"></span>
-        <span class="mini-bulb" style="background:#96d7ff; color:#96d7ff;"></span>
-      </div>
-      <div class="divider-line"></div>
-    </div>
+    <div class="section-divider" aria-hidden="true"></div>
 
-    <!-- SECTION C: Selected Career and Relevance to Network Security -->
-    <section id="sec-c" class="reveal-section">
-      <div class="section-header-row">
-        <svg class="lantern-badge-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <line x1="24" y1="2" x2="24" y2="10" stroke="#f6a6c1" stroke-width="2" />
-          <rect x="13" y="10" width="22" height="26" rx="10" fill="#f6a6c1" fill-opacity="0.25" stroke="#f6a6c1" stroke-width="2" />
-          <line x1="24" y1="36" x2="24" y2="45" stroke="#f5d08a" stroke-width="2" />
-        </svg>
-        <div>
-          <span class="section-kicker">SECTION C // ROLE DEEP DIVE</span>
-          <h2 class="section-heading">c) My Selected Career and Its Relevance to Network Security</h2>
-        </div>
-      </div>
+    <!-- SECTION C -->
+    <section id="sec-c" class="portfolio-section reveal">
+      <span class="section-kicker">Section 03 // Selected Role Analysis</span>
+      <h2 class="section-title">c) My Selected Career and Its Relevance to Network Security</h2>
 
-      <div class="cyber-panel">
-        <p><span class="highlight-amber">Selected Career Pathway:</span> <strong>Application Security (AppSec) Engineer — FinTech &amp; Financial Systems</strong></p>
+      <div class="glass-card">
+        <p><strong style="color: var(--gold);">Selected Career Pathway:</strong> Application Security (AppSec) Engineer — FinTech &amp; Financial Systems</p>
 
         <h3>1. Why I Selected This Career &amp; How It Relates to My Interests</h3>
         <p>
@@ -1323,38 +1017,21 @@
           <li><strong>Secure Network Communication (TLS / HTTPS &amp; Certificate Pinning):</strong> Configuring TLS 1.3 encryption and mobile certificate pinning so attackers on untrusted public Wi-Fi networks cannot perform Man-in-the-Middle (MitM) interception or session hijacking.</li>
           <li><strong>API Security &amp; Integrity Verification:</strong> Protecting REST and XML financial APIs against replay attacks, injection payloads, and parameter tampering using HMAC request signing, strict schema validation, and API gateway rate limiting.</li>
           <li><strong>Authentication &amp; Access Control:</strong> Implementing multi-factor authentication (MFA), short-lived OAuth 2.0 / OpenID Connect tokens, and role-based access control to block credential stuffing and unauthorized account access.</li>
-          <li><strong>Application Vulnerability Auditing:</strong> Reviewing source code and network traffic against the <em>OWASP Top 10</em> and <em>OWASP Mobile Application Security Verification Standard (MASVS)</em> to eliminate SQL injection, Cross-Site Scripting (XSS), and Broken Object Level Authorization (BOLA).</li>
+          <li><strong>Application Vulnerability Auditing:</strong> Reviewing source code and network traffic against the <em>OWASP Top 10</em> and <em>OWASP Mobile Application Security Verification Standard (MASVS)</em> to reduce risks of SQL injection, Cross-Site Scripting (XSS), and Broken Object Level Authorization (BOLA).</li>
           <li><strong>Data Protection &amp; Regulatory Compliance:</strong> Ensuring personally identifiable information (PII) and payment data are encrypted in transit and at rest in alignment with Bank Negara Malaysia's Risk Management in Technology (RMiT) and PCI-DSS standards.</li>
         </ul>
       </div>
     </section>
 
-    <div class="lantern-string-divider" aria-hidden="true">
-      <div class="divider-line"></div>
-      <div class="mini-lantern-cluster">
-        <span class="mini-bulb" style="background:#f6a6c1; color:#f6a6c1;"></span>
-        <span class="mini-bulb" style="background:#f5d08a; color:#f5d08a;"></span>
-        <span class="mini-bulb" style="background:#c8a2ff; color:#c8a2ff;"></span>
-      </div>
-      <div class="divider-line"></div>
-    </div>
+    <div class="section-divider" aria-hidden="true"></div>
 
-    <!-- SECTION D: Future Prospects and Emerging Developments -->
-    <section id="sec-d" class="reveal-section">
-      <div class="section-header-row">
-        <svg class="lantern-badge-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <line x1="24" y1="2" x2="24" y2="10" stroke="#8ce8c4" stroke-width="2" />
-          <ellipse cx="24" cy="23" rx="12" ry="13" fill="#8ce8c4" fill-opacity="0.24" stroke="#8ce8c4" stroke-width="2" />
-          <line x1="24" y1="36" x2="24" y2="45" stroke="#96d7ff" stroke-width="2" />
-        </svg>
-        <div>
-          <span class="section-kicker">SECTION D // FUTURE HORIZON</span>
-          <h2 class="section-heading">d) Future Prospects and Emerging Developments</h2>
-        </div>
-      </div>
+    <!-- SECTION D -->
+    <section id="sec-d" class="portfolio-section reveal">
+      <span class="section-kicker">Section 04 // Emerging Landscape</span>
+      <h2 class="section-title">d) Future Prospects and Emerging Developments</h2>
 
-      <div class="dual-grid">
-        <div class="cyber-panel">
+      <div class="two-col-grid">
+        <div class="glass-card">
           <h3>1. AI-Driven Cyber Threats &amp; Automated AppSec</h3>
           <p>
             <strong>(a) How It Changes the Selected Career:</strong> Threat actors increasingly leverage generative AI and automated botnets to discover zero-day API flaws, bypass traditional CAPTCHAs, and execute adaptive credential-stuffing attacks against financial apps. Consequently, AppSec Engineers are transitioning from manual, periodic security audits toward orchestrating automated, AI-assisted Static and Dynamic Application Security Testing (SAST/DAST) inside continuous deployment pipelines.
@@ -1367,7 +1044,7 @@
           </ul>
         </div>
 
-        <div class="cyber-panel">
+        <div class="glass-card">
           <h3>2. Zero Trust Architecture (ZTA) &amp; Post-Quantum Cryptography</h3>
           <p>
             <strong>(a) How It Changes the Selected Career:</strong> Modern cloud-native financial platforms have outgrown traditional firewall-perimeter defenses. Under <em>Zero Trust</em>, every microservice and API call must be continuously authenticated and encrypted regardless of network origin. Simultaneously, banks and payment networks are preparing for <em>Post-Quantum Cryptography (PQC)</em> to prevent "harvest now, decrypt later" attacks against long-lived financial records.
@@ -1381,36 +1058,15 @@
       </div>
     </section>
 
-    <div class="lantern-string-divider" aria-hidden="true">
-      <div class="divider-line"></div>
-      <div class="mini-lantern-cluster">
-        <span class="mini-bulb" style="background:#96d7ff; color:#96d7ff;"></span>
-        <span class="mini-bulb" style="background:#f6a6c1; color:#f6a6c1;"></span>
-        <span class="mini-bulb" style="background:#f5d08a; color:#f5d08a;"></span>
-      </div>
-      <div class="divider-line"></div>
-    </div>
+    <div class="section-divider" aria-hidden="true"></div>
 
-    <!-- SECTION E: Transferable Skills and Competency Gaps -->
-    <section id="sec-e" class="reveal-section">
-      <div class="section-header-row">
-        <svg class="lantern-badge-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <line x1="24" y1="2" x2="24" y2="10" stroke="#c8a2ff" stroke-width="2" />
-          <rect x="13" y="10" width="22" height="26" rx="10" fill="#c8a2ff" fill-opacity="0.25" stroke="#c8a2ff" stroke-width="2" />
-          <line x1="24" y1="36" x2="24" y2="45" stroke="#ffb48a" stroke-width="2" />
-        </svg>
-        <div>
-          <span class="section-kicker">SECTION E // READINESS AUDIT</span>
-          <h2 class="section-heading">e) My Transferable Skills and Competency Gaps</h2>
-        </div>
-      </div>
+    <!-- SECTION E -->
+    <section id="sec-e" class="portfolio-section reveal">
+      <span class="section-kicker">Section 05 // Competency Audit</span>
+      <h2 class="section-title">e) My Transferable Skills and Competency Gaps</h2>
 
-      <p style="color:#ede8f7; margin-bottom:1.25rem;">
-        Self-evaluation comparing my current technical and professional capabilities against the industry requirements of a FinTech Application Security Engineer:
-      </p>
-
-      <div class="table-scroll">
-        <table>
+      <div class="table-wrapper">
+        <table class="data-table">
           <thead>
             <tr>
               <th>Career Requirement</th>
@@ -1425,85 +1081,64 @@
               <td><strong>Software &amp; API Development</strong></td>
               <td>Intermediate</td>
               <td>Currency Exchange Web App (live XML API validation), <em>Jhaya Travel Agency</em> &amp; <em>LABTEST</em> (Flutter), PHP/Laravel &amp; Java coursework</td>
-              <td><span class="badge gap-min">Minor</span></td>
+              <td><span class="badge badge-minimal">Minor</span></td>
               <td>Implementing OAuth 2.0 / JWT authentication, HMAC request signing, and OWASP MASVS mobile hardening</td>
             </tr>
             <tr>
               <td><strong>Programming &amp; Scripting</strong></td>
               <td>Intermediate</td>
               <td>Java, Python, PHP, Dart, and Arduino C++ coursework &amp; <em>FireSentrix</em> autonomous robotics prototype</td>
-              <td><span class="badge gap-min">Minor</span></td>
+              <td><span class="badge badge-minimal">Minor</span></td>
               <td>Writing Python security automation scripts for API fuzzing and HTTP log analysis</td>
             </tr>
             <tr>
               <td><strong>Database &amp; Data Protection</strong></td>
               <td>Intermediate</td>
               <td><em>Seri Mawar Wedding Hall</em> ERD &amp; relational database design; SQL coursework</td>
-              <td><span class="badge gap-mod">Moderate</span></td>
+              <td><span class="badge badge-moderate">Moderate</span></td>
               <td>Database encryption at rest, parameterized query auditing against SQL injection, and secrets management</td>
             </tr>
             <tr>
               <td><strong>Networking &amp; Distributed Systems</strong></td>
               <td>Foundational&ndash;Intermediate</td>
               <td>Java Distributed Library Management System (3-node replication, consistency, fault recovery) &amp; CSA30203 coursework</td>
-              <td><span class="badge gap-mod">Moderate</span></td>
+              <td><span class="badge badge-moderate">Moderate</span></td>
               <td>Hands-on TLS packet analysis in Wireshark, mutual TLS (mTLS), and API gateway firewall rules</td>
             </tr>
             <tr>
               <td><strong>Web/API Penetration Testing &amp; SAST/DAST</strong></td>
               <td>Beginner</td>
               <td>Incident analysis of phishing and ransomware defense controls (MFA, EDR, SIEM)</td>
-              <td><span class="badge gap-maj">Major</span></td>
+              <td><span class="badge badge-major">Major</span></td>
               <td>Practical proficiency with Burp Suite, OWASP ZAP, and automated CI/CD vulnerability scanners</td>
             </tr>
             <tr>
               <td><strong>Problem Solving, Teamwork &amp; Communication</strong></td>
               <td>Strong</td>
               <td>Multi-member web service presentation, <em>NexG GodamLah 2.0</em> Smart ID hackathon, technical reports &amp; literature reviews</td>
-              <td><span class="badge gap-min">Minimal</span></td>
-              <td>Authoring formal STRIDE threat models and developer-ready vulnerability remediation reports</td>
+              <td><span class="badge badge-minimal">Minimal</span></td>
+              <td>Authoring formal STRIDE threat models and developer-friendly vulnerability remediation reports</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <div class="lantern-string-divider" aria-hidden="true">
-      <div class="divider-line"></div>
-      <div class="mini-lantern-cluster">
-        <span class="mini-bulb" style="background:#ffb48a; color:#ffb48a;"></span>
-        <span class="mini-bulb" style="background:#8ce8c4; color:#8ce8c4;"></span>
-        <span class="mini-bulb" style="background:#f6a6c1; color:#f6a6c1;"></span>
-      </div>
-      <div class="divider-line"></div>
-    </div>
+    <div class="section-divider" aria-hidden="true"></div>
 
-    <!-- SECTION F: Personal Career Development Plan -->
-    <section id="sec-f" class="reveal-section">
-      <div class="section-header-row">
-        <svg class="lantern-badge-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <line x1="24" y1="2" x2="24" y2="10" stroke="#ffb48a" stroke-width="2" />
-          <ellipse cx="24" cy="23" rx="12" ry="13" fill="#ffb48a" fill-opacity="0.28" stroke="#ffb48a" stroke-width="2" />
-          <line x1="24" y1="36" x2="24" y2="45" stroke="#f5d08a" stroke-width="2" />
-        </svg>
-        <div>
-          <span class="section-kicker">SECTION F // ACTION ROADMAP</span>
-          <h2 class="section-heading">f) My Personal Career Development Plan</h2>
-        </div>
-      </div>
+    <!-- SECTION F -->
+    <section id="sec-f" class="portfolio-section reveal">
+      <span class="section-kicker">Section 06 // Action Plan</span>
+      <h2 class="section-title">f) My Personal Career Development Plan</h2>
 
-      <p style="color:#ede8f7; margin-bottom:1.25rem;">
-        A structured 12-month action plan designed to close my identified competency gaps and prepare for entry-level Application Security roles:
-      </p>
-
-      <div class="table-scroll">
-        <table>
+      <div class="table-wrapper">
+        <table class="data-table">
           <thead>
             <tr>
-              <th style="width:22%;">Goal</th>
-              <th style="width:36%;">Action</th>
-              <th style="width:26%;">Expected Evidence</th>
-              <th style="width:16%;">Timeline</th>
+              <th style="width: 22%;">Goal</th>
+              <th style="width: 36%;">Action</th>
+              <th style="width: 26%;">Expected Evidence</th>
+              <th style="width: 16%;">Timeline</th>
             </tr>
           </thead>
           <tbody>
@@ -1542,60 +1177,43 @@
       </div>
     </section>
 
-    <div class="lantern-string-divider" aria-hidden="true">
-      <div class="divider-line"></div>
-      <div class="mini-lantern-cluster">
-        <span class="mini-bulb" style="background:#f5d08a; color:#f5d08a;"></span>
-        <span class="mini-bulb" style="background:#96d7ff; color:#96d7ff;"></span>
-        <span class="mini-bulb" style="background:#f6a6c1; color:#f6a6c1;"></span>
-      </div>
-      <div class="divider-line"></div>
-    </div>
+    <div class="section-divider" aria-hidden="true"></div>
 
-    <!-- SECTION G: Personal Reflection -->
-    <section id="sec-g" class="reveal-section">
-      <div class="section-header-row">
-        <svg class="lantern-badge-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <line x1="24" y1="2" x2="24" y2="10" stroke="#f6a6c1" stroke-width="2" />
-          <rect x="13" y="10" width="22" height="26" rx="10" fill="#f6a6c1" fill-opacity="0.25" stroke="#f6a6c1" stroke-width="2" />
-          <line x1="24" y1="36" x2="24" y2="45" stroke="#96d7ff" stroke-width="2" />
-        </svg>
-        <div>
-          <span class="section-kicker">SECTION G // SELF-REFLECTION</span>
-          <h2 class="section-heading">g) Personal Reflection</h2>
-        </div>
-      </div>
+    <!-- SECTION G -->
+    <section id="sec-g" class="portfolio-section reveal">
+      <span class="section-kicker">Section 07 // Self-Reflection</span>
+      <h2 class="section-title">g) Personal Reflection</h2>
 
-      <div class="reflection-list">
-        <div class="reflection-item">
+      <div class="reflection-stack">
+        <div class="reflection-card">
           <h3>1. What I Learned About My Selected Career</h3>
           <p>
             Exploring Application Security Engineering showed me that security is not a gatekeeping barrier added after coding finishes—it is an engineering discipline integrated into every stage of software design. In financial systems, every API endpoint, currency feed, and user session carries direct monetary risk, requiring an engineer who understands both clean software architecture and adversarial attack paths.
           </p>
         </div>
 
-        <div class="reflection-item">
+        <div class="reflection-card">
           <h3>2. How My Understanding of Network Security Has Changed</h3>
           <p>
             Before taking CSA30203 and completing this career exploration, I associated network security primarily with perimeter hardware such as firewalls and routers. I now understand how deeply network security operates inside the application layer—from TLS 1.3 handshakes and certificate validation to JWT session tokens, API gateway throttling, and Zero Trust micro-segmentation.
           </p>
         </div>
 
-        <div class="reflection-item">
+        <div class="reflection-card">
           <h3>3. Which of My Existing Skills Could Help Me Enter This Career</h3>
           <p>
             My strongest advantage is my hands-on software and systems development background. Having built Flutter mobile apps, a live XML Currency Exchange web application, a Java distributed node simulation, and the <em>FireSentrix</em> embedded IoT project, I already understand how developers build systems and where network requests break—allowing me to identify flaws and propose practical code-level fixes.
           </p>
         </div>
 
-        <div class="reflection-item">
+        <div class="reflection-card">
           <h3>4. My Most Important Competency Gap</h3>
           <p>
             My most significant competency gap is hands-on offensive and defensive AppSec tooling—specifically intercepting and manipulating HTTP/API traffic with <strong>Burp Suite</strong>, analyzing encrypted handshakes in <strong>Wireshark</strong>, and configuring automated SAST/DAST vulnerability checks inside CI/CD pipelines.
           </p>
         </div>
 
-        <div class="reflection-item">
+        <div class="reflection-card">
           <h3>5. The First Action I Am Personally Committed to Taking</h3>
           <p>
             Within the next two weeks, I am personally committed to registering for PortSwigger Web Security Academy, completing the <em>Authentication</em> and <em>API Testing</em> lab modules, and publishing a documented <strong>STRIDE Threat Model &amp; Security Hardening Report</strong> for my Currency Exchange web application on GitHub.
@@ -1604,111 +1222,90 @@
       </div>
     </section>
 
-    <div class="lantern-string-divider" aria-hidden="true">
-      <div class="divider-line"></div>
-      <div class="mini-lantern-cluster">
-        <span class="mini-bulb" style="background:#8ce8c4; color:#8ce8c4;"></span>
-        <span class="mini-bulb" style="background:#f5d08a; color:#f5d08a;"></span>
-        <span class="mini-bulb" style="background:#ffb48a; color:#ffb48a;"></span>
-      </div>
-      <div class="divider-line"></div>
-    </div>
+    <div class="section-divider" aria-hidden="true"></div>
 
-    <!-- SECTION H: Supporting Evidence and References -->
-    <section id="sec-h" class="reveal-section">
-      <div class="section-header-row">
-        <svg class="lantern-badge-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <line x1="24" y1="2" x2="24" y2="10" stroke="#f5d08a" stroke-width="2" />
-          <ellipse cx="24" cy="23" rx="12" ry="13" fill="#f5d08a" fill-opacity="0.28" stroke="#f5d08a" stroke-width="2" />
-          <line x1="24" y1="36" x2="24" y2="45" stroke="#8ce8c4" stroke-width="2" />
-        </svg>
-        <div>
-          <span class="section-kicker">SECTION H // VERIFICATION &amp; CITATIONS</span>
-          <h2 class="section-heading">h) Supporting Evidence and References</h2>
-        </div>
-      </div>
+    <!-- SECTION H -->
+    <section id="sec-h" class="portfolio-section reveal">
+      <span class="section-kicker">Section 08 // Verification &amp; Citations</span>
+      <h2 class="section-title">h) Supporting Evidence and References</h2>
 
-      <p style="color:#ede8f7; margin-bottom:1rem;">
-        Documented evidence of my personal projects, hackathon certifications, industry job market research, professional profile, and cited references:
-      </p>
-
-      <h3 class="sub-heading-h">1. Relevant Personal Projects</h3>
+      <h3 class="subsection-heading">1. Relevant Personal Projects</h3>
       <div class="evidence-grid">
         <div class="evidence-card">
-          <img src="assets/project-currency.png" alt="Currency Exchange XML Web Application" onerror="this.style.display='none'">
-          <span class="evidence-tag">WEB SERVICE &amp; API VALIDATION</span>
+          <img src="assets/project-currency.png" alt="Currency Exchange XML Web Application" onerror="this.style.display='none'" />
+          <span class="evidence-kicker">Web Service &amp; API Validation</span>
           <h4>Currency Exchange Web Application</h4>
           <p>Built a web service converting US Dollars using live XML exchange-rate data with strict input validation and network error handling—demonstrating secure external API consumption.</p>
         </div>
 
         <div class="evidence-card">
-          <img src="assets/project-distributed.png" alt="Java Distributed Library Management System" onerror="this.style.display='none'">
-          <span class="evidence-tag">DISTRIBUTED SYSTEMS</span>
+          <img src="assets/project-distributed.png" alt="Java Distributed Library Management System" onerror="this.style.display='none'" />
+          <span class="evidence-kicker">Distributed Systems</span>
           <h4>Java Distributed Library Management System</h4>
           <p>Engineered a 3-node distributed simulation evaluating naming lookup services, sequential vs. eventual consistency, and automated node failure recovery.</p>
         </div>
 
         <div class="evidence-card">
-          <img src="assets/project-firesentrix.png" alt="FireSentrix Autonomous IoT Robotics Project" onerror="this.style.display='none'">
-          <span class="evidence-tag">IOT &amp; EMBEDDED HARDWARE</span>
+          <img src="assets/project-firesentrix.png" alt="FireSentrix Autonomous IoT Robotics Prototype" onerror="this.style.display='none'" />
+          <span class="evidence-kicker">IoT &amp; Embedded Hardware</span>
           <h4>FireSentrix Autonomous Robotics Prototype</h4>
           <p>Designed a mobile 2WD fire-localization and suppression system integrating IR flame sensors, OLED telemetry display, and servo-actuated response mechanisms.</p>
         </div>
       </div>
 
-      <h3 class="sub-heading-h">2. Certifications &amp; Technical Competitions</h3>
+      <h3 class="subsection-heading">2. Certifications &amp; Technical Competitions</h3>
       <div class="evidence-grid">
         <div class="evidence-card">
-          <img src="assets/cert-godamlah.png" alt="NexG GodamLah 2.0 Smart ID Hackathon" onerror="this.style.display='none'">
-          <span class="evidence-tag">NATIONAL HACKATHON</span>
+          <img src="assets/cert-godamlah.png" alt="NexG GodamLah 2.0 Smart ID Hackathon" onerror="this.style.display='none'" />
+          <span class="evidence-kicker">National Hackathon</span>
           <h4>NexG GodamLah 2.0 &mdash; Smart ID Hackathon</h4>
           <p>Participated in designing digital identity and smart verification workflows, applying authentication and identity protection concepts.</p>
         </div>
 
         <div class="evidence-card">
-          <img src="assets/cert-novitech.png" alt="NoviTech R&D AI & Data Analytics Masterclasses" onerror="this.style.display='none'">
-          <span class="evidence-tag">TECHNICAL TRAINING</span>
+          <img src="assets/cert-novitech.png" alt="NoviTech R&D AI & Data Analytics Masterclasses" onerror="this.style.display='none'" />
+          <span class="evidence-kicker">Technical Training</span>
           <h4>NoviTech R&amp;D &mdash; AI &amp; Data Analytics</h4>
           <p>Completed structured training challenges in Artificial Intelligence and Data Analytics, supporting anomaly detection and security analytics foundations.</p>
         </div>
       </div>
 
-      <h3 class="sub-heading-h">3. Industry Job Advertisements (Career Market Evidence)</h3>
+      <h3 class="subsection-heading">3. Industry Job Advertisements (Career Market Evidence)</h3>
       <div class="evidence-grid">
         <div class="evidence-card">
-          <img src="assets/job-appsec.png" alt="Application Security Engineer Job Posting" onerror="this.style.display='none'">
-          <span class="evidence-tag">JOB AD 01 // FINTECH</span>
+          <img src="assets/job-appsec.png" alt="Application Security Engineer Job Posting" onerror="this.style.display='none'" />
+          <span class="evidence-kicker">Job Ad 01 // FinTech</span>
           <h4>Application Security Engineer (Malaysia)</h4>
           <p>Sourced from JobStreet / LinkedIn Malaysia &mdash; verifies industry demand for OWASP Top 10 auditing, REST API security, SAST/DAST tools, and secure SDLC knowledge.</p>
         </div>
 
         <div class="evidence-card">
-          <img src="assets/job-gamesec.png" alt="Game Security Engineer Job Posting" onerror="this.style.display='none'">
-          <span class="evidence-tag">JOB AD 02 // GAMING</span>
+          <img src="assets/job-gamesec.png" alt="Game Security Engineer Job Posting" onerror="this.style.display='none'" />
+          <span class="evidence-kicker">Job Ad 02 // Gaming</span>
           <h4>Game Security &amp; Anti-Cheat Engineer</h4>
           <p>Sourced from LinkedIn &mdash; verifies requirements in C++, network packet validation, DDoS mitigation, and reverse-engineering defense.</p>
         </div>
 
         <div class="evidence-card">
-          <img src="assets/job-iotsec.png" alt="IoT Security Engineer Job Posting" onerror="this.style.display='none'">
-          <span class="evidence-tag">JOB AD 03 // EMBEDDED &amp; IOT</span>
+          <img src="assets/job-iotsec.png" alt="IoT Security Engineer Job Posting" onerror="this.style.display='none'" />
+          <span class="evidence-kicker">Job Ad 03 // Embedded &amp; IoT</span>
           <h4>IoT / Embedded Security Engineer</h4>
           <p>Sourced from LinkedIn &mdash; verifies requirements in firmware auditing, MQTT/TLS encryption, and hardware device authentication.</p>
         </div>
       </div>
 
-      <h3 class="sub-heading-h">4. Curriculum Vitae &amp; Professional Profiles</h3>
-      <div class="cyber-panel" style="margin-bottom:1.5rem;">
+      <h3 class="subsection-heading">4. Curriculum Vitae &amp; Professional Profiles</h3>
+      <div class="glass-card" style="margin-bottom: 1.5rem;">
         <p>Access my updated Curriculum Vitae and source code repositories below:</p>
-        <div style="display:flex; flex-wrap:wrap; gap:0.85rem; margin-top:0.8rem;">
-          <a href="assets/Jhayaganeish_CV.pdf" target="_blank" rel="noopener noreferrer" class="btn-cyber magnetic">DOWNLOAD CV (PDF) &darr;</a>
-          <a href="https://github.com/jhayaganeishyogamanalan" target="_blank" rel="noopener noreferrer" class="btn-cyber btn-cyber-outline magnetic">GITHUB PROFILE &nearr;</a>
-          <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="btn-cyber btn-cyber-outline magnetic">LINKEDIN PROFILE &nearr;</a>
+        <div class="profile-actions">
+          <a href="assets/Jhayaganeish_CV.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary">Download CV (PDF) &darr;</a>
+          <a href="https://github.com/jhayaganeishyogamanalan" target="_blank" rel="noopener noreferrer" class="btn-secondary">GitHub Profile &nearr;</a>
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="btn-secondary">LinkedIn Profile &nearr;</a>
         </div>
       </div>
 
-      <h3 class="sub-heading-h">5. References</h3>
-      <div class="cyber-panel">
+      <h3 class="subsection-heading">5. References</h3>
+      <div class="glass-card">
         <ul>
           <li>Bank Negara Malaysia (BNM). (2020). <em>Risk Management in Technology (RMiT) Policy Document</em>. Kuala Lumpur: Bank Negara Malaysia.</li>
           <li>CompTIA. (2024). <em>CompTIA Security+ (SY0-701) Certification Exam Objectives</em>. Downers Grove, IL: CompTIA, Inc.</li>
@@ -1721,593 +1318,203 @@
 
   <footer>
     <p>JHAYAGANEISH A/L YOGAMANALAN &bull; BACHELOR OF COMPUTER SCIENCE, UNIVERSITI SULTAN ZAINAL ABIDIN (UNISZA)</p>
-    <p style="margin-top:0.35rem; opacity:0.82;">CSA30203 SPECIAL TOPICS IN COMPUTER NETWORK SECURITY &bull; LUXURIOUS PASTEL LOTUS E-PORTFOLIO</p>
+    <p style="margin-top: 0.35rem; opacity: 0.75;">CSA30203 SPECIAL TOPICS IN COMPUTER NETWORK SECURITY &bull; INDIVIDUAL E-PORTFOLIO</p>
   </footer>
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      /* 1. LENIS SMOOTH SCROLL */
-      if (window.Lenis && !prefersReducedMotion) {
-        const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
-        function raf(time) {
-          lenis.raf(time);
-          requestAnimationFrame(raf);
-        }
-        requestAnimationFrame(raf);
-      }
-
-      /* 2. BOOT PRELOADER */
-      const preloader = document.getElementById('preloader');
-      const bootLog = document.getElementById('boot-log');
-      const bootBar = document.getElementById('boot-bar');
-      const bootPercent = document.getElementById('boot-percent');
-
-      const bootSteps = [
-        '> Awakening Silk Lotus & Pastel Lantern Sanctuary...',
-        '> Calibrating scroll-reactive lotus bloom cycles...',
-        '> Synchronizing Malaysia Standard Time (UTC+8)...',
-        '> Verifying CSA30203 sections [A] through [H]...'
-      ];
-
-      if (prefersReducedMotion) {
-        preloader.style.display = 'none';
-      } else {
-        let step = 0;
-        const bootTimer = setInterval(() => {
-          if (step < bootSteps.length) {
-            const p = document.createElement('div');
-            p.textContent = bootSteps[step];
-            bootLog.appendChild(p);
-            step++;
-            const pct = Math.round((step / bootSteps.length) * 100);
-            bootBar.style.width = pct + '%';
-            bootPercent.textContent = pct + '%';
-          } else {
-            clearInterval(bootTimer);
-            setTimeout(() => {
-              if (window.gsap) {
-                gsap.to(preloader, {
-                  opacity: 0,
-                  duration: 0.6,
-                  ease: 'power2.inOut',
-                  onComplete: () => { preloader.style.display = 'none'; }
-                });
-              } else {
-                preloader.style.display = 'none';
-              }
-            }, 240);
-          }
-        }, 240);
-      }
-
-      /* 3. LIVE MALAYSIAN DIGITAL CLOCK (Asia/Kuala_Lumpur) */
-      const clockEl = document.getElementById('my-clock');
-      function updateMalaysiaClock() {
+      /* 1. LIVE MALAYSIA STANDARD TIME CLOCK (MYT UTC+8) */
+      const clockEl = document.getElementById('myt-clock');
+      function updateMYTClock() {
         try {
-          const now = new Date();
           const formatted = new Intl.DateTimeFormat('en-GB', {
             timeZone: 'Asia/Kuala_Lumpur',
             hour: '2-digit',
             minute: '2-digit',
             second: '2-digit',
             hour12: false
-          }).format(now);
+          }).format(new Date());
           clockEl.textContent = `MYT ${formatted}`;
-        } catch (e) {
+        } catch (err) {
           clockEl.textContent = 'MYT UTC+8';
         }
       }
-      updateMalaysiaClock();
-      setInterval(updateMalaysiaClock, 1000);
+      updateMYTClock();
+      setInterval(updateMYTClock, 1000);
 
-      /* 4. CUSTOM CURSOR, WATER RIPPLES & TREE PARALLAX */
-      const dot = document.getElementById('cursor-dot');
-      const ring = document.getElementById('cursor-ring');
-      const treeEl = document.getElementById('hero-tree');
-      let mouseX = window.innerWidth / 2;
-      let mouseY = window.innerHeight / 2;
-      let ringX = mouseX;
-      let ringY = mouseY;
-
-      window.addEventListener('mousemove', (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-        dot.style.left = mouseX + 'px';
-        dot.style.top = mouseY + 'px';
-
-        if (treeEl && !prefersReducedMotion) {
-          const offsetX = (mouseX / window.innerWidth - 0.5) * 22;
-          const offsetY = (mouseY / window.innerHeight - 0.5) * 22;
-          treeEl.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
-        }
+      /* 2. MOBILE MENU DRAWER */
+      const mobileToggle = document.getElementById('mobile-toggle');
+      const navLinks = document.getElementById('nav-links');
+      mobileToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('open');
+      });
+      navLinks.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => navLinks.classList.remove('open'));
       });
 
-      window.addEventListener('click', (e) => {
-        if (prefersReducedMotion) return;
-        const ripple = document.createElement('div');
-        ripple.className = 'lantern-ripple';
-        ripple.style.left = e.clientX + 'px';
-        ripple.style.top = e.clientY + 'px';
-        document.body.appendChild(ripple);
-        setTimeout(() => ripple.remove(), 1250);
-      });
+      /* 3. INTERACTIVE SECURITY AUDIT TERMINAL */
+      const terminalScreen = document.getElementById('terminal-screen');
+      const terminalForm = document.getElementById('terminal-form');
+      const terminalInput = document.getElementById('terminal-input');
 
-      function animateCursor() {
-        ringX += (mouseX - ringX) * 0.16;
-        ringY += (mouseY - ringY) * 0.16;
-        ring.style.left = ringX + 'px';
-        ring.style.top = ringY + 'px';
-        requestAnimationFrame(animateCursor);
-      }
-      if (!prefersReducedMotion) animateCursor();
+      const commandResponses = {
+        help: 'Commands: <span class="term-accent">career</span>, <span class="term-accent">security</span>, <span class="term-accent">projects</span>, <span class="term-accent">plan</span>, <span class="term-accent">clear</span>',
+        career: '<span class="term-gold">Selected Role:</span> Application Security (AppSec) Engineer in FinTech. Also explored Game Security &amp; IoT Security.',
+        security: '<span class="term-gold">Core Domains:</span> TLS 1.3, certificate pinning, HMAC API signing, OAuth 2.0/JWT, OWASP Top 10 &amp; MASVS, Zero Trust, and Post-Quantum Cryptography.',
+        projects: '<span class="term-gold">Verified Builds:</span> Currency Exchange XML Web App, Java Distributed Library Management System, FireSentrix IoT Prototype, NexG GodamLah 2.0.',
+        plan: '<span class="term-gold">12-Month Plan:</span> PortSwigger Labs (M1-3) &rarr; STRIDE &amp; TLS Hardening (M2-4) &rarr; Wireshark/TryHackMe (M3-6) &rarr; CompTIA Security+ (M6-9) &rarr; FinTech Internship (M6-12).'
+      };
 
-      document.querySelectorAll('a, button, input, .evidence-card, .reflection-item').forEach((el) => {
-        el.addEventListener('mouseenter', () => ring.classList.add('hovered'));
-        el.addEventListener('mouseleave', () => ring.classList.remove('hovered'));
-      });
-
-      document.querySelectorAll('.magnetic').forEach((btn) => {
-        btn.addEventListener('mousemove', (e) => {
-          if (prefersReducedMotion) return;
-          const rect = btn.getBoundingClientRect();
-          const x = (e.clientX - rect.left - rect.width / 2) * 0.2;
-          const y = (e.clientY - rect.top - rect.height / 2) * 0.2;
-          btn.style.transform = `translate(${x}px, ${y}px)`;
-        });
-        btn.addEventListener('mouseleave', () => {
-          btn.style.transform = 'translate(0px, 0px)';
-        });
-      });
-
-      /* 5. SCROLL-REACTIVE BLOOMING & CLOSING LOTUS FLOWERS (DIFFERENT BLOOM WINDOWS) */
-      const lotusCanvas = document.getElementById('lotus-scroll-canvas');
-      if (lotusCanvas) {
-        const lCtx = lotusCanvas.getContext('2d');
-        let lw = (lotusCanvas.width = window.innerWidth);
-        let lh = (lotusCanvas.height = window.innerHeight);
-
-        window.addEventListener('resize', () => {
-          lw = lotusCanvas.width = window.innerWidth;
-          lh = lotusCanvas.height = window.innerHeight;
-        });
-
-        // 7 Luxurious Pastel Lotus Flowers positioned along viewport margins with staggered scroll bloom windows
-        const lotuses = [
-          { rx: 0.08, ry: 0.22, size: 54, start: 0.00, peak: 0.14, end: 0.32, outer: '#f6a6c1', inner: '#ffd1e3', core: '#f5d08a', currentBloom: 0.2 },
-          { rx: 0.92, ry: 0.28, size: 60, start: 0.10, peak: 0.26, end: 0.45, outer: '#c8a2ff', inner: '#e9d5ff', core: '#f5d08a', currentBloom: 0.0 },
-          { rx: 0.07, ry: 0.56, size: 58, start: 0.24, peak: 0.40, end: 0.60, outer: '#ffb48a', inner: '#ffe0cc', core: '#f5d08a', currentBloom: 0.0 },
-          { rx: 0.93, ry: 0.64, size: 62, start: 0.38, peak: 0.55, end: 0.75, outer: '#8ce8c4', inner: '#d1fae5', core: '#f5d08a', currentBloom: 0.0 },
-          { rx: 0.09, ry: 0.84, size: 56, start: 0.52, peak: 0.68, end: 0.86, outer: '#96d7ff', inner: '#e0f2fe', core: '#f5d08a', currentBloom: 0.0 },
-          { rx: 0.91, ry: 0.86, size: 64, start: 0.65, peak: 0.82, end: 0.98, outer: '#f6a6c1', inner: '#ffe4e6', core: '#f5d08a', currentBloom: 0.0 },
-          { rx: 0.50, ry: 0.91, size: 52, start: 0.78, peak: 0.92, end: 1.05, outer: '#f5d08a', inner: '#fef3c7', core: '#ffb48a', currentBloom: 0.0 }
-        ];
-
-        function computeTargetBloom(progress, flower) {
-          if (prefersReducedMotion) return 0.85;
-          if (progress <= flower.start || progress >= flower.end) return 0.06; // Closed bud
-          if (progress <= flower.peak) {
-            // Smoothly blooming open
-            const t = (progress - flower.start) / (flower.peak - flower.start);
-            return 0.06 + 0.94 * (t * t * (3 - 2 * t));
-          } else {
-            // Smoothly closing back into bud as user scrolls past
-            const t = (progress - flower.peak) / (flower.end - flower.peak);
-            return 1.0 - 0.94 * (t * t * (3 - 2 * t));
-          }
-        }
-
-        function drawLotusFlower(ctx, x, y, maxRadius, bloom, outerCol, innerCol, coreCol) {
-          ctx.save();
-          ctx.translate(x, y);
-
-          // Soft ambient halo proportional to bloom
-          const haloR = maxRadius * (0.7 + bloom * 0.9);
-          const halo = ctx.createRadialGradient(0, 0, 2, 0, 0, haloR);
-          halo.addColorStop(0, outerCol + '44');
-          halo.addColorStop(1, 'rgba(9, 8, 20, 0)');
-          ctx.fillStyle = halo;
-          ctx.beginPath();
-          ctx.arc(0, 0, haloR, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Rotate slightly as it blooms
-          ctx.rotate(bloom * 0.45);
-
-          // 1. Outer Ring (8 Wide Silk Petals)
-          const outerCount = 8;
-          const outerLen = maxRadius * (0.42 + bloom * 0.58);
-          const outerSpread = maxRadius * (0.14 + bloom * 0.28);
-
-          for (let i = 0; i < outerCount; i++) {
-            ctx.save();
-            ctx.rotate((i * Math.PI * 2) / outerCount);
-            ctx.beginPath();
-            ctx.moveTo(0, 0);
-            ctx.bezierCurveTo(-outerSpread, -outerLen * 0.45, -outerSpread * 0.7, -outerLen * 0.9, 0, -outerLen);
-            ctx.bezierCurveTo(outerSpread * 0.7, -outerLen * 0.9, outerSpread, -outerLen * 0.45, 0, 0);
-            ctx.fillStyle = outerCol + (bloom > 0.25 ? '66' : '44');
-            ctx.strokeStyle = outerCol + 'cc';
-            ctx.lineWidth = 1.2;
-            ctx.fill();
-            ctx.stroke();
-            ctx.restore();
-          }
-
-          // 2. Inner Ring (8 Delicate Offset Petals)
-          const innerCount = 8;
-          const innerLen = maxRadius * (0.34 + bloom * 0.44);
-          const innerSpread = maxRadius * (0.1 + bloom * 0.22);
-
-          for (let i = 0; i < innerCount; i++) {
-            ctx.save();
-            ctx.rotate((i * Math.PI * 2) / innerCount + Math.PI / innerCount);
-            ctx.beginPath();
-            ctx.moveTo(0, 0);
-            ctx.bezierCurveTo(-innerSpread, -innerLen * 0.45, -innerSpread * 0.65, -innerLen * 0.88, 0, -innerLen);
-            ctx.bezierCurveTo(innerSpread * 0.65, -innerLen * 0.88, innerSpread, -innerLen * 0.45, 0, 0);
-            ctx.fillStyle = innerCol + (bloom > 0.25 ? '88' : '55');
-            ctx.strokeStyle = innerCol + 'ee';
-            ctx.lineWidth = 1.1;
-            ctx.fill();
-            ctx.stroke();
-            ctx.restore();
-          }
-
-          // 3. Golden Stamen Heart (Visible as petals open)
-          const coreR = maxRadius * (0.08 + bloom * 0.14);
-          ctx.fillStyle = coreCol;
-          ctx.beginPath();
-          ctx.arc(0, 0, coreR, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.restore();
-        }
-
-        function renderLotuses() {
-          lCtx.clearRect(0, 0, lw, lh);
-          const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-          const scrollProgress = Math.min(1, Math.max(0, window.scrollY / docHeight));
-
-          lotuses.forEach((f) => {
-            const target = computeTargetBloom(scrollProgress, f);
-            // Smooth spring-like interpolation so blooming & closing feel silky
-            f.currentBloom += (target - f.currentBloom) * 0.09;
-            drawLotusFlower(
-              lCtx,
-              f.rx * lw,
-              f.ry * lh,
-              f.size,
-              f.currentBloom,
-              f.outer,
-              f.inner,
-              f.core
-            );
-          });
-
-          requestAnimationFrame(renderLotuses);
-        }
-        renderLotuses();
+      function appendTerminalLine(html, isUserCmd = false) {
+        const div = document.createElement('div');
+        div.className = 'term-entry';
+        div.innerHTML = isUserCmd ? `<span class="term-gold">$</span> ${html}` : html;
+        terminalScreen.appendChild(div);
+        terminalScreen.scrollTop = terminalScreen.scrollHeight;
       }
 
-      /* 6. LIVE FLOATING PASTEL SILK LANTERNS & MIRROR REFLECTION CANVAS */
-      const lanternCanvas = document.getElementById('lantern-canvas');
-      if (lanternCanvas) {
-        const ctx = lanternCanvas.getContext('2d');
-        let w = (lanternCanvas.width = window.innerWidth);
-        let h = (lanternCanvas.height = window.innerHeight);
+      function executeCommand(raw) {
+        const cmd = raw.trim().toLowerCase();
+        if (!cmd) return;
+        appendTerminalLine(raw, true);
 
-        window.addEventListener('resize', () => {
-          w = lanternCanvas.width = window.innerWidth;
-          h = lanternCanvas.height = window.innerHeight;
-        });
-
-        const lanternPalette = [
-          { core: '#fffbeb', glow: 'rgba(245, 208, 138, 0.42)', body: 'rgba(255, 180, 138, 0.55)' },
-          { core: '#f0f9ff', glow: 'rgba(150, 215, 255, 0.42)', body: 'rgba(150, 215, 255, 0.52)' },
-          { core: '#fff1f2', glow: 'rgba(246, 166, 193, 0.42)', body: 'rgba(246, 166, 193, 0.52)' },
-          { core: '#f0fdf4', glow: 'rgba(140, 232, 196, 0.4)', body: 'rgba(140, 232, 196, 0.5)' },
-          { core: '#faf5ff', glow: 'rgba(200, 162, 255, 0.4)', body: 'rgba(200, 162, 255, 0.5)' }
-        ];
-
-        const lanterns = Array.from({ length: 24 }, (_, i) => {
-          const c = lanternPalette[i % lanternPalette.length];
-          return {
-            x: Math.random() * w,
-            y: Math.random() * (h * 0.85),
-            rw: 9 + Math.random() * 9,
-            rh: 13 + Math.random() * 12,
-            speedY: 0.2 + Math.random() * 0.34,
-            swayPhase: Math.random() * Math.PI * 2,
-            swaySpeed: 0.014 + Math.random() * 0.014,
-            palette: c
-          };
-        });
-
-        function drawLanterns() {
-          ctx.clearRect(0, 0, w, h);
-
-          const horizonY = h * 0.88;
-          const floorGrad = ctx.createLinearGradient(0, horizonY, 0, h);
-          floorGrad.addColorStop(0, 'rgba(200, 162, 255, 0.07)');
-          floorGrad.addColorStop(1, 'rgba(9, 8, 20, 0.6)');
-          ctx.fillStyle = floorGrad;
-          ctx.fillRect(0, horizonY, w, h - horizonY);
-
-          lanterns.forEach((l) => {
-            if (!prefersReducedMotion) {
-              l.y -= l.speedY;
-              l.swayPhase += l.swaySpeed;
-              l.x += Math.sin(l.swayPhase) * 0.32;
-
-              const dx = l.x - mouseX;
-              const dy = l.y - mouseY;
-              const dist = Math.hypot(dx, dy);
-              if (dist < 120 && dist > 0) {
-                l.x += (dx / dist) * 1.05;
-              }
-
-              if (l.y < -40) {
-                l.y = horizonY - 10;
-                l.x = Math.random() * w;
-              }
-            }
-
-            const rad = l.rh * 2.1;
-            const g = ctx.createRadialGradient(l.x, l.y, 2, l.x, l.y, rad);
-            g.addColorStop(0, l.palette.glow);
-            g.addColorStop(1, 'rgba(9, 8, 20, 0)');
-            ctx.fillStyle = g;
-            ctx.beginPath();
-            ctx.arc(l.x, l.y, rad, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.fillStyle = l.palette.body;
-            ctx.beginPath();
-            ctx.ellipse(l.x, l.y, l.rw, l.rh, 0, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.fillStyle = l.palette.core;
-            ctx.beginPath();
-            ctx.ellipse(l.x, l.y + l.rh * 0.15, l.rw * 0.45, l.rh * 0.45, 0, 0, Math.PI * 2);
-            ctx.fill();
-          });
-
-          requestAnimationFrame(drawLanterns);
+        if (cmd === 'clear') {
+          terminalScreen.innerHTML = '';
+          return;
         }
-        drawLanterns();
+        if (commandResponses[cmd]) {
+          appendTerminalLine(commandResponses[cmd]);
+        } else {
+          appendTerminalLine(`Unknown command '${cmd}'. Type <span class="term-accent">help</span> to view available commands.`);
+        }
       }
 
-      /* 7. THREE.JS 3D FLOATING PASTEL CRYSTALS & SILK DUST */
-      const canvas = document.getElementById('webgl-canvas');
-      let lanternMeshMat;
+      terminalForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        executeCommand(terminalInput.value);
+        terminalInput.value = '';
+      });
 
-      if (window.THREE && canvas) {
+      document.querySelectorAll('.cmd-pill').forEach((pill) => {
+        pill.addEventListener('click', () => executeCommand(pill.dataset.cmd));
+      });
+
+      /* 4. THREE.JS HERO SECURITY TOPOLOGY GLOBE */
+      const heroCanvas = document.getElementById('hero-canvas');
+      if (window.THREE && heroCanvas) {
         try {
+          const container = heroCanvas.parentElement;
           const scene = new THREE.Scene();
-          const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-          camera.position.z = 6.8;
+          const camera = new THREE.PerspectiveCamera(50, container.clientWidth / container.clientHeight, 0.1, 100);
+          camera.position.z = 4.6;
 
-          const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-          renderer.setSize(window.innerWidth, window.innerHeight);
+          const renderer = new THREE.WebGLRenderer({ canvas: heroCanvas, alpha: true, antialias: true });
+          renderer.setSize(container.clientWidth, container.clientHeight);
           renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-          lanternMeshMat = new THREE.MeshBasicMaterial({
-            color: 0xf5d08a,
+          // Inner Wireframe Security Core
+          const globeGeo = new THREE.IcosahedronGeometry(1.25, 2);
+          const globeMat = new THREE.MeshBasicMaterial({
+            color: 0x38BDF8,
             wireframe: true,
             transparent: true,
-            opacity: 0.2
+            opacity: 0.28
           });
-          const floatingNodes = [];
-          const coords = [
-            [-3.7, 1.8, -2.2, 0.42],
-            [-3.0, -2.1, -1.8, 0.34],
-            [3.8, -2.2, -2.1, 0.4]
-          ];
-          coords.forEach(([x, y, z, r]) => {
-            const m = new THREE.Mesh(new THREE.OctahedronGeometry(r, 1), lanternMeshMat);
-            m.position.set(x, y, z);
-            scene.add(m);
-            floatingNodes.push(m);
-          });
+          const globeMesh = new THREE.Mesh(globeGeo, globeMat);
+          scene.add(globeMesh);
 
-          const particleCount = 440;
-          const posArray = new Float32Array(particleCount * 3);
-          const colorArray = new Float32Array(particleCount * 3);
-          const palette = [
-            new THREE.Color(0xffb48a),
-            new THREE.Color(0xf5d08a),
-            new THREE.Color(0xf6a6c1),
-            new THREE.Color(0x96d7ff),
-            new THREE.Color(0x8ce8c4)
-          ];
-
-          for (let i = 0; i < particleCount; i++) {
-            posArray[i * 3] = (Math.random() - 0.5) * 22;
-            posArray[i * 3 + 1] = (Math.random() - 0.5) * 18;
-            posArray[i * 3 + 2] = (Math.random() - 0.5) * 16;
-
-            const c = palette[i % palette.length];
-            colorArray[i * 3] = c.r;
-            colorArray[i * 3 + 1] = c.g;
-            colorArray[i * 3 + 2] = c.b;
-          }
-
-          const particlesGeo = new THREE.BufferGeometry();
-          particlesGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
-          particlesGeo.setAttribute('color', new THREE.BufferAttribute(colorArray, 3));
-
-          const pMat = new THREE.PointsMaterial({
-            size: 0.05,
-            vertexColors: true,
+          // Champagne Gold Orbital Shield Rings
+          const ring1Geo = new THREE.TorusGeometry(1.75, 0.015, 16, 100);
+          const ring1Mat = new THREE.MeshBasicMaterial({
+            color: 0xE5B869,
             transparent: true,
-            opacity: 0.68
+            opacity: 0.55
           });
-          const particleCloud = new THREE.Points(particlesGeo, pMat);
-          scene.add(particleCloud);
+          const ring1 = new THREE.Mesh(ring1Geo, ring1Mat);
+          ring1.rotation.x = Math.PI / 3;
+          scene.add(ring1);
 
-          let targetX = 0;
-          let targetY = 0;
-          window.addEventListener('mousemove', (e) => {
-            targetX = (e.clientX / window.innerWidth - 0.5) * 0.65;
-            targetY = (e.clientY / window.innerHeight - 0.5) * 0.65;
+          const ring2Geo = new THREE.TorusGeometry(2.05, 0.012, 16, 100);
+          const ring2Mat = new THREE.MeshBasicMaterial({
+            color: 0x38BDF8,
+            transparent: true,
+            opacity: 0.35
+          });
+          const ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
+          ring2.rotation.y = Math.PI / 4;
+          scene.add(ring2);
+
+          // Network Telemetry Nodes
+          const nodeCount = 90;
+          const nodePositions = new Float32Array(nodeCount * 3);
+          for (let i = 0; i < nodeCount * 3; i++) {
+            nodePositions[i] = (Math.random() - 0.5) * 4.8;
+          }
+          const nodeGeo = new THREE.BufferGeometry();
+          nodeGeo.setAttribute('position', new THREE.BufferAttribute(nodePositions, 3));
+          const nodeMat = new THREE.PointsMaterial({
+            color: 0xE5B869,
+            size: 0.045,
+            transparent: true,
+            opacity: 0.75
+          });
+          const nodes = new THREE.Points(nodeGeo, nodeMat);
+          scene.add(nodes);
+
+          let pointerX = 0;
+          let pointerY = 0;
+          container.addEventListener('mousemove', (e) => {
+            const rect = container.getBoundingClientRect();
+            pointerX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.8;
+            pointerY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.8;
           });
 
           window.addEventListener('resize', () => {
-            camera.aspect = window.innerWidth / window.innerHeight;
+            if (!container.clientWidth || !container.clientHeight) return;
+            camera.aspect = container.clientWidth / container.clientHeight;
             camera.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setSize(container.clientWidth, container.clientHeight);
           });
 
-          function animate3D() {
-            requestAnimationFrame(animate3D);
+          function renderHero3D() {
+            requestAnimationFrame(renderHero3D);
             if (!prefersReducedMotion) {
-              floatingNodes.forEach((n, idx) => {
-                n.rotation.y += 0.0028 * (idx + 1);
-                n.position.y += Math.sin(Date.now() * 0.001 + idx) * 0.0014;
-              });
-              particleCloud.rotation.y += 0.0004;
-              camera.position.x += (targetX - camera.position.x) * 0.04;
-              camera.position.y += (-targetY - camera.position.y) * 0.04;
-              camera.lookAt(scene.position);
+              globeMesh.rotation.y += 0.0035;
+              globeMesh.rotation.x += 0.0015;
+              ring1.rotation.z += 0.004;
+              ring2.rotation.x -= 0.003;
+              nodes.rotation.y -= 0.0015;
+
+              globeMesh.rotation.y += (pointerX - globeMesh.rotation.y) * 0.02;
+              globeMesh.rotation.x += (pointerY - globeMesh.rotation.x) * 0.02;
             }
             renderer.render(scene, camera);
           }
-          animate3D();
+          renderHero3D();
         } catch (err) {
           console.warn('WebGL fallback active:', err);
         }
       }
 
-      /* 8. LUXURIOUS PASTEL THEME SWITCHER */
-      const themes = {
-        lotus: {
-          primary: '#96d7ff',
-          secondary: '#f6a6c1',
-          tertiary: '#f5d08a',
-          quaternary: '#8ce8c4',
-          warm: '#ffb48a',
-          nodeHex: 0xf5d08a
-        },
-        dusk: {
-          primary: '#c8a2ff',
-          secondary: '#ffb48a',
-          tertiary: '#f5d08a',
-          quaternary: '#96d7ff',
-          warm: '#f6a6c1',
-          nodeHex: 0xc8a2ff
-        },
-        jade: {
-          primary: '#8ce8c4',
-          secondary: '#96d7ff',
-          tertiary: '#f5d08a',
-          quaternary: '#a7f3d0',
-          warm: '#6ee7b7',
-          nodeHex: 0x8ce8c4
-        },
-        rosegold: {
-          primary: '#f6a6c1',
-          secondary: '#ffb48a',
-          tertiary: '#f5d08a',
-          quaternary: '#fbcfe8',
-          warm: '#fda4af',
-          nodeHex: 0xf6a6c1
-        }
-      };
-
-      function applyTheme(key) {
-        const t = themes[key] || themes.lotus;
-        const root = document.documentElement;
-        root.style.setProperty('--pastel-sky', t.primary);
-        root.style.setProperty('--pastel-rose', t.secondary);
-        root.style.setProperty('--pastel-gold', t.tertiary);
-        root.style.setProperty('--pastel-mint', t.quaternary);
-        root.style.setProperty('--pastel-peach', t.warm);
-        if (lanternMeshMat) lanternMeshMat.color.setHex(t.nodeHex);
-
-        document.querySelectorAll('.theme-btn').forEach((b) => {
-          b.classList.toggle('active', b.dataset.theme === key);
-        });
-      }
-
-      document.querySelectorAll('.theme-btn').forEach((btn) => {
-        btn.addEventListener('click', () => applyTheme(btn.dataset.theme));
-      });
-
-      /* 9. GSAP SCROLL REVEAL */
+      /* 5. GSAP SCROLL REVEALS */
       if (window.gsap && window.ScrollTrigger && !prefersReducedMotion) {
         gsap.registerPlugin(ScrollTrigger);
-        gsap.utils.toArray('.reveal-section').forEach((sec) => {
-          gsap.from(sec, {
+        gsap.utils.toArray('.reveal').forEach((section) => {
+          gsap.from(section, {
             opacity: 0,
-            y: 32,
-            duration: 0.78,
-            ease: 'power3.out',
+            y: 24,
+            duration: 0.7,
+            ease: 'power2.out',
             scrollTrigger: {
-              trigger: sec,
-              start: 'top 85%',
+              trigger: section,
+              start: 'top 86%',
               once: true
             }
           });
         });
       }
-
-      /* 10. MOBILE MENU */
-      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-      const navLinks = document.getElementById('nav-links');
-      mobileMenuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
-      navLinks.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => navLinks.classList.remove('open'));
-      });
-
-      /* 11. INTERACTIVE TERMINAL */
-      const termOutput = document.getElementById('terminal-output');
-      const termInput = document.getElementById('terminal-input');
-
-      const commands = {
-        help: 'Commands: <span class="term-cmd">career</span>, <span class="term-cmd">security</span>, <span class="term-cmd">lotus</span>, <span class="term-cmd">jade</span>, <span class="term-cmd">rosegold</span>, <span class="term-cmd">clear</span>',
-        career: 'Selected Role: Application Security (AppSec) Engineer (FinTech). Explored: FinTech AppSec, Game Security & Anti-Cheat, IoT Security.',
-        security: 'Focus: TLS 1.3, API signing (HMAC), OAuth 2.0/JWT, OWASP Top 10 & MASVS, Zero Trust Architecture, Post-Quantum Cryptography.',
-        lotus: 'Restored SILK LOTUS pastel palette — champagne gold, rose quartz, peach blossom, mint jade & periwinkle sky.',
-        jade: 'Switched to PEARL JADE pastel palette — soft mint, mist sky & champagne gold.',
-        rosegold: 'Switched to ROSE GOLD pastel palette — blush rose, peach silk & warm gold.',
-        sudo: '<span class="term-warn">ACCESS DENIED:</span> Zero Trust verification required.'
-      };
-
-      function printToTerminal(html, isCmd = false) {
-        const div = document.createElement('div');
-        div.className = 'term-line';
-        div.innerHTML = isCmd ? `<span class="term-prompt">$</span> ${html}` : html;
-        termOutput.appendChild(div);
-        termOutput.scrollTop = termOutput.scrollHeight;
-      }
-
-      function handleCommand(raw) {
-        const cmd = raw.trim().toLowerCase();
-        if (!cmd) return;
-        printToTerminal(raw, true);
-        if (cmd === 'clear') { termOutput.innerHTML = ''; return; }
-        if (cmd === 'lotus') { applyTheme('lotus'); printToTerminal(commands.lotus); return; }
-        if (cmd === 'jade') { applyTheme('jade'); printToTerminal(commands.jade); return; }
-        if (cmd === 'rosegold') { applyTheme('rosegold'); printToTerminal(commands.rosegold); return; }
-        if (commands[cmd]) {
-          printToTerminal(commands[cmd]);
-        } else {
-          printToTerminal(`Unknown command '${cmd}'. Type <span class="term-cmd">'help'</span>.`);
-        }
-      }
-
-      termInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-          handleCommand(termInput.value);
-          termInput.value = '';
-        }
-      });
-
-      document.querySelectorAll('.quick-cmd-btn').forEach((btn) => {
-        btn.addEventListener('click', () => handleCommand(btn.dataset.cmd));
-      });
     });
   </script>
 </body>
