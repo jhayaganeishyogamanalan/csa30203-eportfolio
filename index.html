@@ -90,7 +90,7 @@
       }
     }
 
-    /* Layer 1: High-Visibility Glowing 3D TorusKnot Loop */
+    /* Layer 1: Glowing 3D Network Security Gyroscope & Orbital Shield Rings */
     #webgl-canvas {
       position: fixed;
       inset: 0;
@@ -617,10 +617,10 @@
   </style>
 </head>
 <body>
-  <!-- High-Visibility Glowing 3D TorusKnot Loop Positioned on Wide Open Right -->
+  <!-- Glowing 3D Network Security Gyroscope & Orbital Shield Rings -->
   <canvas id="webgl-canvas" aria-hidden="true"></canvas>
 
-  <!-- Zero-Lag Sprite-Cached Garden Canvas -->
+  <!-- Zero-Lag Sprite-Cached Garden Canvas (Exact 16-Lotus Layout + Butterflies, Bees, Clouds & Falling Blossoms) -->
   <canvas id="garden-canvas" aria-hidden="true"></canvas>
 
   <header class="hud-nav">
@@ -748,8 +748,8 @@
               <div class="term-title">jhaya@netsec-node:~</div>
             </div>
             <div class="terminal-body" id="terminal-output" aria-live="polite">
-              <div class="term-line term-success">JHAYA//OS Sprite-Cached Engine Active.</div>
-              <div class="term-line">Zero-lag scrolling enabled. Watch the butterflies &amp; honeybees visit the lotus blossoms.</div>
+              <div class="term-line term-success">JHAYA//OS Gyroscope &amp; Garden Shell Active.</div>
+              <div class="term-line">60 FPS smooth scrolling enabled. Watch the butterflies &amp; honeybees visit the lotus blossoms.</div>
             </div>
             <div class="terminal-input-row">
               <span class="term-prompt">$</span>
@@ -1289,9 +1289,9 @@
         setTimeout(() => ripple.remove(), 950);
       });
 
-      /* 3. HIGH-VISIBILITY GLOWING 3D TORUSKNOT ON OPEN RIGHT SIDE */
+      /* 3. GLOWING 3D CYBER-SECURITY GYROSCOPE & ORBITAL SHIELD RINGS (REPLACES TORUSKNOT) */
       const webglCanvas = document.getElementById('webgl-canvas');
-      let coreMat, glowMat, innerMat;
+      let globeMat, innerGemMat, ring1Mat, ring2Mat, ring3Mat;
 
       if (window.THREE && webglCanvas) {
         try {
@@ -1303,56 +1303,80 @@
           renderer.setSize(window.innerWidth, window.innerHeight);
           renderer.setPixelRatio(1);
 
-          // Positioned far right (x = 3.55) so it sits cleanly in the wide open side space
-          const coreGeo = new THREE.TorusKnotGeometry(1.55, 0.42, 96, 14);
-          coreMat = new THREE.MeshBasicMaterial({
+          // Main Group positioned cleanly in the open right space (x = 3.25)
+          const cyberGyro = new THREE.Group();
+          cyberGyro.position.set(window.innerWidth > 900 ? 3.25 : 0, 0.05, -0.3);
+          scene.add(cyberGyro);
+
+          // 1. Faceted Network Security Globe (Icosahedron)
+          const globeGeo = new THREE.IcosahedronGeometry(1.15, 2);
+          globeMat = new THREE.MeshBasicMaterial({
             color: 0x00f5ff,
             wireframe: true,
             transparent: true,
-            opacity: 0.92
+            opacity: 0.65
           });
-          const coreMesh = new THREE.Mesh(coreGeo, coreMat);
-          coreMesh.position.set(window.innerWidth > 900 ? 3.55 : 0, 0.1, -0.3);
-          scene.add(coreMesh);
+          const globeMesh = new THREE.Mesh(globeGeo, globeMat);
+          cyberGyro.add(globeMesh);
 
-          // Vivid Neon Gold Outer Glow Shell
-          const glowGeo = new THREE.TorusKnotGeometry(1.62, 0.48, 72, 12);
-          glowMat = new THREE.MeshBasicMaterial({
-            color: 0xfde047,
-            wireframe: true,
-            transparent: true,
-            opacity: 0.55,
-            blending: THREE.AdditiveBlending
-          });
-          const glowMesh = new THREE.Mesh(glowGeo, glowMat);
-          coreMesh.add(glowMesh);
-
-          // Hot Magenta Inner Octahedron Core
-          const innerGeo = new THREE.OctahedronGeometry(0.95, 1);
-          innerMat = new THREE.MeshBasicMaterial({
+          // 2. Inner Radiant Cryptographic Diamond Core
+          const gemGeo = new THREE.OctahedronGeometry(0.62, 0);
+          innerGemMat = new THREE.MeshBasicMaterial({
             color: 0xff2a85,
             wireframe: true,
             transparent: true,
             opacity: 0.95,
             blending: THREE.AdditiveBlending
           });
-          const innerMesh = new THREE.Mesh(innerGeo, innerMat);
-          coreMesh.add(innerMesh);
+          const gemMesh = new THREE.Mesh(gemGeo, innerGemMat);
+          cyberGyro.add(gemMesh);
+
+          // 3. Three Intersecting Orbital TLS / Zero-Trust Gyroscope Rings + Orbiting Packet Nodes
+          const ring1Geo = new THREE.TorusGeometry(1.65, 0.024, 12, 80);
+          ring1Mat = new THREE.MeshBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0.9 });
+          const ring1 = new THREE.Mesh(ring1Geo, ring1Mat);
+          ring1.rotation.x = Math.PI / 3;
+          cyberGyro.add(ring1);
+
+          const packet1 = new THREE.Mesh(new THREE.OctahedronGeometry(0.11, 0), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+          packet1.position.set(1.65, 0, 0);
+          ring1.add(packet1);
+
+          const ring2Geo = new THREE.TorusGeometry(1.98, 0.02, 12, 80);
+          ring2Mat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending });
+          const ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
+          ring2.rotation.y = Math.PI / 4;
+          cyberGyro.add(ring2);
+
+          const packet2 = new THREE.Mesh(new THREE.OctahedronGeometry(0.11, 0), new THREE.MeshBasicMaterial({ color: 0xfde047 }));
+          packet2.position.set(0, 1.98, 0);
+          ring2.add(packet2);
+
+          const ring3Geo = new THREE.TorusGeometry(2.3, 0.016, 12, 80);
+          ring3Mat = new THREE.MeshBasicMaterial({ color: 0xc084fc, transparent: true, opacity: 0.72, blending: THREE.AdditiveBlending });
+          const ring3 = new THREE.Mesh(ring3Geo, ring3Mat);
+          ring3.rotation.set(-Math.PI / 4, Math.PI / 5, 0);
+          cyberGyro.add(ring3);
 
           window.addEventListener('resize', () => {
             camera.aspect = window.innerWidth / window.innerHeight;
             camera.updateProjectionMatrix();
             renderer.setSize(window.innerWidth, window.innerHeight);
-            coreMesh.position.x = window.innerWidth > 900 ? 3.55 : 0;
+            cyberGyro.position.x = window.innerWidth > 900 ? 3.25 : 0;
           });
 
           function animate3D() {
             requestAnimationFrame(animate3D);
             if (!prefersReducedMotion) {
-              coreMesh.rotation.x += 0.0045;
-              coreMesh.rotation.y += 0.007;
-              innerMesh.rotation.y -= 0.012;
-              coreMesh.position.y = 0.1 - window.scrollY * 0.00075;
+              globeMesh.rotation.y += 0.005;
+              globeMesh.rotation.x += 0.002;
+              gemMesh.rotation.y -= 0.014;
+              gemMesh.rotation.z += 0.008;
+              ring1.rotation.z += 0.012;
+              ring2.rotation.z -= 0.009;
+              ring3.rotation.x += 0.007;
+              ring3.rotation.y += 0.006;
+              cyberGyro.position.y = 0.05 - window.scrollY * 0.00075;
             }
             renderer.render(scene, camera);
           }
@@ -1362,7 +1386,7 @@
         }
       }
 
-      /* 4. ZERO-LAG SPRITE-CACHED GARDEN CANVAS */
+      /* 4. ZERO-LAG SPRITE-CACHED GARDEN CANVAS (EXACT 16-LOTUS LAYOUT + BUTTERFLIES, BEES, CLOUDS & FALLING BLOSSOMS) */
       const gardenCanvas = document.getElementById('garden-canvas');
       if (gardenCanvas) {
         const ctx = gardenCanvas.getContext('2d');
@@ -1374,7 +1398,6 @@
           h = gardenCanvas.height = window.innerHeight;
         });
 
-        // Pre-render Cloud Sprite Once
         const cloudSprite = document.createElement('canvas');
         cloudSprite.width = 240;
         cloudSprite.height = 120;
@@ -1395,7 +1418,6 @@
           speed: 0.32 + (i % 3) * 0.12
         }));
 
-        // Pre-render Glowing Lotus Sprites by Color Palette (Eliminates Per-Frame Gradients & Bezier Curves)
         const lotusCache = {};
         function getLotusSprite(outerCol, innerCol, coreCol, glowCol) {
           const key = outerCol + innerCol;
@@ -1459,7 +1481,7 @@
         }
 
         const fallPalette = ['#fb7185', '#fbbf24', '#f472b6', '#88b84b', '#c084fc', '#38bdf8'];
-        const fallingItems = Array.from({ length: 55 }, (_, idx) => ({
+        const fallingItems = Array.from({ length: 60 }, (_, idx) => ({
           x: Math.random() * w,
           y: Math.random() * h,
           size: 5 + Math.random() * 5,
@@ -1471,7 +1493,7 @@
           color: fallPalette[idx % fallPalette.length]
         }));
 
-        const sparkles = Array.from({ length: 65 }, (_, idx) => ({
+        const sparkles = Array.from({ length: 70 }, (_, idx) => ({
           x: Math.random() * w,
           y: Math.random() * h,
           r: 1.1 + Math.random() * 1.3,
@@ -1480,23 +1502,29 @@
           color: idx % 3 === 0 ? '#fde047' : idx % 3 === 1 ? '#ffffff' : '#fda4af'
         }));
 
+        // Exact 16-flower arrangement from your screenshot
         const lotusGarden = [
           { rx: 0.06, ry: 0.16, size: 88,  start: -0.05, openStart: 0.00, openEnd: 0.32, end: 0.44, outer: '#fb7185', inner: '#fecdd3', core: '#fbbf24', glow: 'rgba(251, 113, 133, 0.45)' },
-          { rx: 0.92, ry: 0.14, size: 92,  start: -0.05, openStart: 0.01, openEnd: 0.34, end: 0.46, outer: '#fbbf24', inner: '#fef08a', core: '#fb7185', glow: 'rgba(251, 191, 36, 0.45)' },
-          { rx: 0.14, ry: 0.34, size: 80,  start:  0.03, openStart: 0.08, openEnd: 0.40, end: 0.52, outer: '#c084fc', inner: '#f3e8ff', core: '#fbbf24', glow: 'rgba(192, 132, 252, 0.45)' },
-          { rx: 0.94, ry: 0.38, size: 90,  start:  0.06, openStart: 0.12, openEnd: 0.44, end: 0.56, outer: '#f472b6', inner: '#fbcfe8', core: '#fde047', glow: 'rgba(244, 114, 182, 0.45)' },
-          { rx: 0.05, ry: 0.52, size: 98,  start:  0.12, openStart: 0.18, openEnd: 0.50, end: 0.62, outer: '#fbbf24', inner: '#fef3c7', core: '#fb7185', glow: 'rgba(251, 191, 36, 0.45)' },
-          { rx: 0.88, ry: 0.56, size: 84,  start:  0.18, openStart: 0.24, openEnd: 0.56, end: 0.68, outer: '#4ade80', inner: '#dcfce7', core: '#fbbf24', glow: 'rgba(74, 222, 128, 0.45)' },
-          { rx: 0.15, ry: 0.68, size: 84,  start:  0.25, openStart: 0.31, openEnd: 0.64, end: 0.76, outer: '#fb7185', inner: '#ffe4e6', core: '#fde047', glow: 'rgba(251, 113, 133, 0.45)' },
-          { rx: 0.94, ry: 0.72, size: 100, start:  0.32, openStart: 0.38, openEnd: 0.70, end: 0.82, outer: '#38bdf8', inner: '#e0f2fe', core: '#fbbf24', glow: 'rgba(56, 189, 248, 0.45)' },
-          { rx: 0.06, ry: 0.84, size: 94,  start:  0.40, openStart: 0.46, openEnd: 0.80, end: 0.92, outer: '#f472b6', inner: '#fce7f3', core: '#fbbf24', glow: 'rgba(244, 114, 182, 0.45)' },
-          { rx: 0.50, ry: 0.92, size: 90,  start:  0.55, openStart: 0.62, openEnd: 1.00, end: 1.12, outer: '#fb7185', inner: '#fecdd3', core: '#fde047', glow: 'rgba(251, 113, 133, 0.48)' },
-          { rx: 0.93, ry: 0.90, size: 96,  start:  0.65, openStart: 0.72, openEnd: 1.06, end: 1.16, outer: '#fbbf24', inner: '#fef3c7', core: '#fb7185', glow: 'rgba(251, 191, 36, 0.48)' }
+          { rx: 0.88, ry: 0.15, size: 96,  start: -0.05, openStart: 0.01, openEnd: 0.34, end: 0.46, outer: '#fbbf24', inner: '#fef08a', core: '#fb7185', glow: 'rgba(251, 191, 36, 0.45)' },
+          { rx: 0.72, ry: 0.26, size: 78,  start: -0.02, openStart: 0.03, openEnd: 0.30, end: 0.42, outer: '#38bdf8', inner: '#bae6fd', core: '#fbbf24', glow: 'rgba(56, 189, 248, 0.45)' },
+          { rx: 0.14, ry: 0.34, size: 82,  start:  0.03, openStart: 0.08, openEnd: 0.40, end: 0.52, outer: '#c084fc', inner: '#f3e8ff', core: '#fbbf24', glow: 'rgba(192, 132, 252, 0.45)' },
+          { rx: 0.93, ry: 0.36, size: 94,  start:  0.06, openStart: 0.12, openEnd: 0.44, end: 0.56, outer: '#f472b6', inner: '#fbcfe8', core: '#fde047', glow: 'rgba(244, 114, 182, 0.45)' },
+          { rx: 0.05, ry: 0.50, size: 102, start:  0.12, openStart: 0.18, openEnd: 0.50, end: 0.62, outer: '#fbbf24', inner: '#fef3c7', core: '#fb7185', glow: 'rgba(251, 191, 36, 0.45)' },
+          { rx: 0.84, ry: 0.52, size: 84,  start:  0.18, openStart: 0.24, openEnd: 0.56, end: 0.68, outer: '#4ade80', inner: '#dcfce7', core: '#fbbf24', glow: 'rgba(74, 222, 128, 0.45)' },
+          { rx: 0.16, ry: 0.66, size: 86,  start:  0.25, openStart: 0.31, openEnd: 0.64, end: 0.76, outer: '#fb7185', inner: '#ffe4e6', core: '#fde047', glow: 'rgba(251, 113, 133, 0.45)' },
+          { rx: 0.94, ry: 0.68, size: 105, start:  0.32, openStart: 0.38, openEnd: 0.70, end: 0.82, outer: '#38bdf8', inner: '#e0f2fe', core: '#fbbf24', glow: 'rgba(56, 189, 248, 0.45)' },
+          { rx: 0.06, ry: 0.82, size: 96,  start:  0.40, openStart: 0.46, openEnd: 0.80, end: 0.92, outer: '#f472b6', inner: '#fce7f3', core: '#fbbf24', glow: 'rgba(244, 114, 182, 0.45)' },
+          { rx: 0.82, ry: 0.83, size: 82,  start:  0.48, openStart: 0.54, openEnd: 0.86, end: 0.98, outer: '#c084fc', inner: '#ede9fe', core: '#fde047', glow: 'rgba(192, 132, 252, 0.45)' },
+          { rx: 0.24, ry: 0.90, size: 76,  start:  0.55, openStart: 0.61, openEnd: 0.94, end: 1.06, outer: '#fbbf24', inner: '#fef08a', core: '#fb7185', glow: 'rgba(251, 191, 36, 0.45)' },
+          { rx: 0.50, ry: 0.92, size: 92,  start:  0.60, openStart: 0.66, openEnd: 1.00, end: 1.12, outer: '#fb7185', inner: '#fecdd3', core: '#fde047', glow: 'rgba(251, 113, 133, 0.48)' },
+          { rx: 0.76, ry: 0.91, size: 78,  start:  0.65, openStart: 0.71, openEnd: 1.04, end: 1.15, outer: '#4ade80', inner: '#dcfce7', core: '#fbbf24', glow: 'rgba(74, 222, 128, 0.45)' },
+          { rx: 0.94, ry: 0.90, size: 98,  start:  0.70, openStart: 0.76, openEnd: 1.06, end: 1.16, outer: '#fbbf24', inner: '#fef3c7', core: '#fb7185', glow: 'rgba(251, 191, 36, 0.48)' },
+          { rx: 0.62, ry: 0.14, size: 74,  start: -0.05, openStart: 0.00, openEnd: 0.28, end: 0.40, outer: '#f472b6', inner: '#fbcfe8', core: '#fde047', glow: 'rgba(244, 114, 182, 0.45)' }
         ];
 
         lotusGarden.forEach((f, idx) => {
           f.sprite = getLotusSprite(f.outer, f.inner, f.core, f.glow);
-          f.currentBloom = idx < 3 ? 0.9 : 0.2;
+          f.currentBloom = idx < 4 ? 0.9 : 0.2;
         });
 
         const butterflyColors = [
@@ -1505,7 +1533,7 @@
           { top: '#f472b6', bottom: '#fde047' }
         ];
 
-        const butterflies = Array.from({ length: 5 }, (_, i) => ({
+        const butterflies = Array.from({ length: 6 }, (_, i) => ({
           x: Math.random() * w,
           y: Math.random() * h,
           vx: 1.4,
@@ -1517,7 +1545,7 @@
           colors: butterflyColors[i % butterflyColors.length]
         }));
 
-        const bees = Array.from({ length: 5 }, (_, i) => ({
+        const bees = Array.from({ length: 6 }, (_, i) => ({
           x: Math.random() * w,
           y: Math.random() * h,
           vx: -1.3,
@@ -1640,7 +1668,7 @@
         function renderAll() {
           ctx.clearRect(0, 0, w, h);
 
-          // 1. Passing Clouds (Cached Sprite)
+          // 1. Passing Clouds
           clouds.forEach((c) => {
             if (!prefersReducedMotion) {
               c.x += c.speed;
@@ -1697,7 +1725,7 @@
             ctx.restore();
           });
 
-          // 4. Pre-Cached Glowing Lotus Flowers (Zero-Lag Stamp & Rotate)
+          // 4. Pre-Cached 16 Glowing Lotus Flowers
           const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
           const scrollProgress = Math.min(1, Math.max(0, window.scrollY / docHeight));
 
@@ -1736,18 +1764,18 @@
         document.body.classList.remove('theme-lagoon', 'theme-ballroom');
         if (mode === 'lagoon') {
           document.body.classList.add('theme-lagoon');
-          if (coreMat) coreMat.color.setHex(0x2dd4bf);
-          if (glowMat) glowMat.color.setHex(0x38bdf8);
-          if (innerMat) innerMat.color.setHex(0xfde047);
+          if (globeMat) globeMat.color.setHex(0x2dd4bf);
+          if (ring1Mat) ring1Mat.color.setHex(0xfde047);
+          if (innerGemMat) innerGemMat.color.setHex(0x38bdf8);
         } else if (mode === 'ballroom') {
           document.body.classList.add('theme-ballroom');
-          if (coreMat) coreMat.color.setHex(0xf472b6);
-          if (glowMat) glowMat.color.setHex(0xfbbf24);
-          if (innerMat) innerMat.color.setHex(0xe879f9);
+          if (globeMat) globeMat.color.setHex(0xf472b6);
+          if (ring1Mat) ring1Mat.color.setHex(0xfbbf24);
+          if (innerGemMat) innerGemMat.color.setHex(0xe879f9);
         } else {
-          if (coreMat) coreMat.color.setHex(0x00f5ff);
-          if (glowMat) glowMat.color.setHex(0xfde047);
-          if (innerMat) innerMat.color.setHex(0xff2a85);
+          if (globeMat) globeMat.color.setHex(0x00f5ff);
+          if (ring1Mat) ring1Mat.color.setHex(0xfde047);
+          if (innerGemMat) innerGemMat.color.setHex(0xff2a85);
         }
         themeButtons.forEach((btn) => btn.classList.toggle('active', btn.dataset.theme === mode));
       }
