@@ -1,46 +1,1513 @@
-# Recreate this site as a single HTML file: CSA30203 Network Security E-Portfolio
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Jhayaganeish A/L Yogamanalan — CSA30203 Special Topics in Computer Network Security E-Portfolio" />
+  <title>JHAYAGANEISH // CSA30203 Network Security E-Portfolio</title>
 
-You are an expert creative front-end developer. Produce a **single self-contained `index.html`**
-that reproduces the project below **exactly** — same layout, visuals, motion, and interaction.
-Pure HTML/CSS/JS in one file: no build step, no framework, no bundler. Use CDN `<script>` tags for
-the libraries actually used (Three.js r128, GSAP 3.12.5 + ScrollTrigger, Lenis 1.1.18). Hardcode
-every value given here as a fixed constant. The CSS lives in one `<style>` block in `<head>`;
-the script lives in one `<script>` block before `</body>`.
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-## What it is
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
 
-A full-length, smoothly scrolling individual academic e-portfolio for **Jhayaganeish A/L Yogamanalan**
-(Bachelor of Computer Science, Universiti Sultan Zainal Abidin — UniSZA) for the course **CSA30203
-Special Topics in Computer Network Security**. A deep forest-teal radial/vertical gradient fills
-the viewport (`#071415` → `#0d2626` → `#081617`). In the hero section, a left column presents the
-student's name, headline, academic summary, and CTAs; a right column houses a framed **interactive 3D
-Network Security Core** (`Three.js` wireframe icosahedron + inner cryptographic vault + orbital
-TLS 1.3 shield rings) that tilts toward the cursor in real time. Across the background, delicate
-**moss leaves (`#88b84b`) and sakura petals (`#f2a8c2`) fall continuously** and are repelled by
-the pointer (with zero floating round light orbs). Along the left and right viewport margins, **6
-multi-layered 16-petal lotus flowers bloom open and close dynamically as the user scrolls**, each
-triggered within a staggered scroll progress window. Clicking anywhere creates a pond water ripple.
-A frosted glass sticky header links directly to all **8 mandatory CSA30203 rubric sections (`a`
-through `h`)**, includes a 4-mode palette switcher (`MOSS SANCTUARY`, `FINTECH GOLD`, `GAMING SAKURA`,
-`STREAM TEAL`), and displays a live **Malaysia Standard Time (`MYT UTC+8`)** clock. Section A also
-embeds a functional interactive security shell terminal (`help`, `career`, `security`, `fintech`,
-`gaming`, `forest`, `clear`).
+  <style>
+    :root {
+      --bg-deep-forest: #081718;
+      --bg-stream-teal: #0e2929;
+      --glass-bg: rgba(11, 29, 30, 0.84);
+      --moss-bright: #88b84b;
+      --moss-deep: #4e7c3e;
+      --sand-cream: #e8e0cf;
+      --sand-warm: #c9bfa8;
+      --lantern-gold: #f5c84c;
+      --cedar-wood: #9e4a2b;
+      --sakura-soft: #f2a8c2;
+      --stone-slate: #4c544d;
+      --mist-aqua: #5ec2b7;
+      --text-main: #f3efe6;
+      --text-muted: #c2cbc4;
+      --font-display: 'Orbitron', sans-serif;
+      --font-body: 'Space Grotesk', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
 
-## Page shell & libraries
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-In `<head>`:
+    html {
+      background-color: var(--bg-deep-forest);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+    }
 
-```html
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Jhayaganeish A/L Yogamanalan — CSA30203 Special Topics in Computer Network Security E-Portfolio" />
-<title>JHAYAGANEISH // CSA30203 Network Security E-Portfolio</title>
+    body {
+      background:
+        radial-gradient(circle at 18% 15%, rgba(242, 168, 194, 0.11) 0%, transparent 42%),
+        radial-gradient(circle at 82% 20%, rgba(136, 184, 75, 0.14) 0%, transparent 44%),
+        radial-gradient(circle at 50% 60%, rgba(94, 194, 183, 0.09) 0%, transparent 55%),
+        radial-gradient(circle at 22% 88%, rgba(245, 200, 76, 0.08) 0%, transparent 45%),
+        linear-gradient(180deg, #071415 0%, #0d2626 52%, #081617 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      cursor: none;
+    }
 
-<link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)" />
-<link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin />
-<link href="[https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap](https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap)" rel="stylesheet" />
+    @media (pointer: coarse) {
+      body { cursor: auto; }
+      .cursor-dot, .cursor-ring { display: none !important; }
+    }
 
-<script src="[https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js](https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js)" defer></script>
-<script src="[https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js](https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js)" defer></script>
-<script src="[https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js](https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js)" defer></script>
-<script src="[https://unpkg.com/lenis@1.1.18/dist/lenis.min.js](https://unpkg.com/lenis@1.1.18/dist/lenis.min.js)" defer></script>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    #leaves-canvas { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+    #lotus-canvas { position: fixed; inset: 0; z-index: 5; pointer-events: none; }
+
+    .zen-bamboo-left, .zen-bamboo-right {
+      position: fixed; top: 0; bottom: 0; width: 96px;
+      pointer-events: none; z-index: 3; opacity: 0.28;
+    }
+    .zen-bamboo-left { left: 0; }
+    .zen-bamboo-right { right: 0; transform: scaleX(-1); }
+
+    @media (max-width: 768px) {
+      .zen-bamboo-left, .zen-bamboo-right { width: 44px; opacity: 0.18; }
+    }
+
+    .zen-ripple {
+      position: fixed; border-radius: 50%; pointer-events: none; z-index: 890;
+      border: 1.5px solid var(--mist-aqua);
+      box-shadow: 0 0 14px rgba(232, 224, 207, 0.35), inset 0 0 10px rgba(136, 184, 75, 0.25);
+      transform: translate(-50%, -50%) scale(0);
+      animation: rippleExpand 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes rippleExpand {
+      0% { width: 14px; height: 14px; opacity: 0.9; transform: translate(-50%, -50%) scale(0.2); }
+      100% { width: 260px; height: 260px; opacity: 0; transform: translate(-50%, -50%) scale(1); }
+    }
+
+    .cursor-dot, .cursor-ring {
+      position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999;
+      border-radius: 50%; transform: translate(-50%, -50%);
+    }
+    .cursor-dot { width: 7px; height: 7px; background: var(--lantern-gold); box-shadow: 0 0 12px var(--lantern-gold); }
+    .cursor-ring {
+      width: 38px; height: 38px; border: 1.5px solid var(--moss-bright);
+      box-shadow: 0 0 10px rgba(136, 184, 75, 0.25);
+      transition: width 0.22s ease, height 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    }
+    .cursor-ring.hovered { width: 56px; height: 56px; border-color: var(--sakura-soft); background: rgba(242, 168, 194, 0.12); }
+
+    header.hud-nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 800;
+      padding: 0.78rem 3.5%; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
+      background: rgba(7, 20, 21, 0.88); backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(136, 184, 75, 0.32);
+    }
+
+    .brand-logo {
+      font-family: var(--font-display); font-weight: 900; font-size: 0.94rem; letter-spacing: 2px;
+      color: var(--sand-cream); text-decoration: none; display: flex; align-items: center; gap: 0.45rem; white-space: nowrap;
+    }
+    .brand-logo span { color: var(--moss-bright); }
+
+    .nav-links { display: flex; gap: 0.82rem; align-items: center; flex-wrap: wrap; }
+    .nav-links a {
+      font-family: var(--font-mono); font-size: 0.71rem; color: var(--text-muted);
+      text-decoration: none; text-transform: uppercase; letter-spacing: 0.7px;
+      transition: color 0.25s, text-shadow 0.25s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--lantern-gold); text-shadow: 0 0 10px rgba(245, 200, 76, 0.45); }
+
+    .theme-switcher {
+      display: flex; align-items: center; gap: 0.3rem;
+      background: rgba(232, 224, 207, 0.05); border: 1px solid rgba(136, 184, 75, 0.35);
+      padding: 0.22rem; border-radius: 999px;
+    }
+    .theme-btn {
+      font-family: var(--font-mono); font-size: 0.65rem; padding: 0.24rem 0.55rem;
+      border-radius: 999px; border: none; background: transparent; color: var(--text-muted);
+      cursor: pointer; transition: all 0.22s ease; white-space: nowrap;
+    }
+    .theme-btn.active { background: linear-gradient(90deg, var(--moss-bright), var(--lantern-gold)); color: #071415; font-weight: 700; }
+
+    .hud-telemetry {
+      display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-mono); font-size: 0.71rem;
+      color: var(--moss-bright); background: rgba(136, 184, 75, 0.1); border: 1px solid rgba(136, 184, 75, 0.35);
+      padding: 0.28rem 0.6rem; border-radius: 6px; white-space: nowrap;
+    }
+    .pulse-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--lantern-gold);
+      box-shadow: 0 0 8px var(--lantern-gold); animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.8); } }
+
+    .mobile-menu-btn {
+      display: none; background: transparent; border: 1px solid var(--moss-bright);
+      color: var(--moss-bright); font-family: var(--font-mono); padding: 0.32rem 0.6rem; border-radius: 4px; cursor: pointer;
+    }
+
+    @media (max-width: 1260px) {
+      .nav-links {
+        display: none; position: absolute; top: 100%; left: 0; width: 100%; flex-direction: column;
+        background: rgba(7, 20, 21, 0.98); padding: 1.5rem; border-bottom: 1px solid var(--moss-bright);
+      }
+      .nav-links.open { display: flex; }
+      .mobile-menu-btn { display: inline-block; }
+    }
+
+    main { position: relative; z-index: 10; }
+    section { padding: 5.5rem 6% 3.5rem; max-width: 1180px; margin: 0 auto; scroll-margin-top: 72px; }
+
+    .zen-stream-divider {
+      width: 100%; max-width: 1180px; margin: 0 auto; height: 32px;
+      display: flex; align-items: center; justify-content: center; gap: 0.9rem; padding: 0 6%;
+    }
+    .divider-line {
+      flex: 1; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--moss-deep), var(--mist-aqua), var(--sand-warm), transparent);
+      opacity: 0.65;
+    }
+    .stepping-stones { display: flex; align-items: center; gap: 6px; }
+    .stone-pebble { border-radius: 45% 55% 50% 50%; background: var(--stone-slate); border: 1px solid var(--moss-bright); }
+
+    .section-header-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.8rem; }
+    .zen-emblem-svg { width: 44px; height: 44px; flex-shrink: 0; filter: drop-shadow(0 0 8px rgba(136, 184, 75, 0.35)); }
+
+    .section-kicker {
+      font-family: var(--font-mono); font-size: 0.78rem; color: var(--moss-bright);
+      letter-spacing: 2.8px; text-transform: uppercase; margin-bottom: 0.35rem; display: block;
+    }
+    .section-heading {
+      font-family: var(--font-display); font-size: clamp(1.45rem, 3vw, 2.25rem); font-weight: 800; letter-spacing: 1.2px;
+      background: linear-gradient(90deg, var(--sand-cream) 0%, var(--moss-bright) 48%, var(--lantern-gold) 82%, var(--sakura-soft) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    #hero {
+      min-height: 100vh; display: grid; grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.2rem; align-items: center; padding-top: 6.5rem; position: relative;
+    }
+    @media (max-width: 960px) { #hero { grid-template-columns: 1fr; } }
+
+    .hero-tech-stage {
+      position: relative; width: 100%; height: 410px; border-radius: 16px;
+      background: radial-gradient(circle at center, rgba(136, 184, 75, 0.12) 0%, rgba(11, 29, 30, 0.65) 72%);
+      border: 1px solid rgba(136, 184, 75, 0.35);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45), inset 0 0 30px rgba(94, 194, 183, 0.08);
+      overflow: hidden; display: flex; align-items: center; justify-content: center;
+    }
+    #tech-core-canvas { width: 100%; height: 100%; display: block; }
+
+    .tech-hud-overlay {
+      position: absolute; inset: 14px; pointer-events: none; display: flex; flex-direction: column;
+      justify-content: space-between; font-family: var(--font-mono); font-size: 0.7rem; color: var(--moss-bright);
+    }
+    .tech-hud-top, .tech-hud-bottom { display: flex; justify-content: space-between; align-items: center; }
+    .tech-tag-pill {
+      background: rgba(8, 23, 24, 0.82); border: 1px solid rgba(136, 184, 75, 0.35);
+      padding: 0.25rem 0.6rem; border-radius: 4px; color: var(--sand-cream);
+    }
+
+    .hero-status-pill {
+      display: inline-block; font-family: var(--font-mono); font-size: 0.75rem; color: var(--sand-cream);
+      border: 1px solid var(--moss-bright); background: rgba(78, 124, 62, 0.22);
+      padding: 0.45rem 1rem; border-radius: 999px; margin-bottom: 1.2rem; letter-spacing: 1.4px;
+    }
+    .hero-name {
+      font-family: var(--font-display); font-size: clamp(2.1rem, 5.2vw, 4.3rem); font-weight: 900; letter-spacing: 3px;
+      color: var(--sand-cream); text-shadow: 0 4px 24px rgba(136, 184, 75, 0.35), 0 0 36px rgba(245, 200, 76, 0.2);
+      margin-bottom: 0.5rem;
+    }
+    .hero-headline {
+      font-family: var(--font-display); font-size: clamp(1rem, 2vw, 1.5rem); font-weight: 700;
+      background: linear-gradient(90deg, var(--moss-bright), var(--lantern-gold), var(--sakura-soft));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      letter-spacing: 1.6px; margin-bottom: 0.9rem;
+    }
+    .hero-subtitle { font-size: clamp(0.98rem, 1.25vw, 1.12rem); color: var(--text-muted); max-width: 640px; margin-bottom: 2rem; line-height: 1.78; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+
+    .btn-cyber {
+      position: relative; display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.88rem 1.8rem;
+      font-family: var(--font-display); font-size: 0.82rem; font-weight: 700; letter-spacing: 1.8px;
+      text-transform: uppercase; text-decoration: none; color: #071415;
+      background: linear-gradient(90deg, var(--moss-bright), var(--lantern-gold)); border: none;
+      clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+      cursor: pointer; transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.25s ease;
+      box-shadow: 0 6px 24px rgba(136, 184, 75, 0.35);
+    }
+    .btn-cyber:hover { filter: brightness(1.1); box-shadow: 0 8px 30px rgba(245, 200, 76, 0.5); }
+    .btn-cyber-outline {
+      background: rgba(158, 74, 43, 0.22); color: var(--sand-cream); border: 1.5px solid var(--cedar-wood); box-shadow: none;
+    }
+    .btn-cyber-outline:hover { background: rgba(158, 74, 43, 0.38); border-color: var(--lantern-gold); }
+
+    .cyber-panel {
+      position: relative; background: var(--glass-bg); border: 1px solid rgba(136, 184, 75, 0.28);
+      border-top: 3px solid var(--moss-bright); border-radius: 10px; padding: 2rem;
+      backdrop-filter: blur(16px); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+    }
+    .cyber-panel h3 { font-family: var(--font-display); font-size: 1.05rem; color: var(--lantern-gold); margin: 1.4rem 0 0.6rem; letter-spacing: 0.8px; }
+    .cyber-panel h3:first-child { margin-top: 0; }
+    .cyber-panel p, .cyber-panel li { color: var(--sand-cream); font-size: 0.98rem; line-height: 1.78; margin-bottom: 0.7rem; }
+    .cyber-panel ul { padding-left: 1.4rem; margin-bottom: 1rem; }
+
+    .highlight-moss { color: var(--moss-bright); font-weight: 600; }
+    .highlight-sakura { color: var(--sakura-soft); font-weight: 600; }
+    .highlight-gold { color: var(--lantern-gold); font-weight: 600; }
+
+    .about-layout { display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 2rem; align-items: start; }
+    @media (max-width: 900px) { .about-layout { grid-template-columns: 1fr; } }
+
+    .holo-identity-panel {
+      background: var(--glass-bg); border: 1.5px solid rgba(242, 168, 194, 0.35); padding: 1.8rem;
+      clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+      backdrop-filter: blur(16px); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+    .holo-identity-panel::before {
+      content: "NETSEC.PROFILE // UNISZA NODE"; font-family: var(--font-mono); font-size: 0.72rem;
+      color: var(--moss-bright); display: block; margin-bottom: 1rem; letter-spacing: 2px;
+    }
+    .telemetry-row {
+      display: flex; justify-content: space-between; gap: 1rem; padding: 0.7rem 0;
+      border-bottom: 1px solid rgba(232, 224, 207, 0.12); font-family: var(--font-mono); font-size: 0.8rem;
+    }
+    .telemetry-row span:first-child { color: var(--text-muted); }
+    .telemetry-row span:last-child { color: var(--sand-cream); text-align: right; }
+
+    .table-scroll {
+      width: 100%; overflow-x: auto; border: 1.5px solid rgba(136, 184, 75, 0.38);
+      border-radius: 10px; background: var(--glass-bg); backdrop-filter: blur(16px);
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 760px; font-size: 0.9rem; }
+    th, td { border: 1px solid rgba(232, 224, 207, 0.12); padding: 0.95rem 1rem; text-align: left; vertical-align: top; line-height: 1.65; }
+    th {
+      background: linear-gradient(90deg, rgba(78, 124, 62, 0.35), rgba(158, 74, 43, 0.25), rgba(94, 194, 183, 0.22));
+      color: var(--lantern-gold); font-family: var(--font-display); font-size: 0.82rem; letter-spacing: 1px;
+    }
+    td { color: var(--sand-cream); }
+    tr:nth-child(even) td { background: rgba(7, 20, 21, 0.5); }
+
+    .badge { display: inline-block; padding: 0.22rem 0.6rem; border-radius: 4px; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; }
+    .gap-min { background: rgba(136, 184, 75, 0.18); color: var(--moss-bright); border: 1px solid var(--moss-bright); }
+    .gap-mod { background: rgba(245, 200, 76, 0.18); color: var(--lantern-gold); border: 1px solid var(--lantern-gold); }
+    .gap-maj { background: rgba(242, 168, 194, 0.18); color: var(--sakura-soft); border: 1px solid var(--sakura-soft); }
+
+    .dual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+
+    .terminal-shell {
+      background: rgba(6, 17, 18, 0.95); border: 1px solid var(--mist-aqua); border-radius: 10px;
+      overflow: hidden; box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55); margin-top: 1.6rem;
+    }
+    .terminal-header {
+      background: rgba(14, 41, 41, 0.95); padding: 0.7rem 1.2rem; display: flex;
+      align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(136, 184, 75, 0.28);
+    }
+    .term-dots { display: flex; gap: 0.45rem; }
+    .term-dots span { width: 11px; height: 11px; border-radius: 50%; }
+    .term-dots span:nth-child(1) { background: var(--sakura-soft); }
+    .term-dots span:nth-child(2) { background: var(--lantern-gold); }
+    .term-dots span:nth-child(3) { background: var(--moss-bright); }
+    .term-title { font-family: var(--font-mono); font-size: 0.76rem; color: var(--sand-cream); }
+
+    .terminal-body {
+      padding: 1.1rem 1.3rem; font-family: var(--font-mono); font-size: 0.82rem;
+      height: 215px; overflow-y: auto; color: var(--text-muted); line-height: 1.65;
+    }
+    .term-line { margin-bottom: 0.4rem; }
+    .term-cmd { color: var(--mist-aqua); }
+    .term-success { color: var(--moss-bright); }
+
+    .terminal-input-row {
+      display: flex; align-items: center; padding: 0.75rem 1.3rem;
+      background: rgba(8, 22, 23, 0.98); border-top: 1px solid rgba(94, 194, 183, 0.2); gap: 0.6rem;
+    }
+    .term-prompt { font-family: var(--font-mono); font-size: 0.84rem; color: var(--lantern-gold); white-space: nowrap; }
+    #terminal-input { flex: 1; background: transparent; border: none; outline: none; color: var(--sand-cream); font-family: var(--font-mono); font-size: 0.84rem; }
+
+    .quick-cmds { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.8rem; }
+    .quick-cmd-btn {
+      font-family: var(--font-mono); font-size: 0.72rem; background: rgba(136, 184, 75, 0.14);
+      border: 1px solid var(--moss-bright); color: var(--sand-cream); padding: 0.28rem 0.65rem; border-radius: 4px; cursor: pointer;
+    }
+    .quick-cmd-btn:hover { background: rgba(136, 184, 75, 0.28); }
+
+    .reflection-list { display: flex; flex-direction: column; gap: 1.25rem; }
+    .reflection-item {
+      background: var(--glass-bg); border-left: 4px solid var(--moss-bright);
+      border-top: 1px solid rgba(232, 224, 207, 0.14); border-right: 1px solid rgba(232, 224, 207, 0.14);
+      border-bottom: 1px solid rgba(232, 224, 207, 0.14); padding: 1.4rem 1.6rem; backdrop-filter: blur(14px);
+    }
+    .reflection-item:nth-child(2) { border-left-color: var(--lantern-gold); }
+    .reflection-item:nth-child(3) { border-left-color: var(--sakura-soft); }
+    .reflection-item:nth-child(4) { border-left-color: var(--mist-aqua); }
+    .reflection-item:nth-child(5) { border-left-color: var(--cedar-wood); }
+    .reflection-item h3 { font-family: var(--font-display); font-size: 0.98rem; color: var(--lantern-gold); margin-bottom: 0.5rem; }
+    .reflection-item p { color: var(--sand-cream); font-size: 0.96rem; line-height: 1.75; }
+
+    .evidence-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.4rem; margin: 1rem 0 2rem; }
+    .evidence-card {
+      background: var(--glass-bg); border: 1.5px solid rgba(136, 184, 75, 0.32); padding: 1.35rem;
+      clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+      backdrop-filter: blur(14px); transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+    .evidence-card:hover { transform: translateY(-4px); border-color: var(--lantern-gold); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); }
+    .evidence-card img { width: 100%; height: 175px; object-fit: cover; border-radius: 4px; border: 1px solid rgba(232, 224, 207, 0.25); margin-bottom: 0.85rem; background: #081718; }
+    .evidence-tag { font-family: var(--font-mono); font-size: 0.7rem; color: var(--moss-bright); letter-spacing: 1.2px; text-transform: uppercase; display: block; margin-bottom: 0.3rem; }
+    .evidence-card h4 { font-family: var(--font-display); font-size: 1rem; color: var(--sand-cream); margin-bottom: 0.45rem; }
+    .evidence-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+
+    .sub-heading-h { font-family: var(--font-display); font-size: 1.12rem; color: var(--lantern-gold); margin: 2rem 0 0.75rem; letter-spacing: 1px; }
+
+    footer {
+      text-align: center; padding: 2.5rem 5%; border-top: 1px solid rgba(136, 184, 75, 0.25);
+      font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); position: relative; z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="leaves-canvas" aria-hidden="true"></canvas>
+  <canvas id="lotus-canvas" aria-hidden="true"></canvas>
+
+  <svg class="zen-bamboo-left" viewBox="0 0 120 800" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <line x1="26" y1="0" x2="26" y2="800" stroke="#4e7c3e" stroke-width="5" />
+    <line x1="20" y1="140" x2="32" y2="140" stroke="#88b84b" stroke-width="3" />
+    <line x1="20" y1="310" x2="32" y2="310" stroke="#88b84b" stroke-width="3" />
+    <line x1="20" y1="490" x2="32" y2="490" stroke="#88b84b" stroke-width="3" />
+    <line x1="20" y1="660" x2="32" y2="660" stroke="#88b84b" stroke-width="3" />
+    <path d="M26 140 Q65 115 88 128 Q60 142 26 140 Z" fill="#88b84b" />
+    <path d="M26 310 Q72 285 95 298 Q62 314 26 310 Z" fill="#4e7c3e" />
+    <path d="M26 490 Q68 465 92 478 Q60 494 26 490 Z" fill="#88b84b" />
+    <line x1="56" y1="0" x2="52" y2="800" stroke="#4e7c3e" stroke-width="3" opacity="0.65" />
+    <path d="M54 220 Q90 195 110 208 Q82 224 54 220 Z" fill="#f2a8c2" />
+    <path d="M53 570 Q88 545 108 558 Q80 574 53 570 Z" fill="#88b84b" />
+  </svg>
+
+  <svg class="zen-bamboo-right" viewBox="0 0 120 800" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <line x1="26" y1="0" x2="26" y2="800" stroke="#4e7c3e" stroke-width="5" />
+    <line x1="20" y1="160" x2="32" y2="160" stroke="#88b84b" stroke-width="3" />
+    <line x1="20" y1="340" x2="32" y2="340" stroke="#88b84b" stroke-width="3" />
+    <line x1="20" y1="520" x2="32" y2="520" stroke="#88b84b" stroke-width="3" />
+    <path d="M26 160 Q65 135 88 148 Q60 162 26 160 Z" fill="#88b84b" />
+    <path d="M26 340 Q72 315 95 328 Q62 344 26 340 Z" fill="#f2a8c2" />
+    <path d="M26 520 Q68 495 92 508 Q60 524 26 520 Z" fill="#88b84b" />
+  </svg>
+
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <header class="hud-nav">
+    <a href="#hero" class="brand-logo magnetic">JHAYA<span>//</span>CSA30203</a>
+
+    <nav class="nav-links" id="nav-links" aria-label="E-Portfolio Navigation">
+      <a href="#sec-a">a) About</a>
+      <a href="#sec-b">b) Careers</a>
+      <a href="#sec-c">c) Selected Role</a>
+      <a href="#sec-d">d) Future</a>
+      <a href="#sec-e">e) Skills &amp; Gaps</a>
+      <a href="#sec-f">f) Dev Plan</a>
+      <a href="#sec-g">g) Reflection</a>
+      <a href="#sec-h">h) Evidence</a>
+    </nav>
+
+    <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+      <div class="theme-switcher" role="group" aria-label="Color Theme Switcher">
+        <button class="theme-btn active" data-theme="forest">MOSS SANCTUARY</button>
+        <button class="theme-btn" data-theme="fintech">FINTECH GOLD</button>
+        <button class="theme-btn" data-theme="gaming">GAMING SAKURA</button>
+        <button class="theme-btn" data-theme="aqua">STREAM TEAL</button>
+      </div>
+      <div class="hud-telemetry" title="Live Malaysia Standard Time (UTC+8)">
+        <span class="pulse-dot"></span>
+        <span id="my-clock">MYT --:--:--</span>
+      </div>
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu">MENU</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero">
+      <div>
+        <div class="hero-status-pill">CSA30203 SPECIAL TOPICS IN COMPUTER NETWORK SECURITY &bull; INDIVIDUAL E-PORTFOLIO</div>
+        <h1 class="hero-name">JHAYAGANEISH</h1>
+        <p class="hero-headline">ENGINEERING THE FUTURE. ONE IDEA AT A TIME.</p>
+        <p class="hero-subtitle">
+          Jhayaganeish A/L Yogamanalan &bull; Bachelor of Computer Science Student at Universiti Sultan Zainal Abidin (UniSZA) &bull; Aspiring Application Security Engineer (FinTech) &amp; IoT/AI Builder.
+        </p>
+        <div class="hero-actions">
+          <a href="#sec-a" class="btn-cyber magnetic">ENTER E-PORTFOLIO &rarr;</a>
+          <a href="#sec-h" class="btn-cyber btn-cyber-outline magnetic">VIEW EVIDENCE &amp; CV</a>
+        </div>
+      </div>
+
+      <div class="hero-tech-stage" aria-hidden="true">
+        <canvas id="tech-core-canvas"></canvas>
+        <div class="tech-hud-overlay">
+          <div class="tech-hud-top">
+            <span class="tech-tag-pill">APPSEC // TLS 1.3 MESH</span>
+            <span class="tech-tag-pill" style="color:var(--lantern-gold);">ZERO TRUST ACTIVE</span>
+          </div>
+          <div class="tech-hud-bottom">
+            <span>HMAC-SHA256 &bull; OAUTH 2.0</span>
+            <span>SCROLL TO BLOOM LOTUS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="zen-stream-divider" aria-hidden="true">
+      <div class="divider-line"></div>
+      <div class="stepping-stones">
+        <span class="stone-pebble" style="width:12px; height:9px;"></span>
+        <span class="stone-pebble" style="width:18px; height:12px;"></span>
+        <span class="stone-pebble" style="width:12px; height:9px;"></span>
+      </div>
+      <div class="divider-line"></div>
+    </div>
+
+    <section id="sec-a" class="reveal-section">
+      <div class="section-header-row">
+        <svg class="zen-emblem-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+          <circle cx="30" cy="30" r="24" stroke="#88b84b" stroke-width="2.2" stroke-dasharray="110 18" />
+          <polygon points="30,14 44,22 44,38 30,46 16,38 16,22" stroke="#f5c84c" stroke-width="1.6" />
+        </svg>
+        <div>
+          <span class="section-kicker">SECTION A // PROFILE &amp; DIRECTION</span>
+          <h2 class="section-heading">a) My Academic Background, Interests and Career Direction</h2>
+        </div>
+      </div>
+
+      <div class="about-layout">
+        <div class="cyber-panel">
+          <h3>1. Current Academic Background</h3>
+          <p>
+            I am <span class="highlight-gold">Jhayaganeish A/L Yogamanalan</span>, an undergraduate Bachelor of Computer Science student at the Faculty of Informatics and Computing (FIK), <span class="highlight-moss">Universiti Sultan Zainal Abidin (UniSZA)</span>, Malaysia. My core academic foundation covers <em>Computer Network Security (CSA30203)</em>, <em>Cybersecurity</em>, <em>Distributed Systems</em>, <em>Operating Systems</em>, <em>Database Systems</em>, <em>Mobile Application Development</em>, and <em>Algorithm Design and Analysis</em>.
+          </p>
+
+          <h3>2. Computing Areas That Interest Me</h3>
+          <ul>
+            <li><strong>Financial Technology (FinTech) &amp; Secure Web/Mobile Systems:</strong> Engineering reliable currency exchange, payment, and digital banking applications protected against API abuse and transaction tampering.</li>
+            <li><strong>Online Gaming Infrastructure &amp; Real-Time Networking:</strong> Exploring low-latency client-server protocols, anti-cheat validation, and DDoS mitigation for multiplayer environments.</li>
+            <li><strong>Internet of Things (IoT), Robotics &amp; Edge AI:</strong> Building autonomous hardware-software prototypes that integrate sensors, microcontrollers, and real-time network telemetry.</li>
+          </ul>
+
+          <h3>3. Existing Technical and Personal Skills</h3>
+          <ul>
+            <li><strong>Technical Skills:</strong> Web &amp; Mobile Development (Flutter/Dart, PHP with Laravel, Java, HTML5/CSS3/JS, XML &amp; REST APIs), Programming &amp; Embedded Systems (Python, Arduino C++), Relational Database Design (SQL/ERD), and Distributed Node Simulation.</li>
+            <li><strong>Personal &amp; Professional Skills:</strong> Analytical troubleshooting, technical documentation, cross-functional teamwork, event logistics coordination, and structured presentation delivery.</li>
+          </ul>
+
+          <h3>4. Type of Work That Interests Me</h3>
+          <p>
+            I enjoy hands-on engineering work where I can architect full-stack applications or connected hardware systems, trace how data travels across network layers, and proactively harden software against real-world security vulnerabilities.
+          </p>
+
+          <h3>5. Initial Career Aspiration</h3>
+          <p>
+            My initial career aspiration is to become an <span class="highlight-sakura">Application Security (AppSec) Engineer</span> in the <span class="highlight-gold">FinTech and digital banking sector</span>, safeguarding financial APIs, user authentication flows, and payment platforms.
+          </p>
+        </div>
+
+        <aside class="holo-identity-panel">
+          <div class="telemetry-row">
+            <span>FULL NAME</span>
+            <span>Jhayaganeish A/L Yogamanalan</span>
+          </div>
+          <div class="telemetry-row">
+            <span>UNIVERSITY</span>
+            <span>Universiti Sultan Zainal Abidin (UniSZA)</span>
+          </div>
+          <div class="telemetry-row">
+            <span>PROGRAMME</span>
+            <span>Bachelor of Computer Science</span>
+          </div>
+          <div class="telemetry-row">
+            <span>COURSE</span>
+            <span>CSA30203 Network Security</span>
+          </div>
+          <div class="telemetry-row">
+            <span>TARGET ROLE</span>
+            <span>Application Security Engineer</span>
+          </div>
+          <div class="telemetry-row" style="border-bottom:none;">
+            <span>SECTOR FOCUS</span>
+            <span style="color:var(--moss-bright);">FinTech &amp; Connected Systems</span>
+          </div>
+
+          <div class="terminal-shell">
+            <div class="terminal-header">
+              <div class="term-dots"><span></span><span></span><span></span></div>
+              <div class="term-title">jhaya@netsec-node:~</div>
+            </div>
+            <div class="terminal-body" id="terminal-output" aria-live="polite">
+              <div class="term-line term-success">JHAYA//OS Security Shell Ready.</div>
+              <div class="term-line">Scroll down &amp; up to watch the lotus blossoms bloom and close.</div>
+            </div>
+            <div class="terminal-input-row">
+              <span class="term-prompt">$</span>
+              <input type="text" id="terminal-input" placeholder="help, career, security, fintech, gaming, clear..." autocomplete="off" aria-label="Terminal Command Input" />
+            </div>
+          </div>
+          <div class="quick-cmds">
+            <button class="quick-cmd-btn" data-cmd="help">help</button>
+            <button class="quick-cmd-btn" data-cmd="career">career</button>
+            <button class="quick-cmd-btn" data-cmd="security">security</button>
+            <button class="quick-cmd-btn" data-cmd="fintech">fintech</button>
+            <button class="quick-cmd-btn" data-cmd="gaming">gaming</button>
+            <button class="quick-cmd-btn" data-cmd="clear">clear</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="zen-stream-divider" aria-hidden="true">
+      <div class="divider-line"></div>
+      <div class="stepping-stones">
+        <span class="stone-pebble" style="width:12px; height:9px;"></span>
+        <span class="stone-pebble" style="width:18px; height:12px;"></span>
+        <span class="stone-pebble" style="width:12px; height:9px;"></span>
+      </div>
+      <div class="divider-line"></div>
+    </div>
+
+    <section id="sec-b" class="reveal-section">
+      <div class="section-header-row">
+        <svg class="zen-emblem-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+          <circle cx="30" cy="30" r="24" stroke="#f5c84c" stroke-width="2" stroke-dasharray="105 20" />
+          <path d="M18 38 L30 20 L42 38 Z" stroke="#88b84b" stroke-width="2" />
+        </svg>
+        <div>
+          <span class="section-kicker">SECTION B // PATHWAY ANALYSIS</span>
+          <h2 class="section-heading">b) Career Exploration (Three Security-Related Pathways)</h2>
+        </div>
+      </div>
+
+      <p style="color:var(--sand-cream); margin-bottom:1.25rem;">
+        Comparative investigation of three computing career pathways that integrate network and application security across financial systems, online gaming, and IoT hardware:
+      </p>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:17%;">Criterion</th>
+              <th style="width:28%;">Career 1: Application Security (AppSec) Engineer (FinTech)</th>
+              <th style="width:27%;">Career 2: Game Security &amp; Anti-Cheat Engineer</th>
+              <th style="width:28%;">Career 3: IoT Security Engineer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Main Responsibilities</strong></td>
+              <td>Conduct secure code reviews, API penetration testing, threat modeling, and vulnerability remediation across digital banking web/mobile apps and payment gateways.</td>
+              <td>Protect multiplayer game servers from DDoS attacks, prevent packet spoofing and client memory tampering, secure virtual economies, and engineer anti-cheat detection.</td>
+              <td>Secure embedded device firmware, hardware interfaces, edge-to-cloud telemetry protocols (MQTT/TLS), and wireless networks against physical and remote exploits.</td>
+            </tr>
+            <tr>
+              <td><strong>Technical Skills</strong></td>
+              <td>Web/Mobile stacks (Java, PHP/Laravel, Flutter/Dart), REST/XML APIs, OWASP Top 10 &amp; MASVS, OAuth 2.0/JWT, TLS 1.3/HTTPS, Burp Suite, SAST/DAST pipelines.</td>
+              <td>C++, Python, UDP/TCP network protocol inspection, reverse engineering, memory protection, DDoS mitigation, server-side authority validation, cryptography.</td>
+              <td>Embedded C/C++, Python, RTOS/Linux, TCP/IP, Wi-Fi/BLE/MQTT protocols, X.509 device certificates, firmware extraction/auditing, hardware debugging.</td>
+            </tr>
+            <tr>
+              <td><strong>Personal / Professional Skills</strong></td>
+              <td>Clear communication with software developers, risk prioritization, regulatory compliance awareness, and structured analytical problem-solving.</td>
+              <td>Adversarial mindset, rapid incident response during live operations, attention to low-latency performance trade-offs, and cross-team collaboration.</td>
+              <td>Cross-disciplinary teamwork (hardware + software), meticulous troubleshooting under resource constraints, and clear technical documentation.</td>
+            </tr>
+            <tr>
+              <td><strong>Qualifications &amp; Certifications</strong></td>
+              <td>B.Sc. in Computer Science / Software Engineering; CompTIA Security+, Certified Secure Software Lifecycle Professional (CSSLP), Burp Suite Certified Practitioner (BSCP).</td>
+              <td>B.Sc. in Computer Science / Game Engineering; CompTIA Security+, GIAC Reverse Engineering Malware (GREM), Offensive Security Certified Professional (OSCP).</td>
+              <td>B.Sc. in Computer Science / Embedded Systems; CompTIA Security+, Certified IoT Security Practitioner (CIoTSP), GIAC Global Industrial Cyber Security Professional (GICSP).</td>
+            </tr>
+            <tr>
+              <td><strong>Possible Industries</strong></td>
+              <td>Digital banking, e-wallets, payment gateways, FinTech startups, InsurTech, enterprise e-commerce platforms.</td>
+              <td>AAA &amp; mobile game studios, esports platforms, cloud gaming providers, digital distribution storefronts.</td>
+              <td>Smart manufacturing (Industry 4.0), autonomous robotics, smart buildings, medical devices, connected automotive.</td>
+            </tr>
+            <tr>
+              <td><strong>Career Progression</strong></td>
+              <td>Software Developer &rarr; Junior AppSec Engineer &rarr; Senior AppSec Engineer &rarr; Product Security Architect / CISO track.</td>
+              <td>Game Network Programmer &rarr; Anti-Cheat / Game Security Engineer &rarr; Lead Game Security Architect &rarr; Director of Trust &amp; Safety.</td>
+              <td>Embedded / IoT Developer &rarr; IoT Security Engineer &rarr; Senior CPS / IoT Security Architect &rarr; Principal Hardware Security Lead.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="zen-stream-divider" aria-hidden="true">
+      <div class="divider-line"></div>
+      <div class="stepping-stones">
+        <span class="stone-pebble" style="width:12px; height:9px;"></span>
+        <span class="stone-pebble" style="width:18px; height:12px;"></span>
+        <span class="stone-pebble" style="width:12px; height:9px;"></span>
+      </div>
+      <div class="divider-line"></div>
+    </div>
+
+    <section id="sec-c" class="reveal-section">
+      <div class="section-header-row">
+        <svg class="zen-emblem-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+          <circle cx="30" cy="30" r="24" stroke="#5ec2b7" stroke-width="2" stroke-dasharray="105 20" />
+          <circle cx="30" cy="30" r="10" stroke="#f2a8c2" stroke-width="2" />
+        </svg>
+        <div>
+          <span class="section-kicker">SECTION C // ROLE DEEP DIVE</span>
+          <h2 class="section-heading">c) My Selected Career and Its Relevance to Network Security</h2>
+        </div>
+      </div>
+
+      <div class="cyber-panel">
+        <p><span class="highlight-gold">Selected Career Pathway:</span> <strong>Application Security (AppSec) Engineer — FinTech &amp; Financial Systems</strong></p>
+
+        <h3>1. Why I Selected This Career &amp; How It Relates to My Interests</h3>
+        <p>
+          I selected <strong>Application Security Engineering</strong> because it combines my passion for building functional web and mobile software with the high-impact responsibility of defending financial platforms. Money-based applications—such as digital banks, e-wallets, and cross-border currency exchange platforms—handle sensitive financial transactions over public networks, making robust security engineering essential to maintaining user trust.
+        </p>
+
+        <h3>2. Connection to My Existing Academic Background</h3>
+        <p>
+          My Computer Science coursework and practical projects at UniSZA directly support this career path. Developing a <strong>Currency Exchange Web Application</strong> that consumes live XML exchange-rate data gave me hands-on experience implementing input sanitization and network error handling for financial data feeds. Additionally, building mobile applications in <strong>Flutter</strong> (<em>Jhaya Travel Agency</em>, <em>LABTEST</em>), designing relational schemas (<em>Seri Mawar Wedding Hall ERD</em>), and simulating replication and node failure recovery in my <strong>Java Distributed Library Management System</strong> provided practical insight into how client-server architectures communicate and where network vulnerabilities emerge.
+        </p>
+
+        <h3>3. Where Network Security Is Relevant &amp; Key Security Responsibilities</h3>
+        <ul>
+          <li><strong>Secure Network Communication (TLS / HTTPS &amp; Certificate Pinning):</strong> Configuring TLS 1.3 encryption and mobile certificate pinning so attackers on untrusted public Wi-Fi networks cannot perform Man-in-the-Middle (MitM) interception or session hijacking.</li>
+          <li><strong>API Security &amp; Integrity Verification:</strong> Protecting REST and XML financial APIs against replay attacks, injection payloads, and parameter tampering using HMAC request signing, strict schema validation, and API gateway rate limiting.</li>
+          <li><strong>Authentication &amp; Access Control:</strong> Implementing multi-factor authentication (MFA), short-lived OAuth 2.0 / OpenID Connect tokens, and role-based access control to block credential stuffing and unauthorized account access.</li>
+          <li><strong>Application Vulnerability Auditing:</strong> Reviewing source code and network traffic against the <em>OWASP Top 10</em> and <em>OWASP Mobile Application Security Verification Standard (MASVS)</em> to reduce risks of SQL injection, Cross-Site Scripting (XSS), and Broken Object Level Authorization (BOLA).</li>
+          <li><strong>Data Protection &amp; Regulatory Compliance:</strong> Ensuring personally identifiable information (PII) and payment data are encrypted in transit and at rest in alignment with Bank Negara Malaysia's Risk Management in Technology (RMiT) and PCI-DSS standards.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="zen-stream-divider" aria-hidden="true">
+      <div class="divider-line"></div>
+      <div class="stepping-stones">
+        <span class="stone-pebble" style="width:12px; height:9px;"></span>
+        <span class="stone-pebble" style="width:18px; height:12px;"></span>
+        <span class="stone-pebble" style="width:12px; height:9px;"></span>
+      </div>
+      <div class="divider-line"></div>
+    </div>
+
+    <section id="sec-d" class="reveal-section">
+      <div class="section-header-row">
+        <svg class="zen-emblem-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+          <circle cx="30" cy="30" r="24" stroke="#f2a8c2" stroke-width="2" stroke-dasharray="105 20" />
+          <path d="M20 40 L30 18 L40 40" stroke="#88b84b" stroke-width="2" />
+        </svg>
+        <div>
+          <span class="section-kicker">SECTION D // FUTURE HORIZON</span>
+          <h2 class="section-heading">d) Future Prospects and Emerging Developments</h2>
+        </div>
+      </div>
+
+      <div class="dual-grid">
+        <div class="cyber-panel">
+          <h3>1. AI-Driven Cyber Threats &amp; Automated AppSec</h3>
+          <p>
+            <strong>(a) How It Changes the Selected Career:</strong> Threat actors increasingly leverage generative AI and automated botnets to discover zero-day API flaws, bypass traditional CAPTCHAs, and execute adaptive credential-stuffing attacks against financial apps. Consequently, AppSec Engineers are transitioning from manual, periodic security audits toward orchestrating automated, AI-assisted Static and Dynamic Application Security Testing (SAST/DAST) inside continuous deployment pipelines.
+          </p>
+          <p><strong>(b) New Security Knowledge &amp; Skills Required:</strong></p>
+          <ul>
+            <li>Integrating automated SAST/DAST scanners into CI/CD pipelines (DevSecOps) and filtering false positives efficiently.</li>
+            <li>Defending AI-powered FinTech services (chatbots, credit/fraud scoring models) against prompt injection and adversarial input manipulation.</li>
+            <li>Implementing behavioral bot detection and adaptive API throttling to stop automated network-level abuse.</li>
+          </ul>
+        </div>
+
+        <div class="cyber-panel">
+          <h3>2. Zero Trust Architecture (ZTA) &amp; Post-Quantum Cryptography</h3>
+          <p>
+            <strong>(a) How It Changes the Selected Career:</strong> Modern cloud-native financial platforms have outgrown traditional firewall-perimeter defenses. Under <em>Zero Trust</em>, every microservice and API call must be continuously authenticated and encrypted regardless of network origin. Simultaneously, banks and payment networks are preparing for <em>Post-Quantum Cryptography (PQC)</em> to prevent "harvest now, decrypt later" attacks against long-lived financial records.
+          </p>
+          <p><strong>(b) New Security Knowledge &amp; Skills Required:</strong></p>
+          <ul>
+            <li>Configuring mutual TLS (mTLS), workload identity verification, and fine-grained Identity and Access Management (IAM) across cloud microservices.</li>
+            <li>Designing cryptographically agile applications capable of migrating smoothly to NIST-standardized post-quantum encryption algorithms (such as ML-KEM) without breaking core services.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="zen-stream-divider" aria-hidden="true">
+      <div class="divider-line"></div>
+      <div class="stepping-stones">
+        <span class="stone-pebble" style="width:12px; height:9px;"></span>
+        <span class="stone-pebble" style="width:18px; height:12px;"></span>
+        <span class="stone-pebble" style="width:12px; height:9px;"></span>
+      </div>
+      <div class="divider-line"></div>
+    </div>
+
+    <section id="sec-e" class="reveal-section">
+      <div class="section-header-row">
+        <svg class="zen-emblem-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+          <circle cx="30" cy="30" r="24" stroke="#88b84b" stroke-width="2" stroke-dasharray="105 20" />
+          <rect x="20" y="20" width="20" height="20" stroke="#f5c84c" stroke-width="1.8" />
+        </svg>
+        <div>
+          <span class="section-kicker">SECTION E // READINESS AUDIT</span>
+          <h2 class="section-heading">e) My Transferable Skills and Competency Gaps</h2>
+        </div>
+      </div>
+
+      <p style="color:var(--sand-cream); margin-bottom:1.25rem;">
+        Self-evaluation comparing my current technical and professional capabilities against the industry requirements of a FinTech Application Security Engineer:
+      </p>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Career Requirement</th>
+              <th>My Current Capability</th>
+              <th>Evidence</th>
+              <th>Gap</th>
+              <th>Improvement Needed</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Software &amp; API Development</strong></td>
+              <td>Intermediate</td>
+              <td>Currency Exchange Web App (live XML API validation), <em>Jhaya Travel Agency</em> &amp; <em>LABTEST</em> (Flutter), PHP/Laravel &amp; Java coursework</td>
+              <td><span class="badge gap-min">Minor</span></td>
+              <td>Implementing OAuth 2.0 / JWT authentication, HMAC request signing, and OWASP MASVS mobile hardening</td>
+            </tr>
+            <tr>
+              <td><strong>Programming &amp; Scripting</strong></td>
+              <td>Intermediate</td>
+              <td>Java, Python, PHP, Dart, and Arduino C++ coursework &amp; <em>FireSentrix</em> autonomous robotics prototype</td>
+              <td><span class="badge gap-min">Minor</span></td>
+              <td>Writing Python security automation scripts for API fuzzing and HTTP log analysis</td>
+            </tr>
+            <tr>
+              <td><strong>Database &amp; Data Protection</strong></td>
+              <td>Intermediate</td>
+              <td><em>Seri Mawar Wedding Hall</em> ERD &amp; relational database design; SQL coursework</td>
+              <td><span class="badge gap-mod">Moderate</span></td>
+              <td>Database encryption at rest, parameterized query auditing against SQL injection, and secrets management</td>
+            </tr>
+            <tr>
+              <td><strong>Networking &amp; Distributed Systems</strong></td>
+              <td>Foundational&ndash;Intermediate</td>
+              <td>Java Distributed Library Management System (3-node replication, consistency, fault recovery) &amp; CSA30203 coursework</td>
+              <td><span class="badge gap-mod">Moderate</span></td>
+              <td>Hands-on TLS packet analysis in Wireshark, mutual TLS (mTLS), and API gateway firewall rules</td>
+            </tr>
+            <tr>
+              <td><strong>Web/API Penetration Testing &amp; SAST/DAST</strong></td>
+              <td>Beginner</td>
+              <td>Incident analysis of phishing and ransomware defense controls (MFA, EDR, SIEM)</td>
+              <td><span class="badge gap-maj">Major</span></td>
+              <td>Practical proficiency with Burp Suite, OWASP ZAP, and automated CI/CD vulnerability scanners</td>
+            </tr>
+            <tr>
+              <td><strong>Problem Solving, Teamwork &amp; Communication</strong></td>
+              <td>Strong</td>
+              <td>Multi-member web service presentation, <em>NexG GodamLah 2.0</em> Smart ID hackathon, technical reports &amp; literature reviews</td>
+              <td><span class="badge gap-min">Minimal</span></td>
+              <td>Authoring formal STRIDE threat models and developer-ready vulnerability remediation reports</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="zen-stream-divider" aria-hidden="true">
+      <div class="divider-line"></div>
+      <div class="stepping-stones">
+        <span class="stone-pebble" style="width:12px; height:9px;"></span>
+        <span class="stone-pebble" style="width:18px; height:12px;"></span>
+        <span class="stone-pebble" style="width:12px; height:9px;"></span>
+      </div>
+      <div class="divider-line"></div>
+    </div>
+
+    <section id="sec-f" class="reveal-section">
+      <div class="section-header-row">
+        <svg class="zen-emblem-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+          <circle cx="30" cy="30" r="24" stroke="#9e4a2b" stroke-width="2.2" />
+          <circle cx="30" cy="30" r="12" stroke="#88b84b" stroke-width="2" />
+        </svg>
+        <div>
+          <span class="section-kicker">SECTION F // ACTION ROADMAP</span>
+          <h2 class="section-heading">f) My Personal Career Development Plan</h2>
+        </div>
+      </div>
+
+      <p style="color:var(--sand-cream); margin-bottom:1.25rem;">
+        A structured 12-month action plan designed to close my identified competency gaps and prepare for entry-level Application Security roles:
+      </p>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:22%;">Goal</th>
+              <th style="width:36%;">Action</th>
+              <th style="width:26%;">Expected Evidence</th>
+              <th style="width:16%;">Timeline</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Master Web &amp; API Security Fundamentals</strong></td>
+              <td>Complete PortSwigger Web Security Academy learning paths (SQLi, XSS, Authentication, API Testing) and OWASP Top 10 labs.</td>
+              <td>PortSwigger profile progress screenshots &amp; lab write-up notes</td>
+              <td>Months 1&ndash;3</td>
+            </tr>
+            <tr>
+              <td><strong>2. Harden Existing Software Portfolio</strong></td>
+              <td>Conduct a formal STRIDE threat model and implement HTTPS/TLS enforcement, rate limiting, and JWT authentication on my Currency Exchange and Flutter apps.</td>
+              <td>Updated GitHub repository commits, architecture diagram, and security audit write-up</td>
+              <td>Months 2&ndash;4</td>
+            </tr>
+            <tr>
+              <td><strong>3. Build Practical AppSec &amp; Network Tooling Skills</strong></td>
+              <td>Practice TLS packet inspection in Wireshark and complete TryHackMe <em>Web Application Pentesting</em> and <em>DevSecOps</em> rooms.</td>
+              <td>TryHackMe public profile badges &amp; Wireshark packet analysis screenshots</td>
+              <td>Months 3&ndash;6</td>
+            </tr>
+            <tr>
+              <td><strong>4. Earn Industry Security Certification</strong></td>
+              <td>Prepare for and pass the <strong>CompTIA Security+ (SY0-701)</strong> certification exam to validate core network and application security competency.</td>
+              <td>Official CompTIA digital certificate &amp; Credly verification badge</td>
+              <td>Months 6&ndash;9</td>
+            </tr>
+            <tr>
+              <td><strong>5. Gain FinTech / AppSec Industry Experience</strong></td>
+              <td>Apply for Application Security or Secure Software Engineering internships/graduate roles at Malaysian banks and FinTech organizations.</td>
+              <td>Tailored technical CV, LinkedIn portfolio, and internship completion logbook</td>
+              <td>Months 6&ndash;12</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="zen-stream-divider" aria-hidden="true">
+      <div class="divider-line"></div>
+      <div class="stepping-stones">
+        <span class="stone-pebble" style="width:12px; height:9px;"></span>
+        <span class="stone-pebble" style="width:18px; height:12px;"></span>
+        <span class="stone-pebble" style="width:12px; height:9px;"></span>
+      </div>
+      <div class="divider-line"></div>
+    </div>
+
+    <section id="sec-g" class="reveal-section">
+      <div class="section-header-row">
+        <svg class="zen-emblem-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+          <circle cx="30" cy="30" r="24" stroke="#f5c84c" stroke-width="2" stroke-dasharray="105 20" />
+          <ellipse cx="30" cy="30" rx="14" ry="8" stroke="#5ec2b7" stroke-width="1.8" />
+        </svg>
+        <div>
+          <span class="section-kicker">SECTION G // SELF-REFLECTION</span>
+          <h2 class="section-heading">g) Personal Reflection</h2>
+        </div>
+      </div>
+
+      <div class="reflection-list">
+        <div class="reflection-item">
+          <h3>1. What I Learned About My Selected Career</h3>
+          <p>
+            Exploring Application Security Engineering showed me that security is not a gatekeeping barrier added after coding finishes—it is an engineering discipline integrated into every stage of software design. In financial systems, every API endpoint, currency feed, and user session carries direct monetary risk, requiring an engineer who understands both clean software architecture and adversarial attack paths.
+          </p>
+        </div>
+
+        <div class="reflection-item">
+          <h3>2. How My Understanding of Network Security Has Changed</h3>
+          <p>
+            Before taking CSA30203 and completing this career exploration, I associated network security primarily with perimeter hardware such as firewalls and routers. I now understand how deeply network security operates inside the application layer—from TLS 1.3 handshakes and certificate validation to JWT session tokens, API gateway throttling, and Zero Trust micro-segmentation.
+          </p>
+        </div>
+
+        <div class="reflection-item">
+          <h3>3. Which of My Existing Skills Could Help Me Enter This Career</h3>
+          <p>
+            My strongest advantage is my hands-on software and systems development background. Having built Flutter mobile apps, a live XML Currency Exchange web application, a Java distributed node simulation, and the <em>FireSentrix</em> embedded IoT project, I already understand how developers build systems and where network requests break—allowing me to identify flaws and propose practical code-level fixes.
+          </p>
+        </div>
+
+        <div class="reflection-item">
+          <h3>4. My Most Important Competency Gap</h3>
+          <p>
+            My most significant competency gap is hands-on offensive and defensive AppSec tooling—specifically intercepting and manipulating HTTP/API traffic with <strong>Burp Suite</strong>, analyzing encrypted handshakes in <strong>Wireshark</strong>, and configuring automated SAST/DAST vulnerability checks inside CI/CD pipelines.
+          </p>
+        </div>
+
+        <div class="reflection-item">
+          <h3>5. The First Action I Am Personally Committed to Taking</h3>
+          <p>
+            Within the next two weeks, I am personally committed to registering for PortSwigger Web Security Academy, completing the <em>Authentication</em> and <em>API Testing</em> lab modules, and publishing a documented <strong>STRIDE Threat Model &amp; Security Hardening Report</strong> for my Currency Exchange web application on GitHub.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="zen-stream-divider" aria-hidden="true">
+      <div class="divider-line"></div>
+      <div class="stepping-stones">
+        <span class="stone-pebble" style="width:12px; height:9px;"></span>
+        <span class="stone-pebble" style="width:18px; height:12px;"></span>
+        <span class="stone-pebble" style="width:12px; height:9px;"></span>
+      </div>
+      <div class="divider-line"></div>
+    </div>
+
+    <section id="sec-h" class="reveal-section">
+      <div class="section-header-row">
+        <svg class="zen-emblem-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+          <circle cx="30" cy="30" r="24" stroke="#88b84b" stroke-width="2" />
+          <circle cx="30" cy="30" r="8" fill="#f5c84c" />
+        </svg>
+        <div>
+          <span class="section-kicker">SECTION H // VERIFICATION &amp; CITATIONS</span>
+          <h2 class="section-heading">h) Supporting Evidence and References</h2>
+        </div>
+      </div>
+
+      <p style="color:var(--sand-cream); margin-bottom:1rem;">
+        Documented evidence of my personal projects, hackathon certifications, industry job market research, professional profile, and cited references:
+      </p>
+
+      <h3 class="sub-heading-h">1. Relevant Personal Projects</h3>
+      <div class="evidence-grid">
+        <div class="evidence-card">
+          <img src="assets/project-currency.png" alt="Currency Exchange XML Web Application" onerror="this.style.display='none'">
+          <span class="evidence-tag">WEB SERVICE &amp; API VALIDATION</span>
+          <h4>Currency Exchange Web Application</h4>
+          <p>Built a web service converting US Dollars using live XML exchange-rate data with strict input validation and network error handling—demonstrating secure external API consumption.</p>
+        </div>
+
+        <div class="evidence-card">
+          <img src="assets/project-distributed.png" alt="Java Distributed Library Management System" onerror="this.style.display='none'">
+          <span class="evidence-tag">DISTRIBUTED SYSTEMS</span>
+          <h4>Java Distributed Library Management System</h4>
+          <p>Engineered a 3-node distributed simulation evaluating naming lookup services, sequential vs. eventual consistency, and automated node failure recovery.</p>
+        </div>
+
+        <div class="evidence-card">
+          <img src="assets/project-firesentrix.png" alt="FireSentrix Autonomous IoT Robotics Project" onerror="this.style.display='none'">
+          <span class="evidence-tag">IOT &amp; EMBEDDED HARDWARE</span>
+          <h4>FireSentrix Autonomous Robotics Prototype</h4>
+          <p>Designed a mobile 2WD fire-localization and suppression system integrating IR flame sensors, OLED telemetry display, and servo-actuated response mechanisms.</p>
+        </div>
+      </div>
+
+      <h3 class="sub-heading-h">2. Certifications &amp; Technical Competitions</h3>
+      <div class="evidence-grid">
+        <div class="evidence-card">
+          <img src="assets/cert-godamlah.png" alt="NexG GodamLah 2.0 Smart ID Hackathon" onerror="this.style.display='none'">
+          <span class="evidence-tag">NATIONAL HACKATHON</span>
+          <h4>NexG GodamLah 2.0 &mdash; Smart ID Hackathon</h4>
+          <p>Participated in designing digital identity and smart verification workflows, applying authentication and identity protection concepts.</p>
+        </div>
+
+        <div class="evidence-card">
+          <img src="assets/cert-novitech.png" alt="NoviTech R&D AI & Data Analytics Masterclasses" onerror="this.style.display='none'">
+          <span class="evidence-tag">TECHNICAL TRAINING</span>
+          <h4>NoviTech R&amp;D &mdash; AI &amp; Data Analytics</h4>
+          <p>Completed structured training challenges in Artificial Intelligence and Data Analytics, supporting anomaly detection and security analytics foundations.</p>
+        </div>
+      </div>
+
+      <h3 class="sub-heading-h">3. Industry Job Advertisements (Career Market Evidence)</h3>
+      <div class="evidence-grid">
+        <div class="evidence-card">
+          <img src="assets/job-appsec.png" alt="Application Security Engineer Job Posting" onerror="this.style.display='none'">
+          <span class="evidence-tag">JOB AD 01 // FINTECH</span>
+          <h4>Application Security Engineer (Malaysia)</h4>
+          <p>Sourced from JobStreet / LinkedIn Malaysia &mdash; verifies industry demand for OWASP Top 10 auditing, REST API security, SAST/DAST tools, and secure SDLC knowledge.</p>
+        </div>
+
+        <div class="evidence-card">
+          <img src="assets/job-gamesec.png" alt="Game Security Engineer Job Posting" onerror="this.style.display='none'">
+          <span class="evidence-tag">JOB AD 02 // GAMING</span>
+          <h4>Game Security &amp; Anti-Cheat Engineer</h4>
+          <p>Sourced from LinkedIn &mdash; verifies requirements in C++, network packet validation, DDoS mitigation, and reverse-engineering defense.</p>
+        </div>
+
+        <div class="evidence-card">
+          <img src="assets/job-iotsec.png" alt="IoT Security Engineer Job Posting" onerror="this.style.display='none'">
+          <span class="evidence-tag">JOB AD 03 // EMBEDDED &amp; IOT</span>
+          <h4>IoT / Embedded Security Engineer</h4>
+          <p>Sourced from LinkedIn &mdash; verifies requirements in firmware auditing, MQTT/TLS encryption, and hardware device authentication.</p>
+        </div>
+      </div>
+
+      <h3 class="sub-heading-h">4. Curriculum Vitae &amp; Professional Profiles</h3>
+      <div class="cyber-panel" style="margin-bottom:1.5rem;">
+        <p>Access my updated Curriculum Vitae and source code repositories below:</p>
+        <div style="display:flex; flex-wrap:wrap; gap:0.85rem; margin-top:0.8rem;">
+          <a href="assets/Jhayaganeish_CV.pdf" target="_blank" rel="noopener noreferrer" class="btn-cyber magnetic">DOWNLOAD CV (PDF) &darr;</a>
+          <a href="https://github.com/jhayaganeishyogamanalan" target="_blank" rel="noopener noreferrer" class="btn-cyber btn-cyber-outline magnetic">GITHUB PROFILE &nearr;</a>
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="btn-cyber btn-cyber-outline magnetic">LINKEDIN PROFILE &nearr;</a>
+        </div>
+      </div>
+
+      <h3 class="sub-heading-h">5. References</h3>
+      <div class="cyber-panel">
+        <ul>
+          <li>Bank Negara Malaysia (BNM). (2020). <em>Risk Management in Technology (RMiT) Policy Document</em>. Kuala Lumpur: Bank Negara Malaysia.</li>
+          <li>CompTIA. (2024). <em>CompTIA Security+ (SY0-701) Certification Exam Objectives</em>. Downers Grove, IL: CompTIA, Inc.</li>
+          <li>National Institute of Standards and Technology (NIST). (2020). <em>Zero Trust Architecture (NIST Special Publication 800-207)</em>. U.S. Department of Commerce.</li>
+          <li>OWASP Foundation. (2023). <em>OWASP API Security Top 10 &amp; Mobile Application Security Verification Standard (MASVS)</em>. Retrieved from https://owasp.org</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>JHAYAGANEISH A/L YOGAMANALAN &bull; BACHELOR OF COMPUTER SCIENCE, UNIVERSITI SULTAN ZAINAL ABIDIN (UNISZA)</p>
+    <p style="margin-top:0.35rem; opacity:0.8;">CSA30203 SPECIAL TOPICS IN COMPUTER NETWORK SECURITY &bull; INDIVIDUAL E-PORTFOLIO</p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (window.Lenis && !prefersReducedMotion) {
+        const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+        function raf(time) {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+      }
+
+      const clockEl = document.getElementById('my-clock');
+      function updateMalaysiaClock() {
+        try {
+          const now = new Date();
+          const formatted = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Kuala_Lumpur',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false
+          }).format(now);
+          clockEl.textContent = `MYT ${formatted}`;
+        } catch (e) {
+          clockEl.textContent = 'MYT UTC+8';
+        }
+      }
+      updateMalaysiaClock();
+      setInterval(updateMalaysiaClock, 1000);
+
+      const dot = document.getElementById('cursor-dot');
+      const ring = document.getElementById('cursor-ring');
+      let mouseX = window.innerWidth / 2;
+      let mouseY = window.innerHeight / 2;
+      let ringX = mouseX;
+      let ringY = mouseY;
+
+      window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        dot.style.left = mouseX + 'px';
+        dot.style.top = mouseY + 'px';
+      });
+
+      window.addEventListener('click', (e) => {
+        if (prefersReducedMotion) return;
+        const ripple = document.createElement('div');
+        ripple.className = 'zen-ripple';
+        ripple.style.left = e.clientX + 'px';
+        ripple.style.top = e.clientY + 'px';
+        document.body.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 1300);
+      });
+
+      function animateCursor() {
+        ringX += (mouseX - ringX) * 0.16;
+        ringY += (mouseY - ringY) * 0.16;
+        ring.style.left = ringX + 'px';
+        ring.style.top = ringY + 'px';
+        requestAnimationFrame(animateCursor);
+      }
+      if (!prefersReducedMotion) animateCursor();
+
+      document.querySelectorAll('a, button, input, .evidence-card, .reflection-item').forEach((el) => {
+        el.addEventListener('mouseenter', () => ring.classList.add('hovered'));
+        el.addEventListener('mouseleave', () => ring.classList.remove('hovered'));
+      });
+
+      document.querySelectorAll('.magnetic').forEach((btn) => {
+        btn.addEventListener('mousemove', (e) => {
+          if (prefersReducedMotion) return;
+          const rect = btn.getBoundingClientRect();
+          const x = (e.clientX - rect.left - rect.width / 2) * 0.2;
+          const y = (e.clientY - rect.top - rect.height / 2) * 0.2;
+          btn.style.transform = `translate(${x}px, ${y}px)`;
+        });
+        btn.addEventListener('mouseleave', () => {
+          btn.style.transform = 'translate(0px, 0px)';
+        });
+      });
+
+      const leavesCanvas = document.getElementById('leaves-canvas');
+      if (leavesCanvas) {
+        const zCtx = leavesCanvas.getContext('2d');
+        let w = (leavesCanvas.width = window.innerWidth);
+        let h = (leavesCanvas.height = window.innerHeight);
+
+        window.addEventListener('resize', () => {
+          w = leavesCanvas.width = window.innerWidth;
+          h = leavesCanvas.height = window.innerHeight;
+        });
+
+        const leaves = Array.from({ length: 48 }, (_, idx) => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          size: 5 + Math.random() * 5.5,
+          speedY: 0.45 + Math.random() * 0.7,
+          speedX: -0.25 + Math.random() * 0.5,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.025,
+          isSakura: idx % 2 === 0
+        }));
+
+        function drawLeaves() {
+          zCtx.clearRect(0, 0, w, h);
+
+          zCtx.lineWidth = 1;
+          for (let r = 45; r <= 240; r += 26) {
+            zCtx.strokeStyle = `rgba(232, 224, 207, ${0.13 - r * 0.0004})`;
+            zCtx.beginPath();
+            zCtx.arc(w * 0.1, h * 0.88, r, 0, Math.PI * 2);
+            zCtx.stroke();
+
+            zCtx.strokeStyle = `rgba(136, 184, 75, ${0.11 - r * 0.00035})`;
+            zCtx.beginPath();
+            zCtx.arc(w * 0.9, h * 0.16, r * 0.85, 0, Math.PI * 2);
+            zCtx.stroke();
+          }
+
+          leaves.forEach((p) => {
+            if (!prefersReducedMotion) {
+              p.y += p.speedY;
+              p.x += p.speedX + Math.sin(p.angle) * 0.32;
+              p.angle += p.spin;
+
+              const dx = p.x - mouseX;
+              const dy = p.y - mouseY;
+              const dist = Math.hypot(dx, dy);
+              if (dist < 110 && dist > 0) {
+                p.x += (dx / dist) * 1.3;
+                p.y += (dy / dist) * 1.3;
+              }
+
+              if (p.y > h + 20) { p.y = -20; p.x = Math.random() * w; }
+              if (p.x > w + 20) p.x = -20;
+              if (p.x < -20) p.x = w + 20;
+            }
+
+            zCtx.save();
+            zCtx.translate(p.x, p.y);
+            zCtx.rotate(p.angle);
+            zCtx.fillStyle = p.isSakura ? 'rgba(242, 168, 194, 0.72)' : 'rgba(136, 184, 75, 0.68)';
+            zCtx.beginPath();
+            zCtx.moveTo(0, -p.size);
+            zCtx.bezierCurveTo(p.size, -p.size, p.size, p.size * 0.6, 0, p.size);
+            zCtx.bezierCurveTo(-p.size, p.size * 0.6, -p.size, -p.size, 0, -p.size);
+            zCtx.fill();
+            zCtx.restore();
+          });
+
+          requestAnimationFrame(drawLeaves);
+        }
+        drawLeaves();
+      }
+
+      const lotusCanvas = document.getElementById('lotus-canvas');
+      if (lotusCanvas) {
+        const lCtx = lotusCanvas.getContext('2d');
+        let lw = (lotusCanvas.width = window.innerWidth);
+        let lh = (lotusCanvas.height = window.innerHeight);
+
+        window.addEventListener('resize', () => {
+          lw = lotusCanvas.width = window.innerWidth;
+          lh = lotusCanvas.height = window.innerHeight;
+        });
+
+        const lotuses = [
+          { rx: 0.05, ry: 0.25, size: 58, start: 0.00, peak: 0.15, end: 0.34, outer: '#f2a8c2', inner: '#ffd6e5', core: '#f5c84c', currentBloom: 0.45 },
+          { rx: 0.95, ry: 0.32, size: 62, start: 0.12, peak: 0.28, end: 0.48, outer: '#88b84b', inner: '#bfe38d', core: '#f5c84c', currentBloom: 0.0 },
+          { rx: 0.05, ry: 0.58, size: 60, start: 0.26, peak: 0.44, end: 0.64, outer: '#f5c84c', inner: '#fce69c', core: '#88b84b', currentBloom: 0.0 },
+          { rx: 0.95, ry: 0.66, size: 64, start: 0.42, peak: 0.58, end: 0.78, outer: '#5ec2b7', inner: '#a3e4dc', core: '#f5c84c', currentBloom: 0.0 },
+          { rx: 0.05, ry: 0.85, size: 58, start: 0.56, peak: 0.74, end: 0.92, outer: '#f2a8c2', inner: '#ffd6e5', core: '#f5c84c', currentBloom: 0.0 },
+          { rx: 0.95, ry: 0.88, size: 62, start: 0.70, peak: 0.88, end: 1.06, outer: '#88b84b', inner: '#bfe38d', core: '#f5c84c', currentBloom: 0.0 }
+        ];
+
+        function computeTargetBloom(progress, flower) {
+          if (prefersReducedMotion) return 0.85;
+          if (progress <= flower.start || progress >= flower.end) return 0.08;
+          if (progress <= flower.peak) {
+            const t = (progress - flower.start) / (flower.peak - flower.start);
+            return 0.08 + 0.92 * (t * t * (3 - 2 * t));
+          } else {
+            const t = (progress - flower.peak) / (flower.end - flower.peak);
+            return 1.0 - 0.92 * (t * t * (3 - 2 * t));
+          }
+        }
+
+        function drawLotusFlower(ctx, x, y, maxRadius, bloom, outerCol, innerCol, coreCol) {
+          ctx.save();
+          ctx.translate(x, y);
+
+          const haloR = maxRadius * (0.7 + bloom * 0.85);
+          const halo = ctx.createRadialGradient(0, 0, 2, 0, 0, haloR);
+          halo.addColorStop(0, outerCol + '38');
+          halo.addColorStop(1, 'rgba(8, 23, 24, 0)');
+          ctx.fillStyle = halo;
+          ctx.beginPath();
+          ctx.arc(0, 0, haloR, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.rotate(bloom * 0.45);
+
+          const outerCount = 8;
+          const outerLen = maxRadius * (0.42 + bloom * 0.58);
+          const outerSpread = maxRadius * (0.13 + bloom * 0.3);
+
+          for (let i = 0; i < outerCount; i++) {
+            ctx.save();
+            ctx.rotate((i * Math.PI * 2) / outerCount);
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.bezierCurveTo(-outerSpread, -outerLen * 0.45, -outerSpread * 0.7, -outerLen * 0.9, 0, -outerLen);
+            ctx.bezierCurveTo(outerSpread * 0.7, -outerLen * 0.9, outerSpread, -outerLen * 0.45, 0, 0);
+            ctx.fillStyle = outerCol + (bloom > 0.25 ? '77' : '55');
+            ctx.strokeStyle = outerCol + 'dd';
+            ctx.lineWidth = 1.4;
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          const innerCount = 8;
+          const innerLen = maxRadius * (0.34 + bloom * 0.44);
+          const innerSpread = maxRadius * (0.1 + bloom * 0.23);
+
+          for (let i = 0; i < innerCount; i++) {
+            ctx.save();
+            ctx.rotate((i * Math.PI * 2) / innerCount + Math.PI / innerCount);
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.bezierCurveTo(-innerSpread, -innerLen * 0.45, -innerSpread * 0.65, -innerLen * 0.88, 0, -innerLen);
+            ctx.bezierCurveTo(innerSpread * 0.65, -innerLen * 0.88, innerSpread, -innerLen * 0.45, 0, 0);
+            ctx.fillStyle = innerCol + (bloom > 0.25 ? '99' : '66');
+            ctx.strokeStyle = innerCol + 'ee';
+            ctx.lineWidth = 1.2;
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          const coreR = maxRadius * (0.08 + bloom * 0.14);
+          ctx.fillStyle = coreCol;
+          ctx.beginPath();
+          ctx.arc(0, 0, coreR, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.restore();
+        }
+
+        function renderLotuses() {
+          lCtx.clearRect(0, 0, lw, lh);
+          const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          const scrollProgress = Math.min(1, Math.max(0, window.scrollY / docHeight));
+
+          lotuses.forEach((f) => {
+            const target = computeTargetBloom(scrollProgress, f);
+            f.currentBloom += (target - f.currentBloom) * 0.1;
+            drawLotusFlower(lCtx, f.rx * lw, f.ry * lh, f.size, f.currentBloom, f.outer, f.inner, f.core);
+          });
+
+          requestAnimationFrame(renderLotuses);
+        }
+        renderLotuses();
+      }
+
+      const techCanvas = document.getElementById('tech-core-canvas');
+      let coreMeshMat, shieldRingMat;
+
+      if (window.THREE && techCanvas) {
+        try {
+          const container = techCanvas.parentElement;
+          const scene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(50, container.clientWidth / container.clientHeight, 0.1, 100);
+          camera.position.z = 4.5;
+
+          const renderer = new THREE.WebGLRenderer({ canvas: techCanvas, alpha: true, antialias: true });
+          renderer.setSize(container.clientWidth, container.clientHeight);
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+          const coreGeo = new THREE.IcosahedronGeometry(1.22, 2);
+          coreMeshMat = new THREE.MeshBasicMaterial({ color: 0x88b84b, wireframe: true, transparent: true, opacity: 0.42 });
+          const coreMesh = new THREE.Mesh(coreGeo, coreMeshMat);
+          scene.add(coreMesh);
+
+          const vaultGeo = new THREE.OctahedronGeometry(0.65, 0);
+          const vaultMat = new THREE.MeshBasicMaterial({ color: 0xf2a8c2, wireframe: true, transparent: true, opacity: 0.55 });
+          const vaultMesh = new THREE.Mesh(vaultGeo, vaultMat);
+          coreMesh.add(vaultMesh);
+
+          const ring1Geo = new THREE.TorusGeometry(1.75, 0.018, 16, 100);
+          shieldRingMat = new THREE.MeshBasicMaterial({ color: 0xf5c84c, transparent: true, opacity: 0.65 });
+          const ring1 = new THREE.Mesh(ring1Geo, shieldRingMat);
+          ring1.rotation.x = Math.PI / 3;
+          scene.add(ring1);
+
+          const ring2Geo = new THREE.TorusGeometry(2.05, 0.014, 16, 100);
+          const ring2Mat = new THREE.MeshBasicMaterial({ color: 0x5ec2b7, transparent: true, opacity: 0.45 });
+          const ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
+          ring2.rotation.y = Math.PI / 4;
+          scene.add(ring2);
+
+          let pointerX = 0;
+          let pointerY = 0;
+          container.addEventListener('mousemove', (e) => {
+            const rect = container.getBoundingClientRect();
+            pointerX = ((e.clientX - rect.left) / rect.width - 0.5) * 1.1;
+            pointerY = ((e.clientY - rect.top) / rect.height - 0.5) * 1.1;
+          });
+
+          window.addEventListener('resize', () => {
+            if (!container.clientWidth || !container.clientHeight) return;
+            camera.aspect = container.clientWidth / container.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(container.clientWidth, container.clientHeight);
+          });
+
+          function animateTechCore() {
+            requestAnimationFrame(animateTechCore);
+            if (!prefersReducedMotion) {
+              coreMesh.rotation.y += 0.004;
+              coreMesh.rotation.x += 0.002;
+              vaultMesh.rotation.y -= 0.008;
+              ring1.rotation.z += 0.005;
+              ring2.rotation.x -= 0.0035;
+              coreMesh.rotation.y += (pointerX - coreMesh.rotation.y) * 0.03;
+              coreMesh.rotation.x += (pointerY - coreMesh.rotation.x) * 0.03;
+            }
+            renderer.render(scene, camera);
+          }
+          animateTechCore();
+        } catch (err) {
+          console.warn('WebGL fallback active:', err);
+        }
+      }
+
+      const themes = {
+        forest: { primary: '#88b84b', secondary: '#f2a8c2', tertiary: '#f5c84c', quaternary: '#5ec2b7', wood: '#9e4a2b', coreHex: 0x88b84b, ringHex: 0xf5c84c },
+        fintech: { primary: '#f5c84c', secondary: '#5ec2b7', tertiary: '#e8e0cf', quaternary: '#88b84b', wood: '#9e4a2b', coreHex: 0xf5c84c, ringHex: 0x5ec2b7 },
+        gaming: { primary: '#f2a8c2', secondary: '#5ec2b7', tertiary: '#f5c84c', quaternary: '#88b84b', wood: '#7a4988', coreHex: 0xf2a8c2, ringHex: 0x88b84b },
+        aqua: { primary: '#5ec2b7', secondary: '#88b84b', tertiary: '#f5c84c', quaternary: '#e8e0cf', wood: '#4e7c3e', coreHex: 0x5ec2b7, ringHex: 0x88b84b }
+      };
+
+      function applyTheme(key) {
+        const t = themes[key] || themes.forest;
+        const root = document.documentElement;
+        root.style.setProperty('--moss-bright', t.primary);
+        root.style.setProperty('--sakura-soft', t.secondary);
+        root.style.setProperty('--lantern-gold', t.tertiary);
+        root.style.setProperty('--mist-aqua', t.quaternary);
+        root.style.setProperty('--cedar-wood', t.wood);
+        if (coreMeshMat) coreMeshMat.color.setHex(t.coreHex);
+        if (shieldRingMat) shieldRingMat.color.setHex(t.ringHex);
+        document.querySelectorAll('.theme-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.theme === key);
+        });
+      }
+
+      document.querySelectorAll('.theme-btn').forEach((btn) => {
+        btn.addEventListener('click', () => applyTheme(btn.dataset.theme));
+      });
+
+      if (window.gsap && window.ScrollTrigger && !prefersReducedMotion) {
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.utils.toArray('.reveal-section').forEach((sec) => {
+          gsap.from(sec, {
+            opacity: 0, y: 30, duration: 0.75, ease: 'power3.out',
+            scrollTrigger: { trigger: sec, start: 'top 85%', once: true }
+          });
+        });
+      }
+
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const navLinks = document.getElementById('nav-links');
+      mobileMenuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+      navLinks.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => navLinks.classList.remove('open'));
+      });
+
+      const termOutput = document.getElementById('terminal-output');
+      const termInput = document.getElementById('terminal-input');
+
+      const commands = {
+        help: 'Commands: <span class="term-cmd">career</span>, <span class="term-cmd">security</span>, <span class="term-cmd">fintech</span>, <span class="term-cmd">gaming</span>, <span class="term-cmd">forest</span>, <span class="term-cmd">clear</span>',
+        career: 'Selected Role: Application Security (AppSec) Engineer (FinTech). Explored: FinTech AppSec, Game Security & Anti-Cheat, IoT Security.',
+        security: 'Focus: TLS 1.3, API signing (HMAC), OAuth 2.0/JWT, OWASP Top 10 & MASVS, Zero Trust Architecture, Post-Quantum Cryptography.',
+        fintech: 'Switched to FINTECH GOLD palette — warm gold and stream teal highlights.',
+        gaming: 'Switched to GAMING SAKURA palette — sakura pink and moss green accents.',
+        forest: 'Restored MOSS SANCTUARY palette — deep forest teal, moss green & falling sakura petals.'
+      };
+
+      function printToTerminal(html, isCmd = false) {
+        const div = document.createElement('div');
+        div.className = 'term-line';
+        div.innerHTML = isCmd ? `<span class="term-prompt">$</span> ${html}` : html;
+        termOutput.appendChild(div);
+        termOutput.scrollTop = termOutput.scrollHeight;
+      }
+
+      function handleCommand(raw) {
+        const cmd = raw.trim().toLowerCase();
+        if (!cmd) return;
+        printToTerminal(raw, true);
+        if (cmd === 'clear') { termOutput.innerHTML = ''; return; }
+        if (cmd === 'fintech') { applyTheme('fintech'); printToTerminal(commands.fintech); return; }
+        if (cmd === 'gaming') { applyTheme('gaming'); printToTerminal(commands.gaming); return; }
+        if (cmd === 'forest') { applyTheme('forest'); printToTerminal(commands.forest); return; }
+        if (commands[cmd]) {
+          printToTerminal(commands[cmd]);
+        } else {
+          printToTerminal(`Unknown command '${cmd}'. Type <span class="term-cmd">'help'</span>.`);
+        }
+      }
+
+      termInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          handleCommand(termInput.value);
+          termInput.value = '';
+        }
+      });
+
+      document.querySelectorAll('.quick-cmd-btn').forEach((btn) => {
+        btn.addEventListener('click', () => handleCommand(btn.dataset.cmd));
+      });
+    });
+  </script>
+</body>
+</html>
