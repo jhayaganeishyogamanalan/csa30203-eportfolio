@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Jhayaganeish A/L Yogamanalan — CSA30203 Special Topics in Computer Network Security Lantern-Cyber E-Portfolio" />
-  <title>JHAYAGANEISH // Lantern Dusk & Cyber Pagoda E-Portfolio</title>
+  <meta name="description" content="Jhayaganeish A/L Yogamanalan — CSA30203 Special Topics in Computer Network Security Luxurious Pastel Lotus E-Portfolio" />
+  <title>JHAYAGANEISH // Luxurious Pastel Lotus E-Portfolio</title>
 
   <!-- Google Fonts: Orbitron, Space Grotesk, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,28 +19,29 @@
 
   <style>
     :root {
-      /* Extracted Palette from Lantern Tree, Mirror Gallery & Neon Pagoda Photos */
-      --bg-night: #050a18;
-      --bg-dusk: #0b2244;
-      --glass-bg: rgba(8, 17, 36, 0.82);
+      /* Deep Velvet Twilight Base */
+      --bg-velvet: #090814;
+      --bg-plum: #151129;
+      --glass-bg: rgba(18, 15, 34, 0.82);
 
-      --lantern-orange: #ff6a00;
-      --lantern-amber: #ffb703;
-      --lantern-crimson: #ff2a55;
-      --lantern-pink: #ff75b5;
-      --lantern-jade: #00f59b;
-      --lantern-sky: #00d4ff;
-      --lantern-lavender: #b565ff;
+      /* Rich Luxurious Pastel Spectrum */
+      --pastel-peach: #ffb48a;
+      --pastel-gold: #f5d08a;
+      --pastel-rose: #f6a6c1;
+      --pastel-lilac: #c8a2ff;
+      --pastel-mint: #8ce8c4;
+      --pastel-sky: #96d7ff;
+      --pastel-pearl: #faf5ff;
 
-      /* Active Theme Tokens (Default: Lantern Dusk) */
-      --primary: var(--lantern-sky);
-      --secondary: var(--lantern-orange);
-      --tertiary: var(--lantern-amber);
-      --quaternary: var(--lantern-jade);
-      --accent-pink: var(--lantern-pink);
+      /* Active Theme Tokens (Default: Silk Lotus Pastel) */
+      --primary: var(--pastel-sky);
+      --secondary: var(--pastel-rose);
+      --tertiary: var(--pastel-gold);
+      --quaternary: var(--pastel-mint);
+      --accent-warm: var(--pastel-peach);
 
-      --text-main: #f8fafc;
-      --text-muted: #cbd5e1;
+      --text-main: #faf7ff;
+      --text-muted: #d6cee6;
       --font-display: 'Orbitron', sans-serif;
       --font-body: 'Space Grotesk', sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
@@ -53,7 +54,7 @@
     }
 
     html {
-      background-color: var(--bg-night);
+      background-color: var(--bg-velvet);
       color: var(--text-main);
       font-family: var(--font-body);
       overflow-x: hidden;
@@ -61,11 +62,11 @@
 
     body {
       background:
-        radial-gradient(circle at 78% 18%, rgba(255, 106, 0, 0.18) 0%, transparent 40%),
-        radial-gradient(circle at 22% 24%, rgba(0, 212, 255, 0.16) 0%, transparent 44%),
-        radial-gradient(circle at 75% 62%, rgba(255, 42, 85, 0.14) 0%, transparent 45%),
-        radial-gradient(circle at 24% 85%, rgba(0, 245, 155, 0.13) 0%, transparent 45%),
-        linear-gradient(180deg, #0b2447 0%, #071329 48%, #040812 100%);
+        radial-gradient(circle at 80% 16%, rgba(255, 180, 138, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 20% 24%, rgba(150, 215, 255, 0.15) 0%, transparent 44%),
+        radial-gradient(circle at 76% 62%, rgba(246, 166, 193, 0.15) 0%, transparent 46%),
+        radial-gradient(circle at 24% 85%, rgba(140, 232, 196, 0.14) 0%, transparent 45%),
+        linear-gradient(180deg, #131026 0%, #0d0b1c 48%, #070610 100%);
       min-height: 100vh;
       overflow-x: hidden;
       cursor: none;
@@ -86,11 +87,18 @@
       .lantern-sway, .lantern-sway-slow { animation: none !important; }
     }
 
-    /* Live Floating Lanterns & Mirror Reflection Canvas */
+    /* Live Floating Silk Lanterns & Scroll-Blooming Lotus Canvas */
     #lantern-canvas {
       position: fixed;
       inset: 0;
       z-index: 1;
+      pointer-events: none;
+    }
+
+    #lotus-scroll-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
       pointer-events: none;
     }
 
@@ -101,7 +109,7 @@
       pointer-events: none;
     }
 
-    /* Subtle Neon Architectural Frame Bars (Left & Right) */
+    /* Luxurious Pastel Silk Pillars Framing Left & Right Viewport Edges */
     .neon-pillar-left, .neon-pillar-right {
       position: fixed;
       top: 0;
@@ -109,29 +117,29 @@
       width: 4px;
       pointer-events: none;
       z-index: 4;
-      opacity: 0.65;
+      opacity: 0.72;
     }
     .neon-pillar-left {
       left: 0;
-      background: linear-gradient(180deg, var(--lantern-sky), var(--lantern-lavender), var(--lantern-crimson), var(--lantern-orange));
-      box-shadow: 0 0 18px var(--lantern-sky);
+      background: linear-gradient(180deg, var(--pastel-sky), var(--pastel-lilac), var(--pastel-rose), var(--pastel-peach));
+      box-shadow: 0 0 18px rgba(150, 215, 255, 0.45);
     }
     .neon-pillar-right {
       right: 0;
-      background: linear-gradient(180deg, var(--lantern-amber), var(--lantern-orange), var(--lantern-jade), var(--lantern-sky));
-      box-shadow: 0 0 18px var(--lantern-orange);
+      background: linear-gradient(180deg, var(--pastel-gold), var(--pastel-peach), var(--pastel-mint), var(--pastel-sky));
+      box-shadow: 0 0 18px rgba(245, 208, 138, 0.45);
     }
 
-    /* Lantern Light Ripple on Click */
+    /* Pastel Water Ripple on Click */
     .lantern-ripple {
       position: fixed;
       border-radius: 50%;
       pointer-events: none;
       z-index: 890;
-      border: 2px solid var(--lantern-amber);
-      box-shadow: 0 0 18px var(--lantern-orange), inset 0 0 14px var(--lantern-sky);
+      border: 1.5px solid var(--pastel-gold);
+      box-shadow: 0 0 18px rgba(246, 166, 193, 0.45), inset 0 0 14px rgba(150, 215, 255, 0.35);
       transform: translate(-50%, -50%) scale(0);
-      animation: rippleExpand 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: rippleExpand 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     @keyframes rippleExpand {
@@ -153,30 +161,30 @@
     .cursor-dot {
       width: 8px;
       height: 8px;
-      background: var(--lantern-amber);
-      box-shadow: 0 0 14px var(--lantern-orange), 0 0 24px var(--lantern-amber);
+      background: var(--pastel-gold);
+      box-shadow: 0 0 14px var(--pastel-peach), 0 0 24px var(--pastel-gold);
     }
 
     .cursor-ring {
       width: 40px;
       height: 40px;
-      border: 1.5px solid var(--lantern-sky);
-      box-shadow: 0 0 12px rgba(0, 212, 255, 0.35);
+      border: 1.5px solid var(--pastel-rose);
+      box-shadow: 0 0 12px rgba(246, 166, 193, 0.35);
       transition: width 0.22s ease, height 0.22s ease, border-color 0.22s ease, background 0.22s ease;
     }
 
     .cursor-ring.hovered {
       width: 58px;
       height: 58px;
-      border-color: var(--lantern-orange);
-      background: rgba(255, 106, 0, 0.14);
+      border-color: var(--pastel-mint);
+      background: rgba(140, 232, 196, 0.14);
     }
 
     /* Preloader */
     #preloader {
       position: fixed;
       inset: 0;
-      background: #040814;
+      background: #080712;
       z-index: 10000;
       display: flex;
       flex-direction: column;
@@ -188,17 +196,17 @@
     .boot-box {
       width: 100%;
       max-width: 510px;
-      border: 1.5px solid var(--lantern-orange);
-      background: rgba(8, 16, 34, 0.96);
+      border: 1.5px solid var(--pastel-gold);
+      background: rgba(18, 15, 34, 0.96);
       padding: 1.85rem;
       border-radius: 12px;
-      box-shadow: 0 0 50px rgba(255, 106, 0, 0.28), 0 0 35px rgba(0, 212, 255, 0.2);
+      box-shadow: 0 0 50px rgba(246, 166, 193, 0.22), 0 0 35px rgba(150, 215, 255, 0.18);
     }
 
     .boot-title {
       font-family: var(--font-display);
       font-size: 0.86rem;
-      color: var(--lantern-amber);
+      color: var(--pastel-gold);
       letter-spacing: 2px;
       margin-bottom: 1rem;
       display: flex;
@@ -225,7 +233,7 @@
     .boot-bar-fill {
       width: 0%;
       height: 100%;
-      background: linear-gradient(90deg, var(--lantern-orange), var(--lantern-amber), var(--lantern-pink), var(--lantern-sky), var(--lantern-jade));
+      background: linear-gradient(90deg, var(--pastel-peach), var(--pastel-gold), var(--pastel-rose), var(--pastel-sky), var(--pastel-mint));
     }
 
     /* Top HUD Navigation */
@@ -240,10 +248,10 @@
       justify-content: space-between;
       align-items: center;
       gap: 0.75rem;
-      background: rgba(5, 11, 24, 0.88);
+      background: rgba(11, 9, 22, 0.88);
       backdrop-filter: blur(16px);
       border-bottom: 2px solid transparent;
-      border-image: linear-gradient(90deg, var(--lantern-orange), var(--lantern-amber), var(--lantern-crimson), var(--lantern-sky), var(--lantern-jade)) 1;
+      border-image: linear-gradient(90deg, var(--pastel-peach), var(--pastel-gold), var(--pastel-rose), var(--pastel-sky), var(--pastel-mint)) 1;
     }
 
     .brand-logo {
@@ -259,7 +267,7 @@
       white-space: nowrap;
     }
 
-    .brand-logo span { color: var(--lantern-amber); }
+    .brand-logo span { color: var(--pastel-gold); }
 
     .nav-links {
       display: flex;
@@ -279,17 +287,17 @@
     }
 
     .nav-links a:hover, .nav-links a.active {
-      color: var(--lantern-amber);
-      text-shadow: 0 0 10px var(--lantern-orange);
+      color: var(--pastel-gold);
+      text-shadow: 0 0 10px rgba(245, 208, 138, 0.5);
     }
 
-    /* Lantern & Metropolis Theme Switcher */
+    /* Luxurious Pastel Theme Switcher */
     .theme-switcher {
       display: flex;
       align-items: center;
       gap: 0.3rem;
       background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 183, 3, 0.4);
+      border: 1px solid rgba(245, 208, 138, 0.38);
       padding: 0.22rem;
       border-radius: 999px;
     }
@@ -308,8 +316,8 @@
     }
 
     .theme-btn.active {
-      background: linear-gradient(90deg, var(--lantern-orange), var(--lantern-amber), var(--lantern-pink));
-      color: #050a18;
+      background: linear-gradient(90deg, var(--pastel-peach), var(--pastel-gold), var(--pastel-rose));
+      color: #090814;
       font-weight: 700;
     }
 
@@ -319,9 +327,9 @@
       gap: 0.5rem;
       font-family: var(--font-mono);
       font-size: 0.71rem;
-      color: var(--lantern-jade);
-      background: rgba(0, 245, 155, 0.09);
-      border: 1px solid rgba(0, 245, 155, 0.35);
+      color: var(--pastel-mint);
+      background: rgba(140, 232, 196, 0.09);
+      border: 1px solid rgba(140, 232, 196, 0.35);
       padding: 0.28rem 0.6rem;
       border-radius: 6px;
       white-space: nowrap;
@@ -331,8 +339,8 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--lantern-amber);
-      box-shadow: 0 0 8px var(--lantern-orange);
+      background: var(--pastel-gold);
+      box-shadow: 0 0 8px var(--pastel-peach);
       animation: pulse 1.6s infinite;
     }
 
@@ -344,8 +352,8 @@
     .mobile-menu-btn {
       display: none;
       background: transparent;
-      border: 1px solid var(--lantern-amber);
-      color: var(--lantern-amber);
+      border: 1px solid var(--pastel-gold);
+      color: var(--pastel-gold);
       font-family: var(--font-mono);
       padding: 0.32rem 0.6rem;
       border-radius: 4px;
@@ -360,9 +368,9 @@
         left: 0;
         width: 100%;
         flex-direction: column;
-        background: rgba(5, 11, 24, 0.98);
+        background: rgba(11, 9, 22, 0.98);
         padding: 1.5rem;
-        border-bottom: 1px solid var(--lantern-orange);
+        border-bottom: 1px solid var(--pastel-rose);
       }
       .nav-links.open { display: flex; }
       .mobile-menu-btn { display: inline-block; }
@@ -380,7 +388,7 @@
       scroll-margin-top: 72px;
     }
 
-    /* Glowing Lantern String Section Divider */
+    /* Pastel Silk & Lotus Section Divider */
     .lantern-string-divider {
       width: 100%;
       max-width: 1240px;
@@ -396,7 +404,7 @@
     .divider-line {
       flex: 1;
       height: 1.5px;
-      background: linear-gradient(90deg, transparent, var(--lantern-orange), var(--lantern-amber), var(--lantern-crimson), var(--lantern-sky), transparent);
+      background: linear-gradient(90deg, transparent, var(--pastel-peach), var(--pastel-gold), var(--pastel-rose), var(--pastel-sky), transparent);
       opacity: 0.72;
     }
 
@@ -424,13 +432,13 @@
       width: 44px;
       height: 44px;
       flex-shrink: 0;
-      filter: drop-shadow(0 0 10px rgba(255, 106, 0, 0.55));
+      filter: drop-shadow(0 0 10px rgba(246, 166, 193, 0.45));
     }
 
     .section-kicker {
       font-family: var(--font-mono);
       font-size: 0.78rem;
-      color: var(--lantern-amber);
+      color: var(--pastel-gold);
       letter-spacing: 2.8px;
       text-transform: uppercase;
       margin-bottom: 0.35rem;
@@ -442,13 +450,13 @@
       font-size: clamp(1.45rem, 3vw, 2.25rem);
       font-weight: 800;
       letter-spacing: 1.2px;
-      background: linear-gradient(90deg, #ffffff 0%, var(--lantern-amber) 30%, var(--lantern-orange) 55%, var(--lantern-pink) 78%, var(--lantern-sky) 100%);
+      background: linear-gradient(90deg, #ffffff 0%, var(--pastel-gold) 28%, var(--pastel-peach) 52%, var(--pastel-rose) 76%, var(--pastel-sky) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     /* -----------------------------------------------------------
-       HERO SECTION — TWILIGHT LANTERN TREE & CYBER METROPOLIS
+       HERO SECTION — PASTEL TWILIGHT LANTERN TREE & BLOSSOM SKY
     ----------------------------------------------------------- */
     #hero {
       min-height: 100vh;
@@ -475,7 +483,7 @@
     .lantern-tree-svg {
       width: min(460px, 88vw);
       height: min(480px, 90vw);
-      filter: drop-shadow(0 0 32px rgba(255, 106, 0, 0.3)) drop-shadow(0 0 48px rgba(0, 212, 255, 0.22));
+      filter: drop-shadow(0 0 32px rgba(246, 166, 193, 0.28)) drop-shadow(0 0 48px rgba(150, 215, 255, 0.22));
       transition: transform 0.25s ease-out;
     }
 
@@ -498,9 +506,9 @@
       display: inline-block;
       font-family: var(--font-mono);
       font-size: 0.75rem;
-      color: var(--lantern-amber);
-      border: 1px solid var(--lantern-orange);
-      background: linear-gradient(90deg, rgba(255, 106, 0, 0.22), rgba(255, 42, 85, 0.16), rgba(0, 212, 255, 0.16));
+      color: var(--pastel-gold);
+      border: 1px solid rgba(245, 208, 138, 0.55);
+      background: linear-gradient(90deg, rgba(255, 180, 138, 0.16), rgba(246, 166, 193, 0.14), rgba(150, 215, 255, 0.14));
       padding: 0.45rem 1rem;
       border-radius: 999px;
       margin-bottom: 1.2rem;
@@ -513,7 +521,7 @@
       font-weight: 900;
       letter-spacing: 3px;
       color: #ffffff;
-      text-shadow: 0 0 28px rgba(255, 106, 0, 0.6), 0 0 45px rgba(0, 212, 255, 0.4);
+      text-shadow: 0 0 28px rgba(246, 166, 193, 0.45), 0 0 45px rgba(150, 215, 255, 0.35);
       margin-bottom: 0.5rem;
     }
 
@@ -521,7 +529,7 @@
       font-family: var(--font-display);
       font-size: clamp(1rem, 2vw, 1.55rem);
       font-weight: 700;
-      background: linear-gradient(90deg, var(--lantern-orange), var(--lantern-amber), var(--lantern-jade), var(--lantern-sky));
+      background: linear-gradient(90deg, var(--pastel-peach), var(--pastel-gold), var(--pastel-mint), var(--pastel-sky));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       letter-spacing: 1.6px;
@@ -530,7 +538,7 @@
 
     .hero-subtitle {
       font-size: clamp(0.98rem, 1.25vw, 1.12rem);
-      color: #e2e8f0;
+      color: var(--text-muted);
       max-width: 640px;
       margin-bottom: 2rem;
       line-height: 1.78;
@@ -555,47 +563,47 @@
       letter-spacing: 1.8px;
       text-transform: uppercase;
       text-decoration: none;
-      color: #050a18;
-      background: linear-gradient(90deg, var(--lantern-orange), var(--lantern-amber), var(--lantern-jade));
+      color: #090814;
+      background: linear-gradient(90deg, var(--pastel-peach), var(--pastel-gold), var(--pastel-mint));
       border: none;
       clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
       cursor: pointer;
       transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.25s ease;
-      box-shadow: 0 0 28px rgba(255, 106, 0, 0.48);
+      box-shadow: 0 0 28px rgba(245, 208, 138, 0.38);
     }
 
     .btn-cyber:hover {
-      filter: brightness(1.14);
-      box-shadow: 0 0 38px rgba(0, 212, 255, 0.65);
+      filter: brightness(1.08);
+      box-shadow: 0 0 38px rgba(246, 166, 193, 0.55);
     }
 
     .btn-cyber-outline {
-      background: rgba(255, 42, 85, 0.16);
+      background: rgba(246, 166, 193, 0.14);
       color: #ffffff;
-      border: 1.5px solid var(--lantern-crimson);
-      box-shadow: 0 0 18px rgba(255, 42, 85, 0.25);
+      border: 1.5px solid var(--pastel-rose);
+      box-shadow: 0 0 18px rgba(246, 166, 193, 0.2);
     }
 
     .btn-cyber-outline:hover {
-      background: rgba(255, 42, 85, 0.3);
+      background: rgba(246, 166, 193, 0.26);
     }
 
-    /* LANTERN-GLOW GLASS PANELS */
+    /* LUXURIOUS PASTEL GLASS PANELS */
     .cyber-panel {
       position: relative;
       background: var(--glass-bg);
-      border: 1px solid rgba(255, 183, 3, 0.32);
+      border: 1px solid rgba(245, 208, 138, 0.28);
       border-top: 3px solid transparent;
-      border-image: linear-gradient(90deg, var(--lantern-orange), var(--lantern-amber), var(--lantern-crimson), var(--lantern-sky), var(--lantern-jade)) 1;
+      border-image: linear-gradient(90deg, var(--pastel-peach), var(--pastel-gold), var(--pastel-rose), var(--pastel-sky), var(--pastel-mint)) 1;
       padding: 2rem;
-      backdrop-filter: blur(16px);
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 14px 42px rgba(0, 0, 0, 0.48);
     }
 
     .cyber-panel h3 {
       font-family: var(--font-display);
       font-size: 1.05rem;
-      color: var(--lantern-amber);
+      color: var(--pastel-gold);
       margin: 1.4rem 0 0.6rem;
       letter-spacing: 0.8px;
     }
@@ -603,7 +611,7 @@
     .cyber-panel h3:first-child { margin-top: 0; }
 
     .cyber-panel p, .cyber-panel li {
-      color: #e2e8f0;
+      color: #ede8f7;
       font-size: 0.98rem;
       line-height: 1.78;
       margin-bottom: 0.7rem;
@@ -614,9 +622,9 @@
       margin-bottom: 1rem;
     }
 
-    .highlight-cyan { color: var(--lantern-sky); font-weight: 600; }
-    .highlight-crimson { color: var(--lantern-pink); font-weight: 600; }
-    .highlight-amber { color: var(--lantern-amber); font-weight: 600; }
+    .highlight-cyan { color: var(--pastel-sky); font-weight: 600; }
+    .highlight-crimson { color: var(--pastel-rose); font-weight: 600; }
+    .highlight-amber { color: var(--pastel-gold); font-weight: 600; }
 
     /* SECTION A GRID */
     .about-layout {
@@ -632,18 +640,18 @@
 
     .holo-identity-panel {
       background: var(--glass-bg);
-      border: 1.5px solid var(--lantern-sky);
+      border: 1.5px solid var(--pastel-lilac);
       padding: 1.8rem;
       clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
-      backdrop-filter: blur(16px);
-      box-shadow: 0 0 30px rgba(0, 212, 255, 0.18);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 0 30px rgba(200, 162, 255, 0.16);
     }
 
     .holo-identity-panel::before {
-      content: "LANTERN.NODE // UNISZA METROPOLIS";
+      content: "LOTUS.NODE // UNISZA SANCTUARY";
       font-family: var(--font-mono);
       font-size: 0.72rem;
-      color: var(--lantern-amber);
+      color: var(--pastel-gold);
       display: block;
       margin-bottom: 1rem;
       letter-spacing: 2px;
@@ -654,7 +662,7 @@
       justify-content: space-between;
       gap: 1rem;
       padding: 0.7rem 0;
-      border-bottom: 1px solid rgba(255, 183, 3, 0.16);
+      border-bottom: 1px solid rgba(245, 208, 138, 0.16);
       font-family: var(--font-mono);
       font-size: 0.8rem;
     }
@@ -666,10 +674,10 @@
     .table-scroll {
       width: 100%;
       overflow-x: auto;
-      border: 1.5px solid rgba(255, 106, 0, 0.45);
+      border: 1.5px solid rgba(246, 166, 193, 0.35);
       border-radius: 10px;
       background: var(--glass-bg);
-      backdrop-filter: blur(16px);
+      backdrop-filter: blur(18px);
     }
 
     table {
@@ -680,7 +688,7 @@
     }
 
     th, td {
-      border: 1px solid rgba(255, 183, 3, 0.15);
+      border: 1px solid rgba(245, 208, 138, 0.14);
       padding: 0.95rem 1rem;
       text-align: left;
       vertical-align: top;
@@ -688,15 +696,15 @@
     }
 
     th {
-      background: linear-gradient(90deg, rgba(255, 106, 0, 0.28), rgba(255, 42, 85, 0.22), rgba(0, 212, 255, 0.22));
-      color: var(--lantern-amber);
+      background: linear-gradient(90deg, rgba(255, 180, 138, 0.22), rgba(246, 166, 193, 0.2), rgba(150, 215, 255, 0.2));
+      color: var(--pastel-gold);
       font-family: var(--font-display);
       font-size: 0.82rem;
       letter-spacing: 1px;
     }
 
-    td { color: #e2e8f0; }
-    tr:nth-child(even) td { background: rgba(5, 10, 24, 0.52); }
+    td { color: #ede8f7; }
+    tr:nth-child(even) td { background: rgba(10, 8, 22, 0.5); }
 
     .badge {
       display: inline-block;
@@ -706,9 +714,9 @@
       font-size: 0.75rem;
       font-weight: 700;
     }
-    .gap-min { background: rgba(0, 245, 155, 0.16); color: var(--lantern-jade); border: 1px solid var(--lantern-jade); }
-    .gap-mod { background: rgba(255, 183, 3, 0.16); color: var(--lantern-amber); border: 1px solid var(--lantern-amber); }
-    .gap-maj { background: rgba(255, 42, 85, 0.18); color: var(--lantern-crimson); border: 1px solid var(--lantern-crimson); }
+    .gap-min { background: rgba(140, 232, 196, 0.16); color: var(--pastel-mint); border: 1px solid var(--pastel-mint); }
+    .gap-mod { background: rgba(245, 208, 138, 0.16); color: var(--pastel-gold); border: 1px solid var(--pastel-gold); }
+    .gap-maj { background: rgba(246, 166, 193, 0.18); color: var(--pastel-rose); border: 1px solid var(--pastel-rose); }
 
     .dual-grid {
       display: grid;
@@ -718,30 +726,30 @@
 
     /* INTERACTIVE TERMINAL */
     .terminal-shell {
-      background: rgba(5, 10, 22, 0.96);
-      border: 1px solid var(--lantern-sky);
+      background: rgba(10, 8, 22, 0.95);
+      border: 1px solid var(--pastel-sky);
       border-radius: 10px;
       overflow: hidden;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
       margin-top: 1.6rem;
     }
 
     .terminal-header {
-      background: linear-gradient(90deg, rgba(255, 106, 0, 0.24), rgba(11, 34, 68, 0.95));
+      background: linear-gradient(90deg, rgba(246, 166, 193, 0.2), rgba(21, 17, 41, 0.95));
       padding: 0.7rem 1.2rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid rgba(255, 183, 3, 0.3);
+      border-bottom: 1px solid rgba(245, 208, 138, 0.28);
     }
 
     .term-dots { display: flex; gap: 0.45rem; }
     .term-dots span { width: 11px; height: 11px; border-radius: 50%; }
-    .term-dots span:nth-child(1) { background: var(--lantern-crimson); }
-    .term-dots span:nth-child(2) { background: var(--lantern-amber); }
-    .term-dots span:nth-child(3) { background: var(--lantern-jade); }
+    .term-dots span:nth-child(1) { background: var(--pastel-rose); }
+    .term-dots span:nth-child(2) { background: var(--pastel-gold); }
+    .term-dots span:nth-child(3) { background: var(--pastel-mint); }
 
-    .term-title { font-family: var(--font-mono); font-size: 0.76rem; color: var(--lantern-amber); }
+    .term-title { font-family: var(--font-mono); font-size: 0.76rem; color: var(--pastel-gold); }
 
     .terminal-body {
       padding: 1.1rem 1.3rem;
@@ -749,25 +757,25 @@
       font-size: 0.82rem;
       height: 215px;
       overflow-y: auto;
-      color: #cbd5e1;
+      color: var(--text-muted);
       line-height: 1.65;
     }
 
     .term-line { margin-bottom: 0.4rem; }
-    .term-cmd { color: var(--lantern-sky); }
-    .term-success { color: var(--lantern-jade); }
-    .term-warn { color: var(--lantern-crimson); }
+    .term-cmd { color: var(--pastel-sky); }
+    .term-success { color: var(--pastel-mint); }
+    .term-warn { color: var(--pastel-rose); }
 
     .terminal-input-row {
       display: flex;
       align-items: center;
       padding: 0.75rem 1.3rem;
-      background: rgba(7, 15, 32, 0.98);
-      border-top: 1px solid rgba(0, 212, 255, 0.22);
+      background: rgba(13, 11, 28, 0.98);
+      border-top: 1px solid rgba(150, 215, 255, 0.2);
       gap: 0.6rem;
     }
 
-    .term-prompt { font-family: var(--font-mono); font-size: 0.84rem; color: var(--lantern-amber); white-space: nowrap; }
+    .term-prompt { font-family: var(--font-mono); font-size: 0.84rem; color: var(--pastel-gold); white-space: nowrap; }
 
     #terminal-input {
       flex: 1;
@@ -784,14 +792,14 @@
     .quick-cmd-btn {
       font-family: var(--font-mono);
       font-size: 0.72rem;
-      background: rgba(255, 106, 0, 0.16);
-      border: 1px solid var(--lantern-orange);
-      color: var(--lantern-amber);
+      background: rgba(246, 166, 193, 0.14);
+      border: 1px solid var(--pastel-rose);
+      color: var(--pastel-gold);
       padding: 0.28rem 0.65rem;
       border-radius: 4px;
       cursor: pointer;
     }
-    .quick-cmd-btn:hover { background: rgba(255, 106, 0, 0.32); }
+    .quick-cmd-btn:hover { background: rgba(246, 166, 193, 0.28); }
 
     /* SECTION G REFLECTION */
     .reflection-list {
@@ -802,28 +810,28 @@
 
     .reflection-item {
       background: var(--glass-bg);
-      border-left: 4px solid var(--lantern-orange);
-      border-top: 1px solid rgba(255, 183, 3, 0.18);
-      border-right: 1px solid rgba(255, 183, 3, 0.18);
-      border-bottom: 1px solid rgba(255, 183, 3, 0.18);
+      border-left: 4px solid var(--pastel-peach);
+      border-top: 1px solid rgba(245, 208, 138, 0.16);
+      border-right: 1px solid rgba(245, 208, 138, 0.16);
+      border-bottom: 1px solid rgba(245, 208, 138, 0.16);
       padding: 1.4rem 1.6rem;
-      backdrop-filter: blur(14px);
+      backdrop-filter: blur(16px);
     }
 
-    .reflection-item:nth-child(2) { border-left-color: var(--lantern-sky); }
-    .reflection-item:nth-child(3) { border-left-color: var(--lantern-jade); }
-    .reflection-item:nth-child(4) { border-left-color: var(--lantern-pink); }
-    .reflection-item:nth-child(5) { border-left-color: var(--lantern-lavender); }
+    .reflection-item:nth-child(2) { border-left-color: var(--pastel-sky); }
+    .reflection-item:nth-child(3) { border-left-color: var(--pastel-mint); }
+    .reflection-item:nth-child(4) { border-left-color: var(--pastel-rose); }
+    .reflection-item:nth-child(5) { border-left-color: var(--pastel-lilac); }
 
     .reflection-item h3 {
       font-family: var(--font-display);
       font-size: 0.98rem;
-      color: var(--lantern-amber);
+      color: var(--pastel-gold);
       margin-bottom: 0.5rem;
     }
 
     .reflection-item p {
-      color: #e2e8f0;
+      color: #ede8f7;
       font-size: 0.96rem;
       line-height: 1.75;
     }
@@ -838,17 +846,17 @@
 
     .evidence-card {
       background: var(--glass-bg);
-      border: 1.5px solid rgba(255, 183, 3, 0.35);
+      border: 1.5px solid rgba(245, 208, 138, 0.32);
       padding: 1.35rem;
       clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
-      backdrop-filter: blur(14px);
+      backdrop-filter: blur(16px);
       transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
     }
 
     .evidence-card:hover {
       transform: translateY(-4px);
-      border-color: var(--lantern-orange);
-      box-shadow: 0 12px 32px rgba(255, 106, 0, 0.26);
+      border-color: var(--pastel-rose);
+      box-shadow: 0 12px 32px rgba(246, 166, 193, 0.22);
     }
 
     .evidence-card img {
@@ -856,15 +864,15 @@
       height: 175px;
       object-fit: cover;
       border-radius: 4px;
-      border: 1px solid rgba(255, 183, 3, 0.35);
+      border: 1px solid rgba(245, 208, 138, 0.32);
       margin-bottom: 0.85rem;
-      background: #050a18;
+      background: #090814;
     }
 
     .evidence-tag {
       font-family: var(--font-mono);
       font-size: 0.7rem;
-      color: var(--lantern-orange);
+      color: var(--pastel-peach);
       letter-spacing: 1.2px;
       text-transform: uppercase;
       display: block;
@@ -887,7 +895,7 @@
     .sub-heading-h {
       font-family: var(--font-display);
       font-size: 1.12rem;
-      color: var(--lantern-amber);
+      color: var(--pastel-gold);
       margin: 2rem 0 0.75rem;
       letter-spacing: 1px;
     }
@@ -896,7 +904,7 @@
       text-align: center;
       padding: 2.5rem 5%;
       border-top: 2px solid transparent;
-      border-image: linear-gradient(90deg, var(--lantern-orange), var(--lantern-amber), var(--lantern-crimson), var(--lantern-sky), var(--lantern-jade)) 1;
+      border-image: linear-gradient(90deg, var(--pastel-peach), var(--pastel-gold), var(--pastel-rose), var(--pastel-sky), var(--pastel-mint)) 1;
       font-family: var(--font-mono);
       font-size: 0.78rem;
       color: var(--text-muted);
@@ -906,13 +914,16 @@
   </style>
 </head>
 <body>
-  <!-- Live Floating Silk & Mirror-Gallery Lanterns Canvas -->
+  <!-- Live Floating Silk Lanterns Canvas -->
   <canvas id="lantern-canvas" aria-hidden="true"></canvas>
 
-  <!-- Three.js 3D Glowing Lantern Nodes & Twilight Sky Orbs -->
+  <!-- Three.js 3D Floating Lantern Polyhedra & Pastel Dust -->
   <canvas id="webgl-canvas" aria-hidden="true"></canvas>
 
-  <!-- Neon Architectural Pillars Framing Left & Right Viewport Edges -->
+  <!-- Scroll-Reactive Blooming & Closing Lotus Flowers Canvas -->
+  <canvas id="lotus-scroll-canvas" aria-hidden="true"></canvas>
+
+  <!-- Luxurious Pastel Pillars Framing Left & Right Viewport Edges -->
   <div class="neon-pillar-left" aria-hidden="true"></div>
   <div class="neon-pillar-right" aria-hidden="true"></div>
 
@@ -924,7 +935,7 @@
   <div id="preloader" role="status" aria-live="polite">
     <div class="boot-box">
       <div class="boot-title">
-        <span>JHAYAGANEISH // LANTERN CYBER OS</span>
+        <span>JHAYAGANEISH // SILK LOTUS OS</span>
         <span id="boot-percent">0%</span>
       </div>
       <div class="boot-log" id="boot-log"></div>
@@ -934,7 +945,7 @@
     </div>
   </div>
 
-  <!-- HUD Navigation mapped directly to Rubric Sections A–H + Palette Switcher -->
+  <!-- HUD Navigation mapped directly to Rubric Sections A–H + Pastel Switcher -->
   <header class="hud-nav">
     <a href="#hero" class="brand-logo magnetic">JHAYA<span>//</span>CSA30203</a>
 
@@ -950,11 +961,11 @@
     </nav>
 
     <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
-      <div class="theme-switcher" role="group" aria-label="Lantern Theme Switcher">
-        <button class="theme-btn active" data-theme="dusk">LANTERN DUSK</button>
-        <button class="theme-btn" data-theme="pagoda">CYBER PAGODA</button>
-        <button class="theme-btn" data-theme="mirror">MIRROR GALLERY</button>
-        <button class="theme-btn" data-theme="netsec">NETSEC NEON</button>
+      <div class="theme-switcher" role="group" aria-label="Pastel Theme Switcher">
+        <button class="theme-btn active" data-theme="lotus">SILK LOTUS</button>
+        <button class="theme-btn" data-theme="dusk">PASTEL DUSK</button>
+        <button class="theme-btn" data-theme="jade">PEARL JADE</button>
+        <button class="theme-btn" data-theme="rosegold">ROSE GOLD</button>
       </div>
       <div class="hud-telemetry" title="Live Malaysia Standard Time (UTC+8)">
         <span class="pulse-dot"></span>
@@ -965,7 +976,7 @@
   </header>
 
   <main>
-    <!-- HERO SECTION: TWILIGHT LANTERN TREE & GLOWING SILK LANTERNS -->
+    <!-- HERO SECTION: PASTEL TWILIGHT LANTERN TREE -->
     <section id="hero">
       <div>
         <div class="hero-status-pill">CSA30203 SPECIAL TOPICS IN COMPUTER NETWORK SECURITY &bull; INDIVIDUAL E-PORTFOLIO</div>
@@ -980,47 +991,45 @@
         </div>
       </div>
 
-      <!-- Twilight Silhouette Branch Canopy Hung With Glowing Multi-Color Silk Lanterns (Zero Foreign Characters) -->
+      <!-- Twilight Silhouette Branch Canopy Hung With Luxurious Pastel Silk Lanterns -->
       <div class="hero-tree-stage" aria-hidden="true">
         <svg class="lantern-tree-svg" id="hero-tree" viewBox="0 0 460 480" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <radialGradient id="duskHalo" cx="50%" cy="46%" r="50%">
-              <stop offset="0%" stop-color="#ff6a00" stop-opacity="0.34" />
-              <stop offset="48%" stop-color="#00d4ff" stop-opacity="0.18" />
-              <stop offset="100%" stop-color="#050a18" stop-opacity="0" />
+              <stop offset="0%" stop-color="#ffb48a" stop-opacity="0.3" />
+              <stop offset="48%" stop-color="#96d7ff" stop-opacity="0.18" />
+              <stop offset="100%" stop-color="#090814" stop-opacity="0" />
             </radialGradient>
             <radialGradient id="warmBulb" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#fff3b0" />
-              <stop offset="55%" stop-color="#ff8c00" />
-              <stop offset="100%" stop-color="#ff2a55" />
+              <stop offset="0%" stop-color="#fff8e7" />
+              <stop offset="55%" stop-color="#f5d08a" />
+              <stop offset="100%" stop-color="#ffb48a" />
             </radialGradient>
             <radialGradient id="skyBulb" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#e0fbfc" />
-              <stop offset="60%" stop-color="#00d4ff" />
-              <stop offset="100%" stop-color="#3a86ff" />
+              <stop offset="0%" stop-color="#f0f9ff" />
+              <stop offset="60%" stop-color="#96d7ff" />
+              <stop offset="100%" stop-color="#7dd3fc" />
             </radialGradient>
             <radialGradient id="jadeBulb" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#e8fff5" />
-              <stop offset="60%" stop-color="#00f59b" />
-              <stop offset="100%" stop-color="#00966c" />
+              <stop offset="0%" stop-color="#f0fdf4" />
+              <stop offset="60%" stop-color="#8ce8c4" />
+              <stop offset="100%" stop-color="#6ee7b7" />
             </radialGradient>
             <radialGradient id="pinkBulb" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#ffe5f1" />
-              <stop offset="60%" stop-color="#ff75b5" />
-              <stop offset="100%" stop-color="#d90467" />
+              <stop offset="0%" stop-color="#fff1f2" />
+              <stop offset="60%" stop-color="#f6a6c1" />
+              <stop offset="100%" stop-color="#f472b6" />
             </radialGradient>
             <radialGradient id="lavenderBulb" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#f3e8ff" />
-              <stop offset="60%" stop-color="#b565ff" />
-              <stop offset="100%" stop-color="#6a00f4" />
+              <stop offset="0%" stop-color="#faf5ff" />
+              <stop offset="60%" stop-color="#c8a2ff" />
+              <stop offset="100%" stop-color="#a855f7" />
             </radialGradient>
           </defs>
 
-          <!-- Twilight Aura -->
           <circle cx="230" cy="230" r="225" fill="url(#duskHalo)" />
 
-          <!-- Dark Silhouette Tree Trunk & Sweeping Branches (Inspired by Images 1 & 2) -->
-          <g stroke="#03060f" stroke-linecap="round" fill="none">
+          <g stroke="#06050d" stroke-linecap="round" fill="none">
             <path d="M235 470 Q232 360 225 270 Q218 190 230 110" stroke-width="14" />
             <path d="M226 300 Q165 255 95 225 Q60 210 38 188" stroke-width="8" />
             <path d="M228 265 Q295 220 365 195 Q405 180 426 155" stroke-width="8" />
@@ -1032,73 +1041,64 @@
             <path d="M282 132 Q265 92 255 56" stroke-width="3.5" />
           </g>
 
-          <!-- Glowing Hanging Silk Lanterns (Swaying Gently) -->
-          <!-- 1. Large Warm Orange Round Lantern (Left) -->
           <g class="lantern-sway">
-            <line x1="115" y1="234" x2="115" y2="262" stroke="#03060f" stroke-width="1.5" />
+            <line x1="115" y1="234" x2="115" y2="262" stroke="#06050d" stroke-width="1.5" />
             <ellipse cx="115" cy="284" rx="22" ry="20" fill="url(#warmBulb)" />
-            <line x1="115" y1="304" x2="115" y2="322" stroke="#ff2a55" stroke-width="2" />
+            <line x1="115" y1="304" x2="115" y2="322" stroke="#ffb48a" stroke-width="2" />
           </g>
 
-          <!-- 2. Sky Turquoise Cylindrical Lantern (Mid-Left) -->
           <g class="lantern-sway-slow">
-            <line x1="168" y1="202" x2="168" y2="226" stroke="#03060f" stroke-width="1.5" />
+            <line x1="168" y1="202" x2="168" y2="226" stroke="#06050d" stroke-width="1.5" />
             <rect x="152" y="226" width="32" height="46" rx="14" fill="url(#skyBulb)" />
-            <line x1="168" y1="272" x2="168" y2="292" stroke="#00d4ff" stroke-width="2" />
+            <line x1="168" y1="272" x2="168" y2="292" stroke="#96d7ff" stroke-width="2" />
           </g>
 
-          <!-- 3. Lotus Pink Cylindrical Lantern (Center) -->
           <g class="lantern-sway">
-            <line x1="232" y1="185" x2="232" y2="212" stroke="#03060f" stroke-width="1.5" />
+            <line x1="232" y1="185" x2="232" y2="212" stroke="#06050d" stroke-width="1.5" />
             <rect x="214" y="212" width="36" height="50" rx="16" fill="url(#pinkBulb)" />
-            <line x1="232" y1="262" x2="232" y2="284" stroke="#ff75b5" stroke-width="2" />
+            <line x1="232" y1="262" x2="232" y2="284" stroke="#f6a6c1" stroke-width="2" />
           </g>
 
-          <!-- 4. Jade Mint Oval Lantern (Bottom-Right) -->
           <g class="lantern-sway-slow">
-            <line x1="302" y1="220" x2="302" y2="256" stroke="#03060f" stroke-width="1.5" />
+            <line x1="302" y1="220" x2="302" y2="256" stroke="#06050d" stroke-width="1.5" />
             <ellipse cx="302" cy="284" rx="20" ry="28" fill="url(#jadeBulb)" />
-            <line x1="302" y1="312" x2="302" y2="334" stroke="#00f59b" stroke-width="2" />
+            <line x1="302" y1="312" x2="302" y2="334" stroke="#8ce8c4" stroke-width="2" />
           </g>
 
-          <!-- 5. Lavender Violet Round Lantern (Upper Right) -->
           <g class="lantern-sway">
-            <line x1="336" y1="118" x2="336" y2="142" stroke="#03060f" stroke-width="1.5" />
+            <line x1="336" y1="118" x2="336" y2="142" stroke="#06050d" stroke-width="1.5" />
             <circle cx="336" cy="162" r="21" fill="url(#lavenderBulb)" />
-            <line x1="336" y1="183" x2="336" y2="200" stroke="#b565ff" stroke-width="2" />
+            <line x1="336" y1="183" x2="336" y2="200" stroke="#c8a2ff" stroke-width="2" />
           </g>
 
-          <!-- 6. Amber Gold Round Lantern (Upper Left) -->
           <g class="lantern-sway-slow">
-            <line x1="142" y1="126" x2="142" y2="148" stroke="#03060f" stroke-width="1.5" />
+            <line x1="142" y1="126" x2="142" y2="148" stroke="#06050d" stroke-width="1.5" />
             <ellipse cx="142" cy="166" rx="19" ry="17" fill="url(#warmBulb)" />
-            <line x1="142" y1="183" x2="142" y2="198" stroke="#ffb703" stroke-width="2" />
+            <line x1="142" y1="183" x2="142" y2="198" stroke="#f5d08a" stroke-width="2" />
           </g>
 
-          <!-- 7. Coral Crimson Round Lantern (Far Right) -->
           <g class="lantern-sway">
-            <line x1="382" y1="252" x2="382" y2="274" stroke="#03060f" stroke-width="1.5" />
-            <ellipse cx="382" cy="292" rx="19" ry="17" fill="url(#warmBulb)" />
-            <line x1="382" y1="309" x2="382" y2="326" stroke="#ff2a55" stroke-width="2" />
+            <line x1="382" y1="252" x2="382" y2="274" stroke="#06050d" stroke-width="1.5" />
+            <ellipse cx="382" cy="292" rx="19" ry="17" fill="url(#pinkBulb)" />
+            <line x1="382" y1="309" x2="382" y2="326" stroke="#f6a6c1" stroke-width="2" />
           </g>
 
-          <!-- 8. Top Crown Lantern -->
           <g class="lantern-sway-slow">
-            <line x1="230" y1="78" x2="230" y2="95" stroke="#03060f" stroke-width="1.5" />
+            <line x1="230" y1="78" x2="230" y2="95" stroke="#06050d" stroke-width="1.5" />
             <circle cx="230" cy="110" r="15" fill="url(#warmBulb)" />
           </g>
         </svg>
       </div>
     </section>
 
-    <!-- Glowing Lantern String Divider -->
+    <!-- Pastel Silk Divider -->
     <div class="lantern-string-divider" aria-hidden="true">
       <div class="divider-line"></div>
       <div class="mini-lantern-cluster">
-        <span class="mini-bulb" style="background:#ff6a00; color:#ff6a00;"></span>
-        <span class="mini-bulb" style="background:#00d4ff; color:#00d4ff;"></span>
-        <span class="mini-bulb" style="background:#ff75b5; color:#ff75b5;"></span>
-        <span class="mini-bulb" style="background:#00f59b; color:#00f59b;"></span>
+        <span class="mini-bulb" style="background:#ffb48a; color:#ffb48a;"></span>
+        <span class="mini-bulb" style="background:#96d7ff; color:#96d7ff;"></span>
+        <span class="mini-bulb" style="background:#f6a6c1; color:#f6a6c1;"></span>
+        <span class="mini-bulb" style="background:#8ce8c4; color:#8ce8c4;"></span>
       </div>
       <div class="divider-line"></div>
     </div>
@@ -1107,9 +1107,9 @@
     <section id="sec-a" class="reveal-section">
       <div class="section-header-row">
         <svg class="lantern-badge-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <line x1="24" y1="2" x2="24" y2="10" stroke="#ffb703" stroke-width="2" />
-          <rect x="13" y="10" width="22" height="26" rx="10" fill="#ff6a00" fill-opacity="0.3" stroke="#ffb703" stroke-width="2" />
-          <line x1="24" y1="36" x2="24" y2="45" stroke="#ff2a55" stroke-width="2" />
+          <line x1="24" y1="2" x2="24" y2="10" stroke="#f5d08a" stroke-width="2" />
+          <rect x="13" y="10" width="22" height="26" rx="10" fill="#ffb48a" fill-opacity="0.3" stroke="#f5d08a" stroke-width="2" />
+          <line x1="24" y1="36" x2="24" y2="45" stroke="#f6a6c1" stroke-width="2" />
         </svg>
         <div>
           <span class="section-kicker">SECTION A // PROFILE &amp; DIRECTION</span>
@@ -1171,30 +1171,30 @@
           </div>
           <div class="telemetry-row" style="border-bottom:none;">
             <span>SECTOR FOCUS</span>
-            <span style="color:var(--lantern-jade);">FinTech &amp; Connected Systems</span>
+            <span style="color:var(--pastel-mint);">FinTech &amp; Connected Systems</span>
           </div>
 
           <!-- Interactive Terminal -->
           <div class="terminal-shell">
             <div class="terminal-header">
               <div class="term-dots"><span></span><span></span><span></span></div>
-              <div class="term-title">jhaya@lantern-city:~</div>
+              <div class="term-title">jhaya@lotus-sanctuary:~</div>
             </div>
             <div class="terminal-body" id="terminal-output" aria-live="polite">
-              <div class="term-line term-success">JHAYA//OS Lantern Metropolis Shell Ready.</div>
-              <div class="term-line">Type <span class="term-cmd">'help'</span> or click a command below.</div>
+              <div class="term-line term-success">JHAYA//OS Silk Lotus Shell Ready.</div>
+              <div class="term-line">Scroll smoothly to watch the lotus blossoms unfold and close.</div>
             </div>
             <div class="terminal-input-row">
               <span class="term-prompt">$</span>
-              <input type="text" id="terminal-input" placeholder="help, career, security, dusk, pagoda, mirror..." autocomplete="off" aria-label="Terminal Command Input" />
+              <input type="text" id="terminal-input" placeholder="help, career, security, lotus, jade, rosegold..." autocomplete="off" aria-label="Terminal Command Input" />
             </div>
           </div>
           <div class="quick-cmds">
             <button class="quick-cmd-btn" data-cmd="help">help</button>
             <button class="quick-cmd-btn" data-cmd="career">career</button>
             <button class="quick-cmd-btn" data-cmd="security">security</button>
-            <button class="quick-cmd-btn" data-cmd="pagoda">pagoda</button>
-            <button class="quick-cmd-btn" data-cmd="mirror">mirror</button>
+            <button class="quick-cmd-btn" data-cmd="jade">jade</button>
+            <button class="quick-cmd-btn" data-cmd="rosegold">rosegold</button>
             <button class="quick-cmd-btn" data-cmd="clear">clear</button>
           </div>
         </aside>
@@ -1204,9 +1204,9 @@
     <div class="lantern-string-divider" aria-hidden="true">
       <div class="divider-line"></div>
       <div class="mini-lantern-cluster">
-        <span class="mini-bulb" style="background:#ffb703; color:#ffb703;"></span>
-        <span class="mini-bulb" style="background:#b565ff; color:#b565ff;"></span>
-        <span class="mini-bulb" style="background:#ff2a55; color:#ff2a55;"></span>
+        <span class="mini-bulb" style="background:#f5d08a; color:#f5d08a;"></span>
+        <span class="mini-bulb" style="background:#c8a2ff; color:#c8a2ff;"></span>
+        <span class="mini-bulb" style="background:#f6a6c1; color:#f6a6c1;"></span>
       </div>
       <div class="divider-line"></div>
     </div>
@@ -1215,9 +1215,9 @@
     <section id="sec-b" class="reveal-section">
       <div class="section-header-row">
         <svg class="lantern-badge-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <line x1="24" y1="2" x2="24" y2="10" stroke="#00d4ff" stroke-width="2" />
-          <ellipse cx="24" cy="23" rx="12" ry="13" fill="#00d4ff" fill-opacity="0.25" stroke="#00d4ff" stroke-width="2" />
-          <line x1="24" y1="36" x2="24" y2="45" stroke="#00f59b" stroke-width="2" />
+          <line x1="24" y1="2" x2="24" y2="10" stroke="#96d7ff" stroke-width="2" />
+          <ellipse cx="24" cy="23" rx="12" ry="13" fill="#96d7ff" fill-opacity="0.25" stroke="#96d7ff" stroke-width="2" />
+          <line x1="24" y1="36" x2="24" y2="45" stroke="#8ce8c4" stroke-width="2" />
         </svg>
         <div>
           <span class="section-kicker">SECTION B // PATHWAY ANALYSIS</span>
@@ -1225,7 +1225,7 @@
         </div>
       </div>
 
-      <p style="color:#e2e8f0; margin-bottom:1.25rem;">
+      <p style="color:#ede8f7; margin-bottom:1.25rem;">
         Comparative investigation of three computing career pathways that integrate network and application security across financial systems, online gaming, and IoT hardware:
       </p>
 
@@ -1284,9 +1284,9 @@
     <div class="lantern-string-divider" aria-hidden="true">
       <div class="divider-line"></div>
       <div class="mini-lantern-cluster">
-        <span class="mini-bulb" style="background:#00f59b; color:#00f59b;"></span>
-        <span class="mini-bulb" style="background:#ff6a00; color:#ff6a00;"></span>
-        <span class="mini-bulb" style="background:#00d4ff; color:#00d4ff;"></span>
+        <span class="mini-bulb" style="background:#8ce8c4; color:#8ce8c4;"></span>
+        <span class="mini-bulb" style="background:#ffb48a; color:#ffb48a;"></span>
+        <span class="mini-bulb" style="background:#96d7ff; color:#96d7ff;"></span>
       </div>
       <div class="divider-line"></div>
     </div>
@@ -1295,9 +1295,9 @@
     <section id="sec-c" class="reveal-section">
       <div class="section-header-row">
         <svg class="lantern-badge-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <line x1="24" y1="2" x2="24" y2="10" stroke="#ff75b5" stroke-width="2" />
-          <rect x="13" y="10" width="22" height="26" rx="10" fill="#ff75b5" fill-opacity="0.25" stroke="#ff75b5" stroke-width="2" />
-          <line x1="24" y1="36" x2="24" y2="45" stroke="#ffb703" stroke-width="2" />
+          <line x1="24" y1="2" x2="24" y2="10" stroke="#f6a6c1" stroke-width="2" />
+          <rect x="13" y="10" width="22" height="26" rx="10" fill="#f6a6c1" fill-opacity="0.25" stroke="#f6a6c1" stroke-width="2" />
+          <line x1="24" y1="36" x2="24" y2="45" stroke="#f5d08a" stroke-width="2" />
         </svg>
         <div>
           <span class="section-kicker">SECTION C // ROLE DEEP DIVE</span>
@@ -1332,9 +1332,9 @@
     <div class="lantern-string-divider" aria-hidden="true">
       <div class="divider-line"></div>
       <div class="mini-lantern-cluster">
-        <span class="mini-bulb" style="background:#ff2a55; color:#ff2a55;"></span>
-        <span class="mini-bulb" style="background:#ffb703; color:#ffb703;"></span>
-        <span class="mini-bulb" style="background:#b565ff; color:#b565ff;"></span>
+        <span class="mini-bulb" style="background:#f6a6c1; color:#f6a6c1;"></span>
+        <span class="mini-bulb" style="background:#f5d08a; color:#f5d08a;"></span>
+        <span class="mini-bulb" style="background:#c8a2ff; color:#c8a2ff;"></span>
       </div>
       <div class="divider-line"></div>
     </div>
@@ -1343,9 +1343,9 @@
     <section id="sec-d" class="reveal-section">
       <div class="section-header-row">
         <svg class="lantern-badge-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <line x1="24" y1="2" x2="24" y2="10" stroke="#00f59b" stroke-width="2" />
-          <ellipse cx="24" cy="23" rx="12" ry="13" fill="#00f59b" fill-opacity="0.24" stroke="#00f59b" stroke-width="2" />
-          <line x1="24" y1="36" x2="24" y2="45" stroke="#00d4ff" stroke-width="2" />
+          <line x1="24" y1="2" x2="24" y2="10" stroke="#8ce8c4" stroke-width="2" />
+          <ellipse cx="24" cy="23" rx="12" ry="13" fill="#8ce8c4" fill-opacity="0.24" stroke="#8ce8c4" stroke-width="2" />
+          <line x1="24" y1="36" x2="24" y2="45" stroke="#96d7ff" stroke-width="2" />
         </svg>
         <div>
           <span class="section-kicker">SECTION D // FUTURE HORIZON</span>
@@ -1384,9 +1384,9 @@
     <div class="lantern-string-divider" aria-hidden="true">
       <div class="divider-line"></div>
       <div class="mini-lantern-cluster">
-        <span class="mini-bulb" style="background:#00d4ff; color:#00d4ff;"></span>
-        <span class="mini-bulb" style="background:#ff75b5; color:#ff75b5;"></span>
-        <span class="mini-bulb" style="background:#ffb703; color:#ffb703;"></span>
+        <span class="mini-bulb" style="background:#96d7ff; color:#96d7ff;"></span>
+        <span class="mini-bulb" style="background:#f6a6c1; color:#f6a6c1;"></span>
+        <span class="mini-bulb" style="background:#f5d08a; color:#f5d08a;"></span>
       </div>
       <div class="divider-line"></div>
     </div>
@@ -1395,9 +1395,9 @@
     <section id="sec-e" class="reveal-section">
       <div class="section-header-row">
         <svg class="lantern-badge-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <line x1="24" y1="2" x2="24" y2="10" stroke="#b565ff" stroke-width="2" />
-          <rect x="13" y="10" width="22" height="26" rx="10" fill="#b565ff" fill-opacity="0.25" stroke="#b565ff" stroke-width="2" />
-          <line x1="24" y1="36" x2="24" y2="45" stroke="#ff6a00" stroke-width="2" />
+          <line x1="24" y1="2" x2="24" y2="10" stroke="#c8a2ff" stroke-width="2" />
+          <rect x="13" y="10" width="22" height="26" rx="10" fill="#c8a2ff" fill-opacity="0.25" stroke="#c8a2ff" stroke-width="2" />
+          <line x1="24" y1="36" x2="24" y2="45" stroke="#ffb48a" stroke-width="2" />
         </svg>
         <div>
           <span class="section-kicker">SECTION E // READINESS AUDIT</span>
@@ -1405,7 +1405,7 @@
         </div>
       </div>
 
-      <p style="color:#e2e8f0; margin-bottom:1.25rem;">
+      <p style="color:#ede8f7; margin-bottom:1.25rem;">
         Self-evaluation comparing my current technical and professional capabilities against the industry requirements of a FinTech Application Security Engineer:
       </p>
 
@@ -1471,9 +1471,9 @@
     <div class="lantern-string-divider" aria-hidden="true">
       <div class="divider-line"></div>
       <div class="mini-lantern-cluster">
-        <span class="mini-bulb" style="background:#ff6a00; color:#ff6a00;"></span>
-        <span class="mini-bulb" style="background:#00f59b; color:#00f59b;"></span>
-        <span class="mini-bulb" style="background:#ff2a55; color:#ff2a55;"></span>
+        <span class="mini-bulb" style="background:#ffb48a; color:#ffb48a;"></span>
+        <span class="mini-bulb" style="background:#8ce8c4; color:#8ce8c4;"></span>
+        <span class="mini-bulb" style="background:#f6a6c1; color:#f6a6c1;"></span>
       </div>
       <div class="divider-line"></div>
     </div>
@@ -1482,9 +1482,9 @@
     <section id="sec-f" class="reveal-section">
       <div class="section-header-row">
         <svg class="lantern-badge-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <line x1="24" y1="2" x2="24" y2="10" stroke="#ff6a00" stroke-width="2" />
-          <ellipse cx="24" cy="23" rx="12" ry="13" fill="#ff6a00" fill-opacity="0.28" stroke="#ff6a00" stroke-width="2" />
-          <line x1="24" y1="36" x2="24" y2="45" stroke="#ffb703" stroke-width="2" />
+          <line x1="24" y1="2" x2="24" y2="10" stroke="#ffb48a" stroke-width="2" />
+          <ellipse cx="24" cy="23" rx="12" ry="13" fill="#ffb48a" fill-opacity="0.28" stroke="#ffb48a" stroke-width="2" />
+          <line x1="24" y1="36" x2="24" y2="45" stroke="#f5d08a" stroke-width="2" />
         </svg>
         <div>
           <span class="section-kicker">SECTION F // ACTION ROADMAP</span>
@@ -1492,7 +1492,7 @@
         </div>
       </div>
 
-      <p style="color:#e2e8f0; margin-bottom:1.25rem;">
+      <p style="color:#ede8f7; margin-bottom:1.25rem;">
         A structured 12-month action plan designed to close my identified competency gaps and prepare for entry-level Application Security roles:
       </p>
 
@@ -1545,9 +1545,9 @@
     <div class="lantern-string-divider" aria-hidden="true">
       <div class="divider-line"></div>
       <div class="mini-lantern-cluster">
-        <span class="mini-bulb" style="background:#ffb703; color:#ffb703;"></span>
-        <span class="mini-bulb" style="background:#00d4ff; color:#00d4ff;"></span>
-        <span class="mini-bulb" style="background:#ff75b5; color:#ff75b5;"></span>
+        <span class="mini-bulb" style="background:#f5d08a; color:#f5d08a;"></span>
+        <span class="mini-bulb" style="background:#96d7ff; color:#96d7ff;"></span>
+        <span class="mini-bulb" style="background:#f6a6c1; color:#f6a6c1;"></span>
       </div>
       <div class="divider-line"></div>
     </div>
@@ -1556,9 +1556,9 @@
     <section id="sec-g" class="reveal-section">
       <div class="section-header-row">
         <svg class="lantern-badge-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <line x1="24" y1="2" x2="24" y2="10" stroke="#ff2a55" stroke-width="2" />
-          <rect x="13" y="10" width="22" height="26" rx="10" fill="#ff2a55" fill-opacity="0.25" stroke="#ff2a55" stroke-width="2" />
-          <line x1="24" y1="36" x2="24" y2="45" stroke="#00d4ff" stroke-width="2" />
+          <line x1="24" y1="2" x2="24" y2="10" stroke="#f6a6c1" stroke-width="2" />
+          <rect x="13" y="10" width="22" height="26" rx="10" fill="#f6a6c1" fill-opacity="0.25" stroke="#f6a6c1" stroke-width="2" />
+          <line x1="24" y1="36" x2="24" y2="45" stroke="#96d7ff" stroke-width="2" />
         </svg>
         <div>
           <span class="section-kicker">SECTION G // SELF-REFLECTION</span>
@@ -1607,9 +1607,9 @@
     <div class="lantern-string-divider" aria-hidden="true">
       <div class="divider-line"></div>
       <div class="mini-lantern-cluster">
-        <span class="mini-bulb" style="background:#00f59b; color:#00f59b;"></span>
-        <span class="mini-bulb" style="background:#ffb703; color:#ffb703;"></span>
-        <span class="mini-bulb" style="background:#ff6a00; color:#ff6a00;"></span>
+        <span class="mini-bulb" style="background:#8ce8c4; color:#8ce8c4;"></span>
+        <span class="mini-bulb" style="background:#f5d08a; color:#f5d08a;"></span>
+        <span class="mini-bulb" style="background:#ffb48a; color:#ffb48a;"></span>
       </div>
       <div class="divider-line"></div>
     </div>
@@ -1618,9 +1618,9 @@
     <section id="sec-h" class="reveal-section">
       <div class="section-header-row">
         <svg class="lantern-badge-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <line x1="24" y1="2" x2="24" y2="10" stroke="#ffb703" stroke-width="2" />
-          <ellipse cx="24" cy="23" rx="12" ry="13" fill="#ffb703" fill-opacity="0.28" stroke="#ffb703" stroke-width="2" />
-          <line x1="24" y1="36" x2="24" y2="45" stroke="#00f59b" stroke-width="2" />
+          <line x1="24" y1="2" x2="24" y2="10" stroke="#f5d08a" stroke-width="2" />
+          <ellipse cx="24" cy="23" rx="12" ry="13" fill="#f5d08a" fill-opacity="0.28" stroke="#f5d08a" stroke-width="2" />
+          <line x1="24" y1="36" x2="24" y2="45" stroke="#8ce8c4" stroke-width="2" />
         </svg>
         <div>
           <span class="section-kicker">SECTION H // VERIFICATION &amp; CITATIONS</span>
@@ -1628,7 +1628,7 @@
         </div>
       </div>
 
-      <p style="color:#e2e8f0; margin-bottom:1rem;">
+      <p style="color:#ede8f7; margin-bottom:1rem;">
         Documented evidence of my personal projects, hackathon certifications, industry job market research, professional profile, and cited references:
       </p>
 
@@ -1721,7 +1721,7 @@
 
   <footer>
     <p>JHAYAGANEISH A/L YOGAMANALAN &bull; BACHELOR OF COMPUTER SCIENCE, UNIVERSITI SULTAN ZAINAL ABIDIN (UNISZA)</p>
-    <p style="margin-top:0.35rem; opacity:0.8;">CSA30203 SPECIAL TOPICS IN COMPUTER NETWORK SECURITY &bull; LANTERN DUSK &amp; CYBER PAGODA E-PORTFOLIO</p>
+    <p style="margin-top:0.35rem; opacity:0.82;">CSA30203 SPECIAL TOPICS IN COMPUTER NETWORK SECURITY &bull; LUXURIOUS PASTEL LOTUS E-PORTFOLIO</p>
   </footer>
 
   <script>
@@ -1745,8 +1745,8 @@
       const bootPercent = document.getElementById('boot-percent');
 
       const bootSteps = [
-        '> Illuminating Twilight Lantern Tree & Cyber Metropolis...',
-        '> Spawning floating silk lanterns & mirror-floor reflections...',
+        '> Awakening Silk Lotus & Pastel Lantern Sanctuary...',
+        '> Calibrating scroll-reactive lotus bloom cycles...',
         '> Synchronizing Malaysia Standard Time (UTC+8)...',
         '> Verifying CSA30203 sections [A] through [H]...'
       ];
@@ -1802,7 +1802,7 @@
       updateMalaysiaClock();
       setInterval(updateMalaysiaClock, 1000);
 
-      /* 4. CUSTOM CURSOR, LANTERN RIPPLES & TREE PARALLAX */
+      /* 4. CUSTOM CURSOR, WATER RIPPLES & TREE PARALLAX */
       const dot = document.getElementById('cursor-dot');
       const ring = document.getElementById('cursor-ring');
       const treeEl = document.getElementById('hero-tree');
@@ -1861,7 +1861,137 @@
         });
       });
 
-      /* 5. LIVE 2D FLOATING SILK LANTERNS & MIRROR-GALLERY FLOOR REFLECTION CANVAS */
+      /* 5. SCROLL-REACTIVE BLOOMING & CLOSING LOTUS FLOWERS (DIFFERENT BLOOM WINDOWS) */
+      const lotusCanvas = document.getElementById('lotus-scroll-canvas');
+      if (lotusCanvas) {
+        const lCtx = lotusCanvas.getContext('2d');
+        let lw = (lotusCanvas.width = window.innerWidth);
+        let lh = (lotusCanvas.height = window.innerHeight);
+
+        window.addEventListener('resize', () => {
+          lw = lotusCanvas.width = window.innerWidth;
+          lh = lotusCanvas.height = window.innerHeight;
+        });
+
+        // 7 Luxurious Pastel Lotus Flowers positioned along viewport margins with staggered scroll bloom windows
+        const lotuses = [
+          { rx: 0.08, ry: 0.22, size: 54, start: 0.00, peak: 0.14, end: 0.32, outer: '#f6a6c1', inner: '#ffd1e3', core: '#f5d08a', currentBloom: 0.2 },
+          { rx: 0.92, ry: 0.28, size: 60, start: 0.10, peak: 0.26, end: 0.45, outer: '#c8a2ff', inner: '#e9d5ff', core: '#f5d08a', currentBloom: 0.0 },
+          { rx: 0.07, ry: 0.56, size: 58, start: 0.24, peak: 0.40, end: 0.60, outer: '#ffb48a', inner: '#ffe0cc', core: '#f5d08a', currentBloom: 0.0 },
+          { rx: 0.93, ry: 0.64, size: 62, start: 0.38, peak: 0.55, end: 0.75, outer: '#8ce8c4', inner: '#d1fae5', core: '#f5d08a', currentBloom: 0.0 },
+          { rx: 0.09, ry: 0.84, size: 56, start: 0.52, peak: 0.68, end: 0.86, outer: '#96d7ff', inner: '#e0f2fe', core: '#f5d08a', currentBloom: 0.0 },
+          { rx: 0.91, ry: 0.86, size: 64, start: 0.65, peak: 0.82, end: 0.98, outer: '#f6a6c1', inner: '#ffe4e6', core: '#f5d08a', currentBloom: 0.0 },
+          { rx: 0.50, ry: 0.91, size: 52, start: 0.78, peak: 0.92, end: 1.05, outer: '#f5d08a', inner: '#fef3c7', core: '#ffb48a', currentBloom: 0.0 }
+        ];
+
+        function computeTargetBloom(progress, flower) {
+          if (prefersReducedMotion) return 0.85;
+          if (progress <= flower.start || progress >= flower.end) return 0.06; // Closed bud
+          if (progress <= flower.peak) {
+            // Smoothly blooming open
+            const t = (progress - flower.start) / (flower.peak - flower.start);
+            return 0.06 + 0.94 * (t * t * (3 - 2 * t));
+          } else {
+            // Smoothly closing back into bud as user scrolls past
+            const t = (progress - flower.peak) / (flower.end - flower.peak);
+            return 1.0 - 0.94 * (t * t * (3 - 2 * t));
+          }
+        }
+
+        function drawLotusFlower(ctx, x, y, maxRadius, bloom, outerCol, innerCol, coreCol) {
+          ctx.save();
+          ctx.translate(x, y);
+
+          // Soft ambient halo proportional to bloom
+          const haloR = maxRadius * (0.7 + bloom * 0.9);
+          const halo = ctx.createRadialGradient(0, 0, 2, 0, 0, haloR);
+          halo.addColorStop(0, outerCol + '44');
+          halo.addColorStop(1, 'rgba(9, 8, 20, 0)');
+          ctx.fillStyle = halo;
+          ctx.beginPath();
+          ctx.arc(0, 0, haloR, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Rotate slightly as it blooms
+          ctx.rotate(bloom * 0.45);
+
+          // 1. Outer Ring (8 Wide Silk Petals)
+          const outerCount = 8;
+          const outerLen = maxRadius * (0.42 + bloom * 0.58);
+          const outerSpread = maxRadius * (0.14 + bloom * 0.28);
+
+          for (let i = 0; i < outerCount; i++) {
+            ctx.save();
+            ctx.rotate((i * Math.PI * 2) / outerCount);
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.bezierCurveTo(-outerSpread, -outerLen * 0.45, -outerSpread * 0.7, -outerLen * 0.9, 0, -outerLen);
+            ctx.bezierCurveTo(outerSpread * 0.7, -outerLen * 0.9, outerSpread, -outerLen * 0.45, 0, 0);
+            ctx.fillStyle = outerCol + (bloom > 0.25 ? '66' : '44');
+            ctx.strokeStyle = outerCol + 'cc';
+            ctx.lineWidth = 1.2;
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // 2. Inner Ring (8 Delicate Offset Petals)
+          const innerCount = 8;
+          const innerLen = maxRadius * (0.34 + bloom * 0.44);
+          const innerSpread = maxRadius * (0.1 + bloom * 0.22);
+
+          for (let i = 0; i < innerCount; i++) {
+            ctx.save();
+            ctx.rotate((i * Math.PI * 2) / innerCount + Math.PI / innerCount);
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.bezierCurveTo(-innerSpread, -innerLen * 0.45, -innerSpread * 0.65, -innerLen * 0.88, 0, -innerLen);
+            ctx.bezierCurveTo(innerSpread * 0.65, -innerLen * 0.88, innerSpread, -innerLen * 0.45, 0, 0);
+            ctx.fillStyle = innerCol + (bloom > 0.25 ? '88' : '55');
+            ctx.strokeStyle = innerCol + 'ee';
+            ctx.lineWidth = 1.1;
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // 3. Golden Stamen Heart (Visible as petals open)
+          const coreR = maxRadius * (0.08 + bloom * 0.14);
+          ctx.fillStyle = coreCol;
+          ctx.beginPath();
+          ctx.arc(0, 0, coreR, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.restore();
+        }
+
+        function renderLotuses() {
+          lCtx.clearRect(0, 0, lw, lh);
+          const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          const scrollProgress = Math.min(1, Math.max(0, window.scrollY / docHeight));
+
+          lotuses.forEach((f) => {
+            const target = computeTargetBloom(scrollProgress, f);
+            // Smooth spring-like interpolation so blooming & closing feel silky
+            f.currentBloom += (target - f.currentBloom) * 0.09;
+            drawLotusFlower(
+              lCtx,
+              f.rx * lw,
+              f.ry * lh,
+              f.size,
+              f.currentBloom,
+              f.outer,
+              f.inner,
+              f.core
+            );
+          });
+
+          requestAnimationFrame(renderLotuses);
+        }
+        renderLotuses();
+      }
+
+      /* 6. LIVE FLOATING PASTEL SILK LANTERNS & MIRROR REFLECTION CANVAS */
       const lanternCanvas = document.getElementById('lantern-canvas');
       if (lanternCanvas) {
         const ctx = lanternCanvas.getContext('2d');
@@ -1874,23 +2004,23 @@
         });
 
         const lanternPalette = [
-          { core: '#fff3b0', glow: 'rgba(255, 106, 0, 0.55)', body: 'rgba(255, 122, 0, 0.72)' },
-          { core: '#e0fbfc', glow: 'rgba(0, 212, 255, 0.5)', body: 'rgba(0, 195, 255, 0.65)' },
-          { core: '#ffe5f1', glow: 'rgba(255, 117, 181, 0.5)', body: 'rgba(255, 92, 168, 0.65)' },
-          { core: '#e8fff5', glow: 'rgba(0, 245, 155, 0.48)', body: 'rgba(0, 214, 136, 0.62)' },
-          { core: '#f3e8ff', glow: 'rgba(181, 101, 255, 0.48)', body: 'rgba(166, 92, 255, 0.62)' }
+          { core: '#fffbeb', glow: 'rgba(245, 208, 138, 0.42)', body: 'rgba(255, 180, 138, 0.55)' },
+          { core: '#f0f9ff', glow: 'rgba(150, 215, 255, 0.42)', body: 'rgba(150, 215, 255, 0.52)' },
+          { core: '#fff1f2', glow: 'rgba(246, 166, 193, 0.42)', body: 'rgba(246, 166, 193, 0.52)' },
+          { core: '#f0fdf4', glow: 'rgba(140, 232, 196, 0.4)', body: 'rgba(140, 232, 196, 0.5)' },
+          { core: '#faf5ff', glow: 'rgba(200, 162, 255, 0.4)', body: 'rgba(200, 162, 255, 0.5)' }
         ];
 
-        const lanterns = Array.from({ length: 28 }, (_, i) => {
+        const lanterns = Array.from({ length: 24 }, (_, i) => {
           const c = lanternPalette[i % lanternPalette.length];
           return {
             x: Math.random() * w,
             y: Math.random() * (h * 0.85),
-            rw: 10 + Math.random() * 10,
-            rh: 14 + Math.random() * 14,
-            speedY: 0.22 + Math.random() * 0.38,
+            rw: 9 + Math.random() * 9,
+            rh: 13 + Math.random() * 12,
+            speedY: 0.2 + Math.random() * 0.34,
             swayPhase: Math.random() * Math.PI * 2,
-            swaySpeed: 0.015 + Math.random() * 0.015,
+            swaySpeed: 0.014 + Math.random() * 0.014,
             palette: c
           };
         });
@@ -1898,11 +2028,10 @@
         function drawLanterns() {
           ctx.clearRect(0, 0, w, h);
 
-          // Mirror Floor Horizon Glow (Inspired by Image 3)
           const horizonY = h * 0.88;
           const floorGrad = ctx.createLinearGradient(0, horizonY, 0, h);
-          floorGrad.addColorStop(0, 'rgba(0, 212, 255, 0.08)');
-          floorGrad.addColorStop(1, 'rgba(5, 10, 24, 0.6)');
+          floorGrad.addColorStop(0, 'rgba(200, 162, 255, 0.07)');
+          floorGrad.addColorStop(1, 'rgba(9, 8, 20, 0.6)');
           ctx.fillStyle = floorGrad;
           ctx.fillRect(0, horizonY, w, h - horizonY);
 
@@ -1910,14 +2039,13 @@
             if (!prefersReducedMotion) {
               l.y -= l.speedY;
               l.swayPhase += l.swaySpeed;
-              l.x += Math.sin(l.swayPhase) * 0.35;
+              l.x += Math.sin(l.swayPhase) * 0.32;
 
-              // Gentle breeze push away from cursor
               const dx = l.x - mouseX;
               const dy = l.y - mouseY;
               const dist = Math.hypot(dx, dy);
               if (dist < 120 && dist > 0) {
-                l.x += (dx / dist) * 1.1;
+                l.x += (dx / dist) * 1.05;
               }
 
               if (l.y < -40) {
@@ -1926,36 +2054,24 @@
               }
             }
 
-            // Outer Lantern Aura
-            const rad = l.rh * 2.2;
+            const rad = l.rh * 2.1;
             const g = ctx.createRadialGradient(l.x, l.y, 2, l.x, l.y, rad);
             g.addColorStop(0, l.palette.glow);
-            g.addColorStop(1, 'rgba(5, 10, 24, 0)');
+            g.addColorStop(1, 'rgba(9, 8, 20, 0)');
             ctx.fillStyle = g;
             ctx.beginPath();
             ctx.arc(l.x, l.y, rad, 0, Math.PI * 2);
             ctx.fill();
 
-            // Silk Lantern Body
             ctx.fillStyle = l.palette.body;
             ctx.beginPath();
             ctx.ellipse(l.x, l.y, l.rw, l.rh, 0, 0, Math.PI * 2);
             ctx.fill();
 
-            // Inner Candle Core
             ctx.fillStyle = l.palette.core;
             ctx.beginPath();
             ctx.ellipse(l.x, l.y + l.rh * 0.15, l.rw * 0.45, l.rh * 0.45, 0, 0, Math.PI * 2);
             ctx.fill();
-
-            // Mirror Reflection Beneath Horizon Line
-            if (l.y > h * 0.55 && l.y < horizonY) {
-              const reflectY = horizonY + (horizonY - l.y) * 0.35;
-              ctx.fillStyle = l.palette.glow;
-              ctx.beginPath();
-              ctx.ellipse(l.x, reflectY, l.rw * 1.1, l.rh * 0.45, 0, 0, Math.PI * 2);
-              ctx.fill();
-            }
           });
 
           requestAnimationFrame(drawLanterns);
@@ -1963,7 +2079,7 @@
         drawLanterns();
       }
 
-      /* 6. THREE.JS 3D FLOATING LANTERN POLYHEDRA & TWILIGHT PARTICLES */
+      /* 7. THREE.JS 3D FLOATING PASTEL CRYSTALS & SILK DUST */
       const canvas = document.getElementById('webgl-canvas');
       let lanternMeshMat;
 
@@ -1978,10 +2094,10 @@
           renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
           lanternMeshMat = new THREE.MeshBasicMaterial({
-            color: 0xffb703,
+            color: 0xf5d08a,
             wireframe: true,
             transparent: true,
-            opacity: 0.22
+            opacity: 0.2
           });
           const floatingNodes = [];
           const coords = [
@@ -1996,15 +2112,15 @@
             floatingNodes.push(m);
           });
 
-          const particleCount = 480;
+          const particleCount = 440;
           const posArray = new Float32Array(particleCount * 3);
           const colorArray = new Float32Array(particleCount * 3);
           const palette = [
-            new THREE.Color(0xff6a00),
-            new THREE.Color(0xffb703),
-            new THREE.Color(0xff75b5),
-            new THREE.Color(0x00d4ff),
-            new THREE.Color(0x00f59b)
+            new THREE.Color(0xffb48a),
+            new THREE.Color(0xf5d08a),
+            new THREE.Color(0xf6a6c1),
+            new THREE.Color(0x96d7ff),
+            new THREE.Color(0x8ce8c4)
           ];
 
           for (let i = 0; i < particleCount; i++) {
@@ -2023,10 +2139,10 @@
           particlesGeo.setAttribute('color', new THREE.BufferAttribute(colorArray, 3));
 
           const pMat = new THREE.PointsMaterial({
-            size: 0.052,
+            size: 0.05,
             vertexColors: true,
             transparent: true,
-            opacity: 0.72
+            opacity: 0.68
           });
           const particleCloud = new THREE.Points(particlesGeo, pMat);
           scene.add(particleCloud);
@@ -2034,8 +2150,8 @@
           let targetX = 0;
           let targetY = 0;
           window.addEventListener('mousemove', (e) => {
-            targetX = (e.clientX / window.innerWidth - 0.5) * 0.7;
-            targetY = (e.clientY / window.innerHeight - 0.5) * 0.7;
+            targetX = (e.clientX / window.innerWidth - 0.5) * 0.65;
+            targetY = (e.clientY / window.innerHeight - 0.5) * 0.65;
           });
 
           window.addEventListener('resize', () => {
@@ -2048,10 +2164,10 @@
             requestAnimationFrame(animate3D);
             if (!prefersReducedMotion) {
               floatingNodes.forEach((n, idx) => {
-                n.rotation.y += 0.003 * (idx + 1);
-                n.position.y += Math.sin(Date.now() * 0.001 + idx) * 0.0015;
+                n.rotation.y += 0.0028 * (idx + 1);
+                n.position.y += Math.sin(Date.now() * 0.001 + idx) * 0.0014;
               });
-              particleCloud.rotation.y += 0.00045;
+              particleCloud.rotation.y += 0.0004;
               camera.position.x += (targetX - camera.position.x) * 0.04;
               camera.position.y += (-targetY - camera.position.y) * 0.04;
               camera.lookAt(scene.position);
@@ -2064,50 +2180,50 @@
         }
       }
 
-      /* 7. LANTERN & METROPOLIS THEME SWITCHER */
+      /* 8. LUXURIOUS PASTEL THEME SWITCHER */
       const themes = {
+        lotus: {
+          primary: '#96d7ff',
+          secondary: '#f6a6c1',
+          tertiary: '#f5d08a',
+          quaternary: '#8ce8c4',
+          warm: '#ffb48a',
+          nodeHex: 0xf5d08a
+        },
         dusk: {
-          primary: '#00d4ff',
-          secondary: '#ff6a00',
-          tertiary: '#ffb703',
-          quaternary: '#00f59b',
-          pink: '#ff75b5',
-          nodeHex: 0xffb703
+          primary: '#c8a2ff',
+          secondary: '#ffb48a',
+          tertiary: '#f5d08a',
+          quaternary: '#96d7ff',
+          warm: '#f6a6c1',
+          nodeHex: 0xc8a2ff
         },
-        pagoda: {
-          primary: '#ffb703',
-          secondary: '#ff2a55',
-          tertiary: '#ff6a00',
-          quaternary: '#00d4ff',
-          pink: '#ff2a55',
-          nodeHex: 0xff6a00
+        jade: {
+          primary: '#8ce8c4',
+          secondary: '#96d7ff',
+          tertiary: '#f5d08a',
+          quaternary: '#a7f3d0',
+          warm: '#6ee7b7',
+          nodeHex: 0x8ce8c4
         },
-        mirror: {
-          primary: '#00f59b',
-          secondary: '#b565ff',
-          tertiary: '#00d4ff',
-          quaternary: '#ff75b5',
-          pink: '#b565ff',
-          nodeHex: 0x00f59b
-        },
-        netsec: {
-          primary: '#00f59b',
-          secondary: '#00d4ff',
-          tertiary: '#34d399',
-          quaternary: '#00ff88',
-          pink: '#00d4ff',
-          nodeHex: 0x00f59b
+        rosegold: {
+          primary: '#f6a6c1',
+          secondary: '#ffb48a',
+          tertiary: '#f5d08a',
+          quaternary: '#fbcfe8',
+          warm: '#fda4af',
+          nodeHex: 0xf6a6c1
         }
       };
 
       function applyTheme(key) {
-        const t = themes[key] || themes.dusk;
+        const t = themes[key] || themes.lotus;
         const root = document.documentElement;
-        root.style.setProperty('--lantern-sky', t.primary);
-        root.style.setProperty('--lantern-orange', t.secondary);
-        root.style.setProperty('--lantern-amber', t.tertiary);
-        root.style.setProperty('--lantern-jade', t.quaternary);
-        root.style.setProperty('--lantern-pink', t.pink);
+        root.style.setProperty('--pastel-sky', t.primary);
+        root.style.setProperty('--pastel-rose', t.secondary);
+        root.style.setProperty('--pastel-gold', t.tertiary);
+        root.style.setProperty('--pastel-mint', t.quaternary);
+        root.style.setProperty('--pastel-peach', t.warm);
         if (lanternMeshMat) lanternMeshMat.color.setHex(t.nodeHex);
 
         document.querySelectorAll('.theme-btn').forEach((b) => {
@@ -2119,7 +2235,7 @@
         btn.addEventListener('click', () => applyTheme(btn.dataset.theme));
       });
 
-      /* 8. GSAP SCROLL REVEAL */
+      /* 9. GSAP SCROLL REVEAL */
       if (window.gsap && window.ScrollTrigger && !prefersReducedMotion) {
         gsap.registerPlugin(ScrollTrigger);
         gsap.utils.toArray('.reveal-section').forEach((sec) => {
@@ -2137,7 +2253,7 @@
         });
       }
 
-      /* 9. MOBILE MENU */
+      /* 10. MOBILE MENU */
       const mobileMenuBtn = document.getElementById('mobile-menu-btn');
       const navLinks = document.getElementById('nav-links');
       mobileMenuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
@@ -2145,17 +2261,17 @@
         link.addEventListener('click', () => navLinks.classList.remove('open'));
       });
 
-      /* 10. INTERACTIVE TERMINAL */
+      /* 11. INTERACTIVE TERMINAL */
       const termOutput = document.getElementById('terminal-output');
       const termInput = document.getElementById('terminal-input');
 
       const commands = {
-        help: 'Commands: <span class="term-cmd">career</span>, <span class="term-cmd">security</span>, <span class="term-cmd">dusk</span>, <span class="term-cmd">pagoda</span>, <span class="term-cmd">mirror</span>, <span class="term-cmd">clear</span>',
+        help: 'Commands: <span class="term-cmd">career</span>, <span class="term-cmd">security</span>, <span class="term-cmd">lotus</span>, <span class="term-cmd">jade</span>, <span class="term-cmd">rosegold</span>, <span class="term-cmd">clear</span>',
         career: 'Selected Role: Application Security (AppSec) Engineer (FinTech). Explored: FinTech AppSec, Game Security & Anti-Cheat, IoT Security.',
         security: 'Focus: TLS 1.3, API signing (HMAC), OAuth 2.0/JWT, OWASP Top 10 & MASVS, Zero Trust Architecture, Post-Quantum Cryptography.',
-        dusk: 'Restored LANTERN DUSK mode — twilight sky backdrop with glowing multi-color silk lanterns.',
-        pagoda: 'Switched to CYBER PAGODA mode — golden illuminated eaves and crimson night accents.',
-        mirror: 'Switched to MIRROR GALLERY mode — jade, sky-blue, lavender & coral suspended lanterns.',
+        lotus: 'Restored SILK LOTUS pastel palette — champagne gold, rose quartz, peach blossom, mint jade & periwinkle sky.',
+        jade: 'Switched to PEARL JADE pastel palette — soft mint, mist sky & champagne gold.',
+        rosegold: 'Switched to ROSE GOLD pastel palette — blush rose, peach silk & warm gold.',
         sudo: '<span class="term-warn">ACCESS DENIED:</span> Zero Trust verification required.'
       };
 
@@ -2172,9 +2288,9 @@
         if (!cmd) return;
         printToTerminal(raw, true);
         if (cmd === 'clear') { termOutput.innerHTML = ''; return; }
-        if (cmd === 'dusk') { applyTheme('dusk'); printToTerminal(commands.dusk); return; }
-        if (cmd === 'pagoda') { applyTheme('pagoda'); printToTerminal(commands.pagoda); return; }
-        if (cmd === 'mirror') { applyTheme('mirror'); printToTerminal(commands.mirror); return; }
+        if (cmd === 'lotus') { applyTheme('lotus'); printToTerminal(commands.lotus); return; }
+        if (cmd === 'jade') { applyTheme('jade'); printToTerminal(commands.jade); return; }
+        if (cmd === 'rosegold') { applyTheme('rosegold'); printToTerminal(commands.rosegold); return; }
         if (commands[cmd]) {
           printToTerminal(commands[cmd]);
         } else {
