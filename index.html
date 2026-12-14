@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Jhayaganeish A/L Yogamanalan — CSA30203 Special Topics in Computer Network Security Chromatic Rangoli & Japanese Zen Cyber E-Portfolio" />
-  <title>JHAYAGANEISH // Chromatic Rangoli × Zen Cyber E-Portfolio</title>
+  <meta name="description" content="Jhayaganeish A/L Yogamanalan — CSA30203 Special Topics in Computer Network Security Zen Cyber E-Portfolio" />
+  <title>JHAYAGANEISH // CSA30203 Zen Cyber E-Portfolio</title>
 
   <!-- Google Fonts: Orbitron, Space Grotesk, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,30 +19,30 @@
 
   <style>
     :root {
-      /* Deep Obsidian & Moonlit Zen Indigo */
-      --bg-void: #07060e;
-      --bg-zen-pond: #07111a;
-      --glass-bg: rgba(13, 14, 26, 0.82);
+      /* Extracted Palette from Reference Zen & Forest Art */
+      --bg-deep-forest: #081718;
+      --bg-stream-teal: #0e2929;
+      --glass-bg: rgba(11, 29, 30, 0.84);
 
-      /* Rich Rangoli Colours */
-      --saffron: #ff6b00;
-      --turmeric: #ffcc00;
-      --ruby: #ff1744;
-      --magenta: #ff007f;
-      --peacock: #00f0ff;
-      --royal: #9d4edd;
-      --emerald: #00ff9d;
-      --sakura: #ff7eb6;
+      --moss-bright: #88b84b;
+      --moss-deep: #4e7c3e;
+      --sand-cream: #e8e0cf;
+      --sand-warm: #c9bfa8;
+      --lantern-gold: #f5c84c;
+      --cedar-wood: #9e4a2b;
+      --sakura-soft: #f2a8c2;
+      --stone-slate: #4c544d;
+      --mist-aqua: #5ec2b7;
 
-      /* Active Theme Tokens */
-      --primary: var(--peacock);
-      --secondary: var(--magenta);
-      --tertiary: var(--turmeric);
-      --quaternary: var(--emerald);
-      --accent-warm: var(--saffron);
+      /* Active Theme Tokens (Default: Zen Garden) */
+      --primary: var(--moss-bright);
+      --secondary: var(--sakura-soft);
+      --tertiary: var(--lantern-gold);
+      --quaternary: var(--mist-aqua);
+      --accent-wood: var(--cedar-wood);
 
-      --text-main: #f8fafc;
-      --text-muted: #cbd5e1;
+      --text-main: #f3efe6;
+      --text-muted: #c2cbc4;
       --font-display: 'Orbitron', sans-serif;
       --font-body: 'Space Grotesk', sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
@@ -55,7 +55,7 @@
     }
 
     html {
-      background-color: var(--bg-void);
+      background-color: var(--bg-deep-forest);
       color: var(--text-main);
       font-family: var(--font-body);
       overflow-x: hidden;
@@ -63,11 +63,11 @@
 
     body {
       background:
-        radial-gradient(circle at 82% 18%, rgba(255, 107, 0, 0.22) 0%, transparent 42%),
-        radial-gradient(circle at 18% 22%, rgba(255, 0, 127, 0.18) 0%, transparent 44%),
-        radial-gradient(circle at 50% 55%, rgba(157, 78, 221, 0.14) 0%, transparent 55%),
-        radial-gradient(circle at 20% 88%, rgba(0, 255, 157, 0.14) 0%, transparent 45%),
-        linear-gradient(180deg, #080712 0%, #09131d 55%, #07060e 100%);
+        radial-gradient(circle at 18% 15%, rgba(242, 168, 194, 0.12) 0%, transparent 42%),
+        radial-gradient(circle at 82% 20%, rgba(136, 184, 75, 0.14) 0%, transparent 44%),
+        radial-gradient(circle at 50% 60%, rgba(94, 194, 183, 0.1) 0%, transparent 55%),
+        radial-gradient(circle at 22% 88%, rgba(245, 200, 76, 0.09) 0%, transparent 45%),
+        linear-gradient(180deg, #071415 0%, #0d2626 52%, #081617 100%);
       min-height: 100vh;
       overflow-x: hidden;
       cursor: none;
@@ -85,12 +85,9 @@
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
       }
-      .mandala-cw, .mandala-ccw { display: none !important; }
     }
 
-    /* -----------------------------------------------------------
-       JAPANESE ZEN GARDEN BACKDROP (Raked Sand, Bamboo, Moon & Koi)
-    ----------------------------------------------------------- */
+    /* Live Zen Garden & Misty Stream Canvas */
     #zen-garden-canvas {
       position: fixed;
       inset: 0;
@@ -105,38 +102,38 @@
       pointer-events: none;
     }
 
-    /* Zen Bamboo Frame Silhouettes (Left & Right Edges) */
+    /* Subtle Bamboo Framing on Left & Right */
     .zen-bamboo-left, .zen-bamboo-right {
       position: fixed;
       top: 0;
       bottom: 0;
-      width: 110px;
+      width: 96px;
       pointer-events: none;
       z-index: 3;
-      opacity: 0.35;
+      opacity: 0.28;
     }
     .zen-bamboo-left { left: 0; }
     .zen-bamboo-right { right: 0; transform: scaleX(-1); }
 
     @media (max-width: 768px) {
-      .zen-bamboo-left, .zen-bamboo-right { width: 48px; opacity: 0.22; }
+      .zen-bamboo-left, .zen-bamboo-right { width: 44px; opacity: 0.18; }
     }
 
-    /* Interactive Water Ripple Effect on Click */
+    /* Pond Water Ripple on Click */
     .zen-ripple {
       position: fixed;
       border-radius: 50%;
       pointer-events: none;
       z-index: 890;
-      border: 2px solid var(--peacock);
-      box-shadow: 0 0 18px var(--turmeric), inset 0 0 14px var(--magenta);
+      border: 1.5px solid var(--mist-aqua);
+      box-shadow: 0 0 14px rgba(232, 224, 207, 0.35), inset 0 0 10px rgba(136, 184, 75, 0.25);
       transform: translate(-50%, -50%) scale(0);
-      animation: rippleExpand 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: rippleExpand 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     @keyframes rippleExpand {
-      0% { width: 14px; height: 14px; opacity: 0.95; transform: translate(-50%, -50%) scale(0.2); }
-      100% { width: 280px; height: 280px; opacity: 0; transform: translate(-50%, -50%) scale(1); }
+      0% { width: 14px; height: 14px; opacity: 0.9; transform: translate(-50%, -50%) scale(0.2); }
+      100% { width: 260px; height: 260px; opacity: 0; transform: translate(-50%, -50%) scale(1); }
     }
 
     /* Custom Cursor */
@@ -151,32 +148,32 @@
     }
 
     .cursor-dot {
-      width: 8px;
-      height: 8px;
-      background: var(--turmeric);
-      box-shadow: 0 0 14px var(--turmeric), 0 0 24px var(--saffron);
+      width: 7px;
+      height: 7px;
+      background: var(--lantern-gold);
+      box-shadow: 0 0 12px var(--lantern-gold);
     }
 
     .cursor-ring {
-      width: 40px;
-      height: 40px;
-      border: 1.5px solid var(--magenta);
-      box-shadow: 0 0 12px rgba(255, 0, 127, 0.35);
+      width: 38px;
+      height: 38px;
+      border: 1.5px solid var(--moss-bright);
+      box-shadow: 0 0 10px rgba(136, 184, 75, 0.25);
       transition: width 0.22s ease, height 0.22s ease, border-color 0.22s ease, background 0.22s ease;
     }
 
     .cursor-ring.hovered {
-      width: 60px;
-      height: 60px;
-      border-color: var(--peacock);
-      background: rgba(0, 240, 255, 0.12);
+      width: 56px;
+      height: 56px;
+      border-color: var(--sakura-soft);
+      background: rgba(242, 168, 194, 0.12);
     }
 
     /* Preloader */
     #preloader {
       position: fixed;
       inset: 0;
-      background: var(--bg-void);
+      background: var(--bg-deep-forest);
       z-index: 10000;
       display: flex;
       flex-direction: column;
@@ -187,18 +184,18 @@
 
     .boot-box {
       width: 100%;
-      max-width: 520px;
-      border: 1.5px solid var(--turmeric);
-      background: rgba(12, 13, 24, 0.96);
+      max-width: 500px;
+      border: 1.5px solid var(--moss-bright);
+      background: rgba(9, 23, 24, 0.96);
       padding: 1.85rem;
       border-radius: 12px;
-      box-shadow: 0 0 55px rgba(255, 107, 0, 0.28), 0 0 35px rgba(255, 0, 127, 0.2);
+      box-shadow: 0 0 45px rgba(136, 184, 75, 0.18);
     }
 
     .boot-title {
       font-family: var(--font-display);
       font-size: 0.86rem;
-      color: var(--turmeric);
+      color: var(--lantern-gold);
       letter-spacing: 2px;
       margin-bottom: 1rem;
       display: flex;
@@ -216,8 +213,8 @@
 
     .boot-bar-track {
       width: 100%;
-      height: 6px;
-      background: rgba(255, 255, 255, 0.08);
+      height: 5px;
+      background: rgba(232, 224, 207, 0.1);
       border-radius: 999px;
       overflow: hidden;
     }
@@ -225,7 +222,7 @@
     .boot-bar-fill {
       width: 0%;
       height: 100%;
-      background: linear-gradient(90deg, var(--saffron), var(--turmeric), var(--ruby), var(--magenta), var(--peacock), var(--emerald));
+      background: linear-gradient(90deg, var(--moss-deep), var(--moss-bright), var(--lantern-gold), var(--sakura-soft));
     }
 
     /* Top HUD Navigation */
@@ -240,10 +237,9 @@
       justify-content: space-between;
       align-items: center;
       gap: 0.75rem;
-      background: rgba(7, 6, 14, 0.88);
+      background: rgba(7, 20, 21, 0.88);
       backdrop-filter: blur(16px);
-      border-bottom: 2px solid transparent;
-      border-image: linear-gradient(90deg, var(--saffron), var(--turmeric), var(--magenta), var(--peacock), var(--emerald)) 1;
+      border-bottom: 1px solid rgba(136, 184, 75, 0.32);
     }
 
     .brand-logo {
@@ -251,7 +247,7 @@
       font-weight: 900;
       font-size: 0.94rem;
       letter-spacing: 2px;
-      color: var(--text-main);
+      color: var(--sand-cream);
       text-decoration: none;
       display: flex;
       align-items: center;
@@ -259,7 +255,7 @@
       white-space: nowrap;
     }
 
-    .brand-logo span { color: var(--turmeric); }
+    .brand-logo span { color: var(--moss-bright); }
 
     .nav-links {
       display: flex;
@@ -279,17 +275,17 @@
     }
 
     .nav-links a:hover, .nav-links a.active {
-      color: var(--turmeric);
-      text-shadow: 0 0 10px var(--saffron);
+      color: var(--lantern-gold);
+      text-shadow: 0 0 10px rgba(245, 200, 76, 0.45);
     }
 
-    /* Chromatic Theme Switcher */
+    /* Nature & Career Theme Switcher */
     .theme-switcher {
       display: flex;
       align-items: center;
       gap: 0.3rem;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 184, 0, 0.4);
+      background: rgba(232, 224, 207, 0.05);
+      border: 1px solid rgba(136, 184, 75, 0.35);
       padding: 0.22rem;
       border-radius: 999px;
     }
@@ -308,8 +304,8 @@
     }
 
     .theme-btn.active {
-      background: linear-gradient(90deg, var(--saffron), var(--turmeric), var(--magenta));
-      color: #05050a;
+      background: linear-gradient(90deg, var(--moss-bright), var(--lantern-gold));
+      color: #071415;
       font-weight: 700;
     }
 
@@ -319,9 +315,9 @@
       gap: 0.5rem;
       font-family: var(--font-mono);
       font-size: 0.71rem;
-      color: var(--emerald);
-      background: rgba(0, 255, 157, 0.08);
-      border: 1px solid rgba(0, 255, 157, 0.35);
+      color: var(--moss-bright);
+      background: rgba(136, 184, 75, 0.1);
+      border: 1px solid rgba(136, 184, 75, 0.35);
       padding: 0.28rem 0.6rem;
       border-radius: 6px;
       white-space: nowrap;
@@ -331,21 +327,21 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 8px var(--emerald);
-      animation: pulse 1.6s infinite;
+      background: var(--lantern-gold);
+      box-shadow: 0 0 8px var(--lantern-gold);
+      animation: pulse 1.8s infinite;
     }
 
     @keyframes pulse {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.8); }
+      50% { opacity: 0.45; transform: scale(0.8); }
     }
 
     .mobile-menu-btn {
       display: none;
       background: transparent;
-      border: 1px solid var(--turmeric);
-      color: var(--turmeric);
+      border: 1px solid var(--moss-bright);
+      color: var(--moss-bright);
       font-family: var(--font-mono);
       padding: 0.32rem 0.6rem;
       border-radius: 4px;
@@ -360,9 +356,9 @@
         left: 0;
         width: 100%;
         flex-direction: column;
-        background: rgba(7, 6, 14, 0.98);
+        background: rgba(7, 20, 21, 0.98);
         padding: 1.5rem;
-        border-bottom: 1px solid var(--turmeric);
+        border-bottom: 1px solid var(--moss-bright);
       }
       .nav-links.open { display: flex; }
       .mobile-menu-btn { display: inline-block; }
@@ -380,24 +376,36 @@
       scroll-margin-top: 72px;
     }
 
-    /* Rangoli Lotus & Zen Kintsugi Section Divider */
-    .rangoli-zen-divider {
+    /* Zen Stepping-Stone & Stream Divider */
+    .zen-stream-divider {
       width: 100%;
       max-width: 1240px;
       margin: 0 auto;
-      height: 36px;
+      height: 32px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 1rem;
+      gap: 0.9rem;
       padding: 0 5%;
     }
 
     .divider-line {
       flex: 1;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--saffron), var(--turmeric), var(--magenta), var(--peacock), transparent);
-      opacity: 0.75;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--moss-deep), var(--mist-aqua), var(--sand-warm), transparent);
+      opacity: 0.65;
+    }
+
+    .stepping-stones {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stone-pebble {
+      border-radius: 45% 55% 50% 50%;
+      background: var(--stone-slate);
+      border: 1px solid var(--moss-bright);
     }
 
     .section-header-row {
@@ -407,17 +415,17 @@
       margin-bottom: 1.8rem;
     }
 
-    .rangoli-badge-svg {
-      width: 46px;
-      height: 46px;
+    .zen-emblem-svg {
+      width: 44px;
+      height: 44px;
       flex-shrink: 0;
-      filter: drop-shadow(0 0 10px rgba(255, 184, 0, 0.5));
+      filter: drop-shadow(0 0 8px rgba(136, 184, 75, 0.35));
     }
 
     .section-kicker {
       font-family: var(--font-mono);
       font-size: 0.78rem;
-      color: var(--turmeric);
+      color: var(--moss-bright);
       letter-spacing: 2.8px;
       text-transform: uppercase;
       margin-bottom: 0.35rem;
@@ -426,21 +434,21 @@
 
     .section-heading {
       font-family: var(--font-display);
-      font-size: clamp(1.45rem, 3vw, 2.3rem);
+      font-size: clamp(1.45rem, 3vw, 2.25rem);
       font-weight: 800;
       letter-spacing: 1.2px;
-      background: linear-gradient(90deg, #ffffff 0%, var(--turmeric) 28%, var(--saffron) 52%, var(--magenta) 76%, var(--peacock) 100%);
+      background: linear-gradient(90deg, var(--sand-cream) 0%, var(--moss-bright) 48%, var(--lantern-gold) 82%, var(--sakura-soft) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     /* -----------------------------------------------------------
-       HERO SECTION — GRAND RANGOLI MANDALA + ZEN MOONLIT GARDEN
+       HERO SECTION — ZEN PAGODA LANTERN & SAKURA SANCTUARY
     ----------------------------------------------------------- */
     #hero {
       min-height: 100vh;
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 1.18fr 0.82fr;
       gap: 2rem;
       align-items: center;
       padding-top: 6.5rem;
@@ -450,52 +458,31 @@
     @media (max-width: 960px) {
       #hero {
         grid-template-columns: 1fr;
-        text-align: left;
       }
     }
 
-    .hero-mandala-stage {
+    .hero-sanctuary-stage {
       position: relative;
       display: flex;
       justify-content: center;
       align-items: center;
-      min-height: 380px;
+      min-height: 360px;
     }
 
-    .grand-rangoli-svg {
-      width: min(470px, 86vw);
-      height: min(470px, 86vw);
-      filter: drop-shadow(0 0 28px rgba(255, 107, 0, 0.35)) drop-shadow(0 0 45px rgba(255, 0, 127, 0.25));
+    .zen-pagoda-svg {
+      width: min(420px, 84vw);
+      height: min(420px, 84vw);
+      filter: drop-shadow(0 12px 32px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 24px rgba(245, 200, 76, 0.25));
       transition: transform 0.25s ease-out;
-    }
-
-    .mandala-cw {
-      animation: spinCW 45s linear infinite;
-      transform-origin: 250px 250px;
-    }
-
-    .mandala-ccw {
-      animation: spinCCW 30s linear infinite;
-      transform-origin: 250px 250px;
-    }
-
-    @keyframes spinCW {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes spinCCW {
-      from { transform: rotate(360deg); }
-      to { transform: rotate(0deg); }
     }
 
     .hero-status-pill {
       display: inline-block;
       font-family: var(--font-mono);
       font-size: 0.75rem;
-      color: var(--turmeric);
-      border: 1px solid var(--saffron);
-      background: linear-gradient(90deg, rgba(255, 107, 0, 0.22), rgba(255, 0, 127, 0.18), rgba(0, 240, 255, 0.14));
+      color: var(--sand-cream);
+      border: 1px solid var(--moss-bright);
+      background: rgba(78, 124, 62, 0.22);
       padding: 0.45rem 1rem;
       border-radius: 999px;
       margin-bottom: 1.2rem;
@@ -507,8 +494,8 @@
       font-size: clamp(2.1rem, 5.2vw, 4.4rem);
       font-weight: 900;
       letter-spacing: 3px;
-      color: #ffffff;
-      text-shadow: 0 0 26px rgba(255, 107, 0, 0.55), 0 0 42px rgba(255, 0, 127, 0.4);
+      color: var(--sand-cream);
+      text-shadow: 0 4px 24px rgba(136, 184, 75, 0.35), 0 0 36px rgba(245, 200, 76, 0.2);
       margin-bottom: 0.5rem;
     }
 
@@ -516,7 +503,7 @@
       font-family: var(--font-display);
       font-size: clamp(1rem, 2vw, 1.55rem);
       font-weight: 700;
-      background: linear-gradient(90deg, var(--saffron), var(--turmeric), var(--emerald), var(--peacock));
+      background: linear-gradient(90deg, var(--moss-bright), var(--lantern-gold), var(--sakura-soft));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       letter-spacing: 1.6px;
@@ -525,7 +512,7 @@
 
     .hero-subtitle {
       font-size: clamp(0.98rem, 1.25vw, 1.12rem);
-      color: #e2e8f0;
+      color: var(--text-muted);
       max-width: 640px;
       margin-bottom: 2rem;
       line-height: 1.78;
@@ -550,47 +537,48 @@
       letter-spacing: 1.8px;
       text-transform: uppercase;
       text-decoration: none;
-      color: #05050a;
-      background: linear-gradient(90deg, var(--saffron), var(--turmeric), var(--emerald));
+      color: #071415;
+      background: linear-gradient(90deg, var(--moss-bright), var(--lantern-gold));
       border: none;
       clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
       cursor: pointer;
       transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.25s ease;
-      box-shadow: 0 0 28px rgba(255, 107, 0, 0.48);
+      box-shadow: 0 6px 24px rgba(136, 184, 75, 0.35);
     }
 
     .btn-cyber:hover {
-      filter: brightness(1.14);
-      box-shadow: 0 0 38px rgba(0, 255, 157, 0.7);
+      filter: brightness(1.1);
+      box-shadow: 0 8px 30px rgba(245, 200, 76, 0.5);
     }
 
     .btn-cyber-outline {
-      background: rgba(255, 0, 127, 0.14);
-      color: #ffffff;
-      border: 1.5px solid var(--magenta);
-      box-shadow: 0 0 18px rgba(255, 0, 127, 0.25);
+      background: rgba(158, 74, 43, 0.22);
+      color: var(--sand-cream);
+      border: 1.5px solid var(--cedar-wood);
+      box-shadow: none;
     }
 
     .btn-cyber-outline:hover {
-      background: rgba(255, 0, 127, 0.28);
+      background: rgba(158, 74, 43, 0.38);
+      border-color: var(--lantern-gold);
     }
 
-    /* RANGOLI-BORDERED ZEN GLASS PANELS */
+    /* ZEN STONE & MOSS GLASS PANELS */
     .cyber-panel {
       position: relative;
       background: var(--glass-bg);
-      border: 1px solid rgba(255, 184, 0, 0.35);
-      border-top: 3px solid transparent;
-      border-image: linear-gradient(90deg, var(--saffron), var(--turmeric), var(--magenta), var(--peacock), var(--emerald)) 1;
+      border: 1px solid rgba(136, 184, 75, 0.28);
+      border-top: 3px solid var(--moss-bright);
+      border-radius: 10px;
       padding: 2rem;
       backdrop-filter: blur(16px);
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
     }
 
     .cyber-panel h3 {
       font-family: var(--font-display);
       font-size: 1.05rem;
-      color: var(--turmeric);
+      color: var(--lantern-gold);
       margin: 1.4rem 0 0.6rem;
       letter-spacing: 0.8px;
     }
@@ -598,7 +586,7 @@
     .cyber-panel h3:first-child { margin-top: 0; }
 
     .cyber-panel p, .cyber-panel li {
-      color: #e2e8f0;
+      color: var(--sand-cream);
       font-size: 0.98rem;
       line-height: 1.78;
       margin-bottom: 0.7rem;
@@ -609,9 +597,9 @@
       margin-bottom: 1rem;
     }
 
-    .highlight-cyan { color: var(--peacock); font-weight: 600; }
-    .highlight-magenta { color: var(--magenta); font-weight: 600; }
-    .highlight-gold { color: var(--turmeric); font-weight: 600; }
+    .highlight-moss { color: var(--moss-bright); font-weight: 600; }
+    .highlight-sakura { color: var(--sakura-soft); font-weight: 600; }
+    .highlight-gold { color: var(--lantern-gold); font-weight: 600; }
 
     /* SECTION A GRID */
     .about-layout {
@@ -627,18 +615,18 @@
 
     .holo-identity-panel {
       background: var(--glass-bg);
-      border: 1.5px solid var(--magenta);
+      border: 1.5px solid rgba(242, 168, 194, 0.35);
       padding: 1.8rem;
       clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
       backdrop-filter: blur(16px);
-      box-shadow: 0 0 30px rgba(255, 0, 127, 0.16);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
     }
 
     .holo-identity-panel::before {
-      content: "ZEN.GARDEN // UNISZA NODE";
+      content: "ZEN.SANCTUARY // UNISZA NODE";
       font-family: var(--font-mono);
       font-size: 0.72rem;
-      color: var(--turmeric);
+      color: var(--moss-bright);
       display: block;
       margin-bottom: 1rem;
       letter-spacing: 2px;
@@ -649,19 +637,19 @@
       justify-content: space-between;
       gap: 1rem;
       padding: 0.7rem 0;
-      border-bottom: 1px solid rgba(255, 184, 0, 0.15);
+      border-bottom: 1px solid rgba(232, 224, 207, 0.12);
       font-family: var(--font-mono);
       font-size: 0.8rem;
     }
 
     .telemetry-row span:first-child { color: var(--text-muted); }
-    .telemetry-row span:last-child { color: #ffffff; text-align: right; }
+    .telemetry-row span:last-child { color: var(--sand-cream); text-align: right; }
 
     /* TABLES */
     .table-scroll {
       width: 100%;
       overflow-x: auto;
-      border: 1.5px solid rgba(255, 107, 0, 0.45);
+      border: 1.5px solid rgba(136, 184, 75, 0.38);
       border-radius: 10px;
       background: var(--glass-bg);
       backdrop-filter: blur(16px);
@@ -675,7 +663,7 @@
     }
 
     th, td {
-      border: 1px solid rgba(255, 184, 0, 0.15);
+      border: 1px solid rgba(232, 224, 207, 0.12);
       padding: 0.95rem 1rem;
       text-align: left;
       vertical-align: top;
@@ -683,15 +671,15 @@
     }
 
     th {
-      background: linear-gradient(90deg, rgba(255, 107, 0, 0.25), rgba(255, 0, 127, 0.22), rgba(0, 240, 255, 0.22));
-      color: var(--turmeric);
+      background: linear-gradient(90deg, rgba(78, 124, 62, 0.35), rgba(158, 74, 43, 0.25), rgba(94, 194, 183, 0.22));
+      color: var(--lantern-gold);
       font-family: var(--font-display);
       font-size: 0.82rem;
       letter-spacing: 1px;
     }
 
-    td { color: #e2e8f0; }
-    tr:nth-child(even) td { background: rgba(7, 9, 20, 0.5); }
+    td { color: var(--sand-cream); }
+    tr:nth-child(even) td { background: rgba(7, 20, 21, 0.5); }
 
     .badge {
       display: inline-block;
@@ -701,9 +689,9 @@
       font-size: 0.75rem;
       font-weight: 700;
     }
-    .gap-min { background: rgba(0, 255, 157, 0.16); color: var(--emerald); border: 1px solid var(--emerald); }
-    .gap-mod { background: rgba(255, 184, 0, 0.16); color: var(--turmeric); border: 1px solid var(--turmeric); }
-    .gap-maj { background: rgba(255, 0, 127, 0.18); color: var(--magenta); border: 1px solid var(--magenta); }
+    .gap-min { background: rgba(136, 184, 75, 0.18); color: var(--moss-bright); border: 1px solid var(--moss-bright); }
+    .gap-mod { background: rgba(245, 200, 76, 0.18); color: var(--lantern-gold); border: 1px solid var(--lantern-gold); }
+    .gap-maj { background: rgba(242, 168, 194, 0.18); color: var(--sakura-soft); border: 1px solid var(--sakura-soft); }
 
     .dual-grid {
       display: grid;
@@ -713,30 +701,30 @@
 
     /* INTERACTIVE TERMINAL */
     .terminal-shell {
-      background: rgba(7, 10, 18, 0.95);
-      border: 1px solid var(--peacock);
+      background: rgba(6, 17, 18, 0.95);
+      border: 1px solid var(--mist-aqua);
       border-radius: 10px;
       overflow: hidden;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
       margin-top: 1.6rem;
     }
 
     .terminal-header {
-      background: linear-gradient(90deg, rgba(255, 107, 0, 0.2), rgba(15, 23, 42, 0.95));
+      background: rgba(14, 41, 41, 0.95);
       padding: 0.7rem 1.2rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid rgba(255, 184, 0, 0.3);
+      border-bottom: 1px solid rgba(136, 184, 75, 0.28);
     }
 
     .term-dots { display: flex; gap: 0.45rem; }
     .term-dots span { width: 11px; height: 11px; border-radius: 50%; }
-    .term-dots span:nth-child(1) { background: var(--ruby); }
-    .term-dots span:nth-child(2) { background: var(--turmeric); }
-    .term-dots span:nth-child(3) { background: var(--emerald); }
+    .term-dots span:nth-child(1) { background: var(--sakura-soft); }
+    .term-dots span:nth-child(2) { background: var(--lantern-gold); }
+    .term-dots span:nth-child(3) { background: var(--moss-bright); }
 
-    .term-title { font-family: var(--font-mono); font-size: 0.76rem; color: var(--turmeric); }
+    .term-title { font-family: var(--font-mono); font-size: 0.76rem; color: var(--sand-cream); }
 
     .terminal-body {
       padding: 1.1rem 1.3rem;
@@ -744,32 +732,32 @@
       font-size: 0.82rem;
       height: 215px;
       overflow-y: auto;
-      color: #cbd5e1;
+      color: var(--text-muted);
       line-height: 1.65;
     }
 
     .term-line { margin-bottom: 0.4rem; }
-    .term-cmd { color: var(--peacock); }
-    .term-success { color: var(--emerald); }
-    .term-warn { color: var(--magenta); }
+    .term-cmd { color: var(--mist-aqua); }
+    .term-success { color: var(--moss-bright); }
+    .term-warn { color: var(--sakura-soft); }
 
     .terminal-input-row {
       display: flex;
       align-items: center;
       padding: 0.75rem 1.3rem;
-      background: rgba(11, 15, 26, 0.98);
-      border-top: 1px solid rgba(0, 240, 255, 0.2);
+      background: rgba(8, 22, 23, 0.98);
+      border-top: 1px solid rgba(94, 194, 183, 0.2);
       gap: 0.6rem;
     }
 
-    .term-prompt { font-family: var(--font-mono); font-size: 0.84rem; color: var(--turmeric); white-space: nowrap; }
+    .term-prompt { font-family: var(--font-mono); font-size: 0.84rem; color: var(--lantern-gold); white-space: nowrap; }
 
     #terminal-input {
       flex: 1;
       background: transparent;
       border: none;
       outline: none;
-      color: #ffffff;
+      color: var(--sand-cream);
       font-family: var(--font-mono);
       font-size: 0.84rem;
     }
@@ -779,14 +767,14 @@
     .quick-cmd-btn {
       font-family: var(--font-mono);
       font-size: 0.72rem;
-      background: rgba(255, 107, 0, 0.14);
-      border: 1px solid var(--saffron);
-      color: var(--turmeric);
+      background: rgba(136, 184, 75, 0.14);
+      border: 1px solid var(--moss-bright);
+      color: var(--sand-cream);
       padding: 0.28rem 0.65rem;
       border-radius: 4px;
       cursor: pointer;
     }
-    .quick-cmd-btn:hover { background: rgba(255, 107, 0, 0.3); }
+    .quick-cmd-btn:hover { background: rgba(136, 184, 75, 0.28); }
 
     /* SECTION G ZEN REFLECTION */
     .reflection-list {
@@ -797,28 +785,28 @@
 
     .reflection-item {
       background: var(--glass-bg);
-      border-left: 4px solid var(--magenta);
-      border-top: 1px solid rgba(255, 184, 0, 0.18);
-      border-right: 1px solid rgba(255, 184, 0, 0.18);
-      border-bottom: 1px solid rgba(255, 184, 0, 0.18);
+      border-left: 4px solid var(--moss-bright);
+      border-top: 1px solid rgba(232, 224, 207, 0.14);
+      border-right: 1px solid rgba(232, 224, 207, 0.14);
+      border-bottom: 1px solid rgba(232, 224, 207, 0.14);
       padding: 1.4rem 1.6rem;
       backdrop-filter: blur(14px);
     }
 
-    .reflection-item:nth-child(2) { border-left-color: var(--saffron); }
-    .reflection-item:nth-child(3) { border-left-color: var(--emerald); }
-    .reflection-item:nth-child(4) { border-left-color: var(--peacock); }
-    .reflection-item:nth-child(5) { border-left-color: var(--turmeric); }
+    .reflection-item:nth-child(2) { border-left-color: var(--lantern-gold); }
+    .reflection-item:nth-child(3) { border-left-color: var(--sakura-soft); }
+    .reflection-item:nth-child(4) { border-left-color: var(--mist-aqua); }
+    .reflection-item:nth-child(5) { border-left-color: var(--cedar-wood); }
 
     .reflection-item h3 {
       font-family: var(--font-display);
       font-size: 0.98rem;
-      color: var(--turmeric);
+      color: var(--lantern-gold);
       margin-bottom: 0.5rem;
     }
 
     .reflection-item p {
-      color: #e2e8f0;
+      color: var(--sand-cream);
       font-size: 0.96rem;
       line-height: 1.75;
     }
@@ -833,7 +821,7 @@
 
     .evidence-card {
       background: var(--glass-bg);
-      border: 1.5px solid rgba(255, 184, 0, 0.35);
+      border: 1.5px solid rgba(136, 184, 75, 0.32);
       padding: 1.35rem;
       clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
       backdrop-filter: blur(14px);
@@ -842,8 +830,8 @@
 
     .evidence-card:hover {
       transform: translateY(-4px);
-      border-color: var(--magenta);
-      box-shadow: 0 12px 32px rgba(255, 0, 127, 0.24);
+      border-color: var(--lantern-gold);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     }
 
     .evidence-card img {
@@ -851,15 +839,15 @@
       height: 175px;
       object-fit: cover;
       border-radius: 4px;
-      border: 1px solid rgba(255, 184, 0, 0.35);
+      border: 1px solid rgba(232, 224, 207, 0.25);
       margin-bottom: 0.85rem;
-      background: #0b0f1c;
+      background: #081718;
     }
 
     .evidence-tag {
       font-family: var(--font-mono);
       font-size: 0.7rem;
-      color: var(--saffron);
+      color: var(--moss-bright);
       letter-spacing: 1.2px;
       text-transform: uppercase;
       display: block;
@@ -869,7 +857,7 @@
     .evidence-card h4 {
       font-family: var(--font-display);
       font-size: 1rem;
-      color: #ffffff;
+      color: var(--sand-cream);
       margin-bottom: 0.45rem;
     }
 
@@ -882,7 +870,7 @@
     .sub-heading-h {
       font-family: var(--font-display);
       font-size: 1.12rem;
-      color: var(--turmeric);
+      color: var(--lantern-gold);
       margin: 2rem 0 0.75rem;
       letter-spacing: 1px;
     }
@@ -890,8 +878,7 @@
     footer {
       text-align: center;
       padding: 2.5rem 5%;
-      border-top: 2px solid transparent;
-      border-image: linear-gradient(90deg, var(--saffron), var(--turmeric), var(--magenta), var(--peacock), var(--emerald)) 1;
+      border-top: 1px solid rgba(136, 184, 75, 0.25);
       font-family: var(--font-mono);
       font-size: 0.78rem;
       color: var(--text-muted);
@@ -901,35 +888,35 @@
   </style>
 </head>
 <body>
-  <!-- Live 2D Zen Koi Pond, Raked Sand Waves & Cherry Blossom Canvas -->
+  <!-- Live 2D Zen Garden Canvas (Raked Sand, Stepping Stones, Glowing Fireflies, Sakura & Ginkgo Leaves) -->
   <canvas id="zen-garden-canvas" aria-hidden="true"></canvas>
 
-  <!-- Three.js 3D Rangoli Sculpture & Zen Floating Stones Canvas -->
+  <!-- Three.js 3D Floating Zen Stones & Forest Spirit Orbs -->
   <canvas id="webgl-canvas" aria-hidden="true"></canvas>
 
-  <!-- Zen Bamboo Silhouettes Framing Left & Right Viewport Edges -->
+  <!-- Subtle Bamboo Framing -->
   <svg class="zen-bamboo-left" viewBox="0 0 120 800" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <line x1="26" y1="0" x2="26" y2="800" stroke="#00ff9d" stroke-width="5" />
-    <line x1="20" y1="140" x2="32" y2="140" stroke="#ffb800" stroke-width="3" />
-    <line x1="20" y1="310" x2="32" y2="310" stroke="#ffb800" stroke-width="3" />
-    <line x1="20" y1="490" x2="32" y2="490" stroke="#ffb800" stroke-width="3" />
-    <line x1="20" y1="660" x2="32" y2="660" stroke="#ffb800" stroke-width="3" />
-    <path d="M26 140 Q65 115 88 128 Q60 142 26 140 Z" fill="#00ff9d" />
-    <path d="M26 310 Q72 285 95 298 Q62 314 26 310 Z" fill="#00f0ff" />
-    <path d="M26 490 Q68 465 92 478 Q60 494 26 490 Z" fill="#00ff9d" />
-    <line x1="58" y1="0" x2="54" y2="800" stroke="#00f0ff" stroke-width="3" opacity="0.7" />
-    <path d="M56 220 Q92 195 112 208 Q84 224 56 220 Z" fill="#ff7eb6" />
-    <path d="M55 570 Q90 545 110 558 Q82 574 55 570 Z" fill="#ffb800" />
+    <line x1="26" y1="0" x2="26" y2="800" stroke="#4e7c3e" stroke-width="5" />
+    <line x1="20" y1="140" x2="32" y2="140" stroke="#88b84b" stroke-width="3" />
+    <line x1="20" y1="310" x2="32" y2="310" stroke="#88b84b" stroke-width="3" />
+    <line x1="20" y1="490" x2="32" y2="490" stroke="#88b84b" stroke-width="3" />
+    <line x1="20" y1="660" x2="32" y2="660" stroke="#88b84b" stroke-width="3" />
+    <path d="M26 140 Q65 115 88 128 Q60 142 26 140 Z" fill="#88b84b" />
+    <path d="M26 310 Q72 285 95 298 Q62 314 26 310 Z" fill="#4e7c3e" />
+    <path d="M26 490 Q68 465 92 478 Q60 494 26 490 Z" fill="#88b84b" />
+    <line x1="56" y1="0" x2="52" y2="800" stroke="#4e7c3e" stroke-width="3" opacity="0.65" />
+    <path d="M54 220 Q90 195 110 208 Q82 224 54 220 Z" fill="#f2a8c2" />
+    <path d="M53 570 Q88 545 108 558 Q80 574 53 570 Z" fill="#88b84b" />
   </svg>
 
   <svg class="zen-bamboo-right" viewBox="0 0 120 800" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <line x1="26" y1="0" x2="26" y2="800" stroke="#00ff9d" stroke-width="5" />
-    <line x1="20" y1="160" x2="32" y2="160" stroke="#ffb800" stroke-width="3" />
-    <line x1="20" y1="340" x2="32" y2="340" stroke="#ffb800" stroke-width="3" />
-    <line x1="20" y1="520" x2="32" y2="520" stroke="#ffb800" stroke-width="3" />
-    <path d="M26 160 Q65 135 88 148 Q60 162 26 160 Z" fill="#00ff9d" />
-    <path d="M26 340 Q72 315 95 328 Q62 344 26 340 Z" fill="#ff7eb6" />
-    <path d="M26 520 Q68 495 92 508 Q60 524 26 520 Z" fill="#00f0ff" />
+    <line x1="26" y1="0" x2="26" y2="800" stroke="#4e7c3e" stroke-width="5" />
+    <line x1="20" y1="160" x2="32" y2="160" stroke="#88b84b" stroke-width="3" />
+    <line x1="20" y1="340" x2="32" y2="340" stroke="#88b84b" stroke-width="3" />
+    <line x1="20" y1="520" x2="32" y2="520" stroke="#88b84b" stroke-width="3" />
+    <path d="M26 160 Q65 135 88 148 Q60 162 26 160 Z" fill="#88b84b" />
+    <path d="M26 340 Q72 315 95 328 Q62 344 26 340 Z" fill="#f2a8c2" />
+    <path d="M26 520 Q68 495 92 508 Q60 524 26 520 Z" fill="#88b84b" />
   </svg>
 
   <!-- Custom Cursor -->
@@ -940,7 +927,7 @@
   <div id="preloader" role="status" aria-live="polite">
     <div class="boot-box">
       <div class="boot-title">
-        <span>JHAYAGANEISH // RANGOLI × ZEN OS</span>
+        <span>JHAYAGANEISH // ZEN SANCTUARY OS</span>
         <span id="boot-percent">0%</span>
       </div>
       <div class="boot-log" id="boot-log"></div>
@@ -950,7 +937,7 @@
     </div>
   </div>
 
-  <!-- HUD Navigation mapped directly to Rubric Sections A–H + Chromatic Theme Switcher -->
+  <!-- HUD Navigation mapped directly to Rubric Sections A–H + Palette Switcher -->
   <header class="hud-nav">
     <a href="#hero" class="brand-logo magnetic">JHAYA<span>//</span>CSA30203</a>
 
@@ -966,11 +953,11 @@
     </nav>
 
     <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
-      <div class="theme-switcher" role="group" aria-label="Chromatic Theme Switcher">
-        <button class="theme-btn active" data-theme="chromatic">RANGOLI ZEN</button>
+      <div class="theme-switcher" role="group" aria-label="Zen Theme Switcher">
+        <button class="theme-btn active" data-theme="zen">ZEN GARDEN</button>
+        <button class="theme-btn" data-theme="moss">MOSS FOREST</button>
         <button class="theme-btn" data-theme="fintech">FINTECH GOLD</button>
-        <button class="theme-btn" data-theme="gaming">GAMING NEON</button>
-        <button class="theme-btn" data-theme="netsec">NETSEC EMERALD</button>
+        <button class="theme-btn" data-theme="gaming">GAMING MIST</button>
       </div>
       <div class="hud-telemetry" title="Live Malaysia Standard Time (UTC+8)">
         <span class="pulse-dot"></span>
@@ -981,7 +968,7 @@
   </header>
 
   <main>
-    <!-- HERO SECTION: FULL-COLOUR RANGOLI MANDALA + JAPANESE ZEN GARDEN UNIVERSE -->
+    <!-- HERO SECTION: ZEN PAGODA LANTERN, RAKED SAND & CHERRY BLOSSOMS -->
     <section id="hero">
       <div>
         <div class="hero-status-pill">CSA30203 SPECIAL TOPICS IN COMPUTER NETWORK SECURITY &bull; INDIVIDUAL E-PORTFOLIO</div>
@@ -996,104 +983,87 @@
         </div>
       </div>
 
-      <!-- High-Contrast 16-Petal Vibrant Rangoli Mandala Sculpture (Pure Geometry, Zero Foreign Alphabets) -->
-      <div class="hero-mandala-stage" aria-hidden="true">
-        <svg class="grand-rangoli-svg" id="hero-mandala" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Japanese Zen Pagoda Lantern, Raked Sand Mound & Sakura Canopy Illustration (Zero Alphabets) -->
+      <div class="hero-sanctuary-stage" aria-hidden="true">
+        <svg class="zen-pagoda-svg" id="hero-sanctuary" viewBox="0 0 460 460" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <radialGradient id="rangoliGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#ffcc00" stop-opacity="0.45" />
-              <stop offset="45%" stop-color="#ff007f" stop-opacity="0.22" />
-              <stop offset="80%" stop-color="#00f0ff" stop-opacity="0.12" />
-              <stop offset="100%" stop-color="#07060e" stop-opacity="0" />
+            <radialGradient id="lanternGlow" cx="50%" cy="46%" r="48%">
+              <stop offset="0%" stop-color="#f5c84c" stop-opacity="0.45" />
+              <stop offset="55%" stop-color="#88b84b" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="#081718" stop-opacity="0" />
             </radialGradient>
-            <linearGradient id="petalGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#ff6b00" />
-              <stop offset="50%" stop-color="#ffcc00" />
-              <stop offset="100%" stop-color="#ff007f" />
-            </linearGradient>
-            <linearGradient id="petalGrad2" x1="0%" y1="100%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#00f0ff" />
-              <stop offset="50%" stop-color="#9d4edd" />
-              <stop offset="100%" stop-color="#00ff9d" />
+            <linearGradient id="cedarRoof" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#b85a35" />
+              <stop offset="100%" stop-color="#6e311b" />
             </linearGradient>
           </defs>
 
-          <!-- Ambient Rangoli Aura -->
-          <circle cx="250" cy="250" r="240" fill="url(#rangoliGlow)" />
+          <!-- Ambient Lantern & Forest Mist Glow -->
+          <circle cx="230" cy="220" r="210" fill="url(#lanternGlow)" />
 
-          <!-- Outer Clockwise Rotating Rangoli Ring -->
-          <g class="mandala-cw">
-            <circle cx="250" cy="250" r="228" stroke="#ffcc00" stroke-width="2" stroke-dasharray="6 10" />
-            <circle cx="250" cy="250" r="212" stroke="#ff6b00" stroke-width="1.5" />
+          <!-- Raked Sand Base Oval (Karesansui) -->
+          <ellipse cx="230" cy="365" rx="185" ry="52" fill="#e8e0cf" fill-opacity="0.14" stroke="#c9bfa8" stroke-width="1.4" />
+          <ellipse cx="230" cy="365" rx="145" ry="38" stroke="#e8e0cf" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="10 6" />
+          <ellipse cx="230" cy="365" rx="102" ry="25" stroke="#88b84b" stroke-opacity="0.45" stroke-width="1.2" />
 
-            <!-- 16 Outer Lotus Petals -->
-            <g stroke="url(#petalGrad1)" stroke-width="2" fill="rgba(255, 107, 0, 0.12)">
-              <path d="M250 22 Q272 70 250 112 Q228 70 250 22 Z" />
-              <path d="M250 22 Q272 70 250 112 Q228 70 250 22 Z" transform="rotate(22.5 250 250)" />
-              <path d="M250 22 Q272 70 250 112 Q228 70 250 22 Z" transform="rotate(45 250 250)" />
-              <path d="M250 22 Q272 70 250 112 Q228 70 250 22 Z" transform="rotate(67.5 250 250)" />
-              <path d="M250 22 Q272 70 250 112 Q228 70 250 22 Z" transform="rotate(90 250 250)" />
-              <path d="M250 22 Q272 70 250 112 Q228 70 250 22 Z" transform="rotate(112.5 250 250)" />
-              <path d="M250 22 Q272 70 250 112 Q228 70 250 22 Z" transform="rotate(135 250 250)" />
-              <path d="M250 22 Q272 70 250 112 Q228 70 250 22 Z" transform="rotate(157.5 250 250)" />
-              <path d="M250 22 Q272 70 250 112 Q228 70 250 22 Z" transform="rotate(180 250 250)" />
-              <path d="M250 22 Q272 70 250 112 Q228 70 250 22 Z" transform="rotate(202.5 250 250)" />
-              <path d="M250 22 Q272 70 250 112 Q228 70 250 22 Z" transform="rotate(225 250 250)" />
-              <path d="M250 22 Q272 70 250 112 Q228 70 250 22 Z" transform="rotate(247.5 250 250)" />
-              <path d="M250 22 Q272 70 250 112 Q228 70 250 22 Z" transform="rotate(270 250 250)" />
-              <path d="M250 22 Q272 70 250 112 Q228 70 250 22 Z" transform="rotate(292.5 250 250)" />
-              <path d="M250 22 Q272 70 250 112 Q228 70 250 22 Z" transform="rotate(315 250 250)" />
-              <path d="M250 22 Q272 70 250 112 Q228 70 250 22 Z" transform="rotate(337.5 250 250)" />
-            </g>
+          <!-- Garden Moss Stones Around Pagoda -->
+          <ellipse cx="105" cy="348" rx="28" ry="18" fill="#3b423c" stroke="#88b84b" stroke-width="1.4" />
+          <ellipse cx="352" cy="352" rx="32" ry="20" fill="#3b423c" stroke="#4e7c3e" stroke-width="1.4" />
+          <ellipse cx="145" cy="382" rx="18" ry="11" fill="#4c544d" />
+          <ellipse cx="315" cy="380" rx="20" ry="12" fill="#4c544d" />
 
-            <!-- Interlocking Rangoli Star Polygons -->
-            <polygon points="250,62 412,156 412,344 250,438 88,344 88,156" stroke="#ff007f" stroke-width="2" />
-            <polygon points="250,62 412,156 412,344 250,438 88,344 88,156" stroke="#00f0ff" stroke-width="2" transform="rotate(30 250 250)" />
+          <!-- Pagoda Stone & Cedar Base -->
+          <polygon points="175,342 285,342 272,324 188,324" fill="url(#cedarRoof)" stroke="#f5c84c" stroke-width="1.2" />
+          <rect x="196" y="264" width="68" height="60" fill="#172b2a" stroke="#9e4a2b" stroke-width="2" />
+          <!-- Warm Glowing Lantern Core Window -->
+          <rect x="210" y="274" width="40" height="42" rx="3" fill="#f5c84c" fill-opacity="0.88" />
+          <line x1="230" y1="274" x2="230" y2="316" stroke="#6e311b" stroke-width="2" />
+          <line x1="210" y1="295" x2="250" y2="295" stroke="#6e311b" stroke-width="2" />
+
+          <!-- Lower Cedar Pagoda Roof -->
+          <path d="M148 266 Q230 248 312 266 L282 236 L178 236 Z" fill="url(#cedarRoof)" stroke="#f5c84c" stroke-width="1.4" />
+
+          <!-- Upper Lantern Chamber -->
+          <rect x="204" y="198" width="52" height="38" fill="#172b2a" stroke="#9e4a2b" stroke-width="1.8" />
+          <rect x="215" y="205" width="30" height="24" rx="2" fill="#f5c84c" fill-opacity="0.82" />
+
+          <!-- Upper Cedar Pagoda Roof -->
+          <path d="M164 200 Q230 184 296 200 L268 172 L192 172 Z" fill="url(#cedarRoof)" stroke="#f5c84c" stroke-width="1.4" />
+
+          <!-- Golden Finial Spire (Sorin) -->
+          <polygon points="212,172 248,172 230,136" fill="#f5c84c" stroke="#9e4a2b" stroke-width="1.2" />
+          <circle cx="230" cy="128" r="7" fill="#f5c84c" />
+
+          <!-- Floating Sakura Blossom Clusters Framing Top Corners -->
+          <g fill="#f2a8c2" fill-opacity="0.78">
+            <circle cx="115" cy="120" r="24" />
+            <circle cx="142" cy="108" r="20" />
+            <circle cx="96" cy="138" r="18" />
+            <circle cx="348" cy="126" r="22" />
+            <circle cx="322" cy="112" r="18" />
+            <circle cx="366" cy="144" r="16" />
           </g>
-
-          <!-- Inner Counter-Rotating Rangoli & Zen Enso Ring -->
-          <g class="mandala-ccw">
-            <circle cx="250" cy="250" r="142" stroke="#00ff9d" stroke-width="2.2" stroke-dasharray="14 8" />
-            <g stroke="url(#petalGrad2)" stroke-width="2" fill="rgba(0, 240, 255, 0.14)">
-              <path d="M250 110 Q276 155 250 192 Q224 155 250 110 Z" />
-              <path d="M250 110 Q276 155 250 192 Q224 155 250 110 Z" transform="rotate(45 250 250)" />
-              <path d="M250 110 Q276 155 250 192 Q224 155 250 110 Z" transform="rotate(90 250 250)" />
-              <path d="M250 110 Q276 155 250 192 Q224 155 250 110 Z" transform="rotate(135 250 250)" />
-              <path d="M250 110 Q276 155 250 192 Q224 155 250 110 Z" transform="rotate(180 250 250)" />
-              <path d="M250 110 Q276 155 250 192 Q224 155 250 110 Z" transform="rotate(225 250 250)" />
-              <path d="M250 110 Q276 155 250 192 Q224 155 250 110 Z" transform="rotate(270 250 250)" />
-              <path d="M250 110 Q276 155 250 192 Q224 155 250 110 Z" transform="rotate(315 250 250)" />
-            </g>
-            <rect x="172" y="172" width="156" height="156" stroke="#ffcc00" stroke-width="1.8" />
-            <rect x="172" y="172" width="156" height="156" stroke="#ff1744" stroke-width="1.8" transform="rotate(45 250 250)" />
-          </g>
-
-          <!-- Radiant Rangoli Bindu Center Core -->
-          <circle cx="250" cy="250" r="54" stroke="#ff007f" stroke-width="2.5" fill="rgba(255, 0, 127, 0.16)" />
-          <circle cx="250" cy="250" r="32" stroke="#ffcc00" stroke-width="2.5" fill="rgba(255, 204, 0, 0.25)" />
-          <circle cx="250" cy="250" r="12" fill="#00f0ff" />
         </svg>
       </div>
     </section>
 
-    <!-- Rangoli-Zen Divider -->
-    <div class="rangoli-zen-divider" aria-hidden="true">
+    <!-- Zen Stepping-Stone & Stream Divider -->
+    <div class="zen-stream-divider" aria-hidden="true">
       <div class="divider-line"></div>
-      <svg width="26" height="26" viewBox="0 0 40 40" fill="none">
-        <polygon points="20,2 38,20 20,38 2,20" stroke="#ffcc00" stroke-width="2" fill="rgba(255,107,0,0.25)" />
-        <circle cx="20" cy="20" r="6" fill="#ff007f" />
-      </svg>
+      <div class="stepping-stones">
+        <span class="stone-pebble" style="width:12px; height:9px;"></span>
+        <span class="stone-pebble" style="width:18px; height:12px;"></span>
+        <span class="stone-pebble" style="width:12px; height:9px;"></span>
+      </div>
       <div class="divider-line"></div>
     </div>
 
     <!-- SECTION A: Academic Background, Interests and Career Direction -->
     <section id="sec-a" class="reveal-section">
       <div class="section-header-row">
-        <svg class="rangoli-badge-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
-          <circle cx="30" cy="30" r="26" stroke="#ff6b00" stroke-width="1.8" stroke-dasharray="4 3" />
-          <polygon points="30,6 54,30 30,54 6,30" stroke="#ffcc00" stroke-width="2" fill="rgba(255,204,0,0.18)" />
-          <polygon points="30,6 54,30 30,54 6,30" stroke="#00f0ff" stroke-width="1.5" transform="rotate(45 30 30)" />
-          <circle cx="30" cy="30" r="7" fill="#ff007f" />
+        <svg class="zen-emblem-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+          <circle cx="30" cy="30" r="24" stroke="#88b84b" stroke-width="2.2" stroke-dasharray="110 18" />
+          <ellipse cx="30" cy="34" rx="14" ry="9" fill="#4c544d" stroke="#f5c84c" stroke-width="1.5" />
         </svg>
         <div>
           <span class="section-kicker">SECTION A // PROFILE &amp; DIRECTION</span>
@@ -1105,7 +1075,7 @@
         <div class="cyber-panel">
           <h3>1. Current Academic Background</h3>
           <p>
-            I am <span class="highlight-gold">Jhayaganeish A/L Yogamanalan</span>, an undergraduate Bachelor of Computer Science student at the Faculty of Informatics and Computing (FIK), <span class="highlight-cyan">Universiti Sultan Zainal Abidin (UniSZA)</span>, Malaysia. My core academic foundation covers <em>Computer Network Security (CSA30203)</em>, <em>Cybersecurity</em>, <em>Distributed Systems</em>, <em>Operating Systems</em>, <em>Database Systems</em>, <em>Mobile Application Development</em>, and <em>Algorithm Design and Analysis</em>.
+            I am <span class="highlight-gold">Jhayaganeish A/L Yogamanalan</span>, an undergraduate Bachelor of Computer Science student at the Faculty of Informatics and Computing (FIK), <span class="highlight-moss">Universiti Sultan Zainal Abidin (UniSZA)</span>, Malaysia. My core academic foundation covers <em>Computer Network Security (CSA30203)</em>, <em>Cybersecurity</em>, <em>Distributed Systems</em>, <em>Operating Systems</em>, <em>Database Systems</em>, <em>Mobile Application Development</em>, and <em>Algorithm Design and Analysis</em>.
           </p>
 
           <h3>2. Computing Areas That Interest Me</h3>
@@ -1128,7 +1098,7 @@
 
           <h3>5. Initial Career Aspiration</h3>
           <p>
-            My initial career aspiration is to become an <span class="highlight-magenta">Application Security (AppSec) Engineer</span> in the <span class="highlight-gold">FinTech and digital banking sector</span>, safeguarding financial APIs, user authentication flows, and payment platforms.
+            My initial career aspiration is to become an <span class="highlight-sakura">Application Security (AppSec) Engineer</span> in the <span class="highlight-gold">FinTech and digital banking sector</span>, safeguarding financial APIs, user authentication flows, and payment platforms.
           </p>
         </div>
 
@@ -1155,52 +1125,52 @@
           </div>
           <div class="telemetry-row" style="border-bottom:none;">
             <span>SECTOR FOCUS</span>
-            <span style="color:var(--emerald);">FinTech &amp; Connected Systems</span>
+            <span style="color:var(--moss-bright);">FinTech &amp; Connected Systems</span>
           </div>
 
           <!-- Interactive Terminal -->
           <div class="terminal-shell">
             <div class="terminal-header">
               <div class="term-dots"><span></span><span></span><span></span></div>
-              <div class="term-title">jhaya@zen-garden:~</div>
+              <div class="term-title">jhaya@zen-sanctuary:~</div>
             </div>
             <div class="terminal-body" id="terminal-output" aria-live="polite">
-              <div class="term-line term-success">JHAYA//OS Rangoli × Zen Shell Active.</div>
+              <div class="term-line term-success">JHAYA//OS Zen Sanctuary Shell Ready.</div>
               <div class="term-line">Type <span class="term-cmd">'help'</span> or click a command below.</div>
             </div>
             <div class="terminal-input-row">
               <span class="term-prompt">$</span>
-              <input type="text" id="terminal-input" placeholder="help, career, security, fintech, gaming, zen..." autocomplete="off" aria-label="Terminal Command Input" />
+              <input type="text" id="terminal-input" placeholder="help, career, security, moss, fintech, gaming..." autocomplete="off" aria-label="Terminal Command Input" />
             </div>
           </div>
           <div class="quick-cmds">
             <button class="quick-cmd-btn" data-cmd="help">help</button>
             <button class="quick-cmd-btn" data-cmd="career">career</button>
             <button class="quick-cmd-btn" data-cmd="security">security</button>
+            <button class="quick-cmd-btn" data-cmd="moss">moss</button>
             <button class="quick-cmd-btn" data-cmd="fintech">fintech</button>
-            <button class="quick-cmd-btn" data-cmd="gaming">gaming</button>
             <button class="quick-cmd-btn" data-cmd="clear">clear</button>
           </div>
         </aside>
       </div>
     </section>
 
-    <div class="rangoli-zen-divider" aria-hidden="true">
+    <div class="zen-stream-divider" aria-hidden="true">
       <div class="divider-line"></div>
-      <svg width="26" height="26" viewBox="0 0 40 40" fill="none">
-        <circle cx="20" cy="20" r="14" stroke="#00f0ff" stroke-width="2" />
-        <polygon points="20,6 34,20 20,34 6,20" fill="#ff6b00" />
-      </svg>
+      <div class="stepping-stones">
+        <span class="stone-pebble" style="width:12px; height:9px;"></span>
+        <span class="stone-pebble" style="width:18px; height:12px;"></span>
+        <span class="stone-pebble" style="width:12px; height:9px;"></span>
+      </div>
       <div class="divider-line"></div>
     </div>
 
     <!-- SECTION B: Career Exploration (3 Pathways) -->
     <section id="sec-b" class="reveal-section">
       <div class="section-header-row">
-        <svg class="rangoli-badge-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
-          <circle cx="30" cy="30" r="25" stroke="#ff007f" stroke-width="2" />
-          <polygon points="30,8 49,41 11,41" stroke="#ffcc00" stroke-width="1.8" fill="rgba(255,0,127,0.2)" />
-          <polygon points="30,52 49,19 11,19" stroke="#00ff9d" stroke-width="1.8" />
+        <svg class="zen-emblem-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+          <circle cx="30" cy="30" r="24" stroke="#f5c84c" stroke-width="2" stroke-dasharray="105 20" />
+          <path d="M18 38 Q30 20 42 38" stroke="#88b84b" stroke-width="2.2" />
         </svg>
         <div>
           <span class="section-kicker">SECTION B // PATHWAY ANALYSIS</span>
@@ -1208,7 +1178,7 @@
         </div>
       </div>
 
-      <p style="color:#e2e8f0; margin-bottom:1.25rem;">
+      <p style="color:var(--sand-cream); margin-bottom:1.25rem;">
         Comparative investigation of three computing career pathways that integrate network and application security across financial systems, online gaming, and IoT hardware:
       </p>
 
@@ -1264,22 +1234,22 @@
       </div>
     </section>
 
-    <div class="rangoli-zen-divider" aria-hidden="true">
+    <div class="zen-stream-divider" aria-hidden="true">
       <div class="divider-line"></div>
-      <svg width="26" height="26" viewBox="0 0 40 40" fill="none">
-        <polygon points="20,2 38,20 20,38 2,20" stroke="#ff007f" stroke-width="2" fill="rgba(0,240,255,0.25)" />
-        <circle cx="20" cy="20" r="6" fill="#ffcc00" />
-      </svg>
+      <div class="stepping-stones">
+        <span class="stone-pebble" style="width:12px; height:9px;"></span>
+        <span class="stone-pebble" style="width:18px; height:12px;"></span>
+        <span class="stone-pebble" style="width:12px; height:9px;"></span>
+      </div>
       <div class="divider-line"></div>
     </div>
 
     <!-- SECTION C: Selected Career and Relevance to Network Security -->
     <section id="sec-c" class="reveal-section">
       <div class="section-header-row">
-        <svg class="rangoli-badge-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
-          <circle cx="30" cy="30" r="25" stroke="#00f0ff" stroke-width="2" />
-          <rect x="14" y="14" width="32" height="32" stroke="#ff6b00" stroke-width="1.8" />
-          <rect x="14" y="14" width="32" height="32" stroke="#ffcc00" stroke-width="1.8" transform="rotate(45 30 30)" />
+        <svg class="zen-emblem-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+          <circle cx="30" cy="30" r="24" stroke="#5ec2b7" stroke-width="2" stroke-dasharray="105 20" />
+          <circle cx="30" cy="30" r="10" stroke="#f2a8c2" stroke-width="2" />
         </svg>
         <div>
           <span class="section-kicker">SECTION C // ROLE DEEP DIVE</span>
@@ -1311,22 +1281,22 @@
       </div>
     </section>
 
-    <div class="rangoli-zen-divider" aria-hidden="true">
+    <div class="zen-stream-divider" aria-hidden="true">
       <div class="divider-line"></div>
-      <svg width="26" height="26" viewBox="0 0 40 40" fill="none">
-        <circle cx="20" cy="20" r="14" stroke="#00ff9d" stroke-width="2" />
-        <polygon points="20,6 34,20 20,34 6,20" fill="#ff007f" />
-      </svg>
+      <div class="stepping-stones">
+        <span class="stone-pebble" style="width:12px; height:9px;"></span>
+        <span class="stone-pebble" style="width:18px; height:12px;"></span>
+        <span class="stone-pebble" style="width:12px; height:9px;"></span>
+      </div>
       <div class="divider-line"></div>
     </div>
 
     <!-- SECTION D: Future Prospects and Emerging Developments -->
     <section id="sec-d" class="reveal-section">
       <div class="section-header-row">
-        <svg class="rangoli-badge-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
-          <circle cx="30" cy="30" r="25" stroke="#00ff9d" stroke-width="2" />
-          <polygon points="30,6 54,30 30,54 6,30" stroke="#ff007f" stroke-width="2" fill="rgba(0,255,157,0.16)" />
-          <circle cx="30" cy="30" r="8" fill="#ffcc00" />
+        <svg class="zen-emblem-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+          <circle cx="30" cy="30" r="24" stroke="#f2a8c2" stroke-width="2" stroke-dasharray="105 20" />
+          <path d="M20 40 L30 18 L40 40" stroke="#88b84b" stroke-width="2" />
         </svg>
         <div>
           <span class="section-kicker">SECTION D // FUTURE HORIZON</span>
@@ -1362,22 +1332,22 @@
       </div>
     </section>
 
-    <div class="rangoli-zen-divider" aria-hidden="true">
+    <div class="zen-stream-divider" aria-hidden="true">
       <div class="divider-line"></div>
-      <svg width="26" height="26" viewBox="0 0 40 40" fill="none">
-        <polygon points="20,2 38,20 20,38 2,20" stroke="#ffcc00" stroke-width="2" fill="rgba(255,107,0,0.25)" />
-        <circle cx="20" cy="20" r="6" fill="#00f0ff" />
-      </svg>
+      <div class="stepping-stones">
+        <span class="stone-pebble" style="width:12px; height:9px;"></span>
+        <span class="stone-pebble" style="width:18px; height:12px;"></span>
+        <span class="stone-pebble" style="width:12px; height:9px;"></span>
+      </div>
       <div class="divider-line"></div>
     </div>
 
     <!-- SECTION E: Transferable Skills and Competency Gaps -->
     <section id="sec-e" class="reveal-section">
       <div class="section-header-row">
-        <svg class="rangoli-badge-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
-          <circle cx="30" cy="30" r="25" stroke="#ffcc00" stroke-width="2" />
-          <polygon points="30,8 49,41 11,41" stroke="#00f0ff" stroke-width="1.8" />
-          <polygon points="30,52 49,19 11,19" stroke="#ff007f" stroke-width="1.8" />
+        <svg class="zen-emblem-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+          <circle cx="30" cy="30" r="24" stroke="#88b84b" stroke-width="2" stroke-dasharray="105 20" />
+          <rect x="20" y="20" width="20" height="20" stroke="#f5c84c" stroke-width="1.8" />
         </svg>
         <div>
           <span class="section-kicker">SECTION E // READINESS AUDIT</span>
@@ -1385,7 +1355,7 @@
         </div>
       </div>
 
-      <p style="color:#e2e8f0; margin-bottom:1.25rem;">
+      <p style="color:var(--sand-cream); margin-bottom:1.25rem;">
         Self-evaluation comparing my current technical and professional capabilities against the industry requirements of a FinTech Application Security Engineer:
       </p>
 
@@ -1448,22 +1418,22 @@
       </div>
     </section>
 
-    <div class="rangoli-zen-divider" aria-hidden="true">
+    <div class="zen-stream-divider" aria-hidden="true">
       <div class="divider-line"></div>
-      <svg width="26" height="26" viewBox="0 0 40 40" fill="none">
-        <circle cx="20" cy="20" r="14" stroke="#ff6b00" stroke-width="2" />
-        <polygon points="20,6 34,20 20,34 6,20" fill="#00ff9d" />
-      </svg>
+      <div class="stepping-stones">
+        <span class="stone-pebble" style="width:12px; height:9px;"></span>
+        <span class="stone-pebble" style="width:18px; height:12px;"></span>
+        <span class="stone-pebble" style="width:12px; height:9px;"></span>
+      </div>
       <div class="divider-line"></div>
     </div>
 
     <!-- SECTION F: Personal Career Development Plan -->
     <section id="sec-f" class="reveal-section">
       <div class="section-header-row">
-        <svg class="rangoli-badge-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
-          <circle cx="30" cy="30" r="25" stroke="#ff6b00" stroke-width="2" />
-          <rect x="14" y="14" width="32" height="32" stroke="#00ff9d" stroke-width="1.8" />
-          <rect x="14" y="14" width="32" height="32" stroke="#ff007f" stroke-width="1.8" transform="rotate(45 30 30)" />
+        <svg class="zen-emblem-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+          <circle cx="30" cy="30" r="24" stroke="#9e4a2b" stroke-width="2.2" />
+          <circle cx="30" cy="30" r="12" stroke="#88b84b" stroke-width="2" />
         </svg>
         <div>
           <span class="section-kicker">SECTION F // ACTION ROADMAP</span>
@@ -1471,7 +1441,7 @@
         </div>
       </div>
 
-      <p style="color:#e2e8f0; margin-bottom:1.25rem;">
+      <p style="color:var(--sand-cream); margin-bottom:1.25rem;">
         A structured 12-month action plan designed to close my identified competency gaps and prepare for entry-level Application Security roles:
       </p>
 
@@ -1521,22 +1491,22 @@
       </div>
     </section>
 
-    <div class="rangoli-zen-divider" aria-hidden="true">
+    <div class="zen-stream-divider" aria-hidden="true">
       <div class="divider-line"></div>
-      <svg width="26" height="26" viewBox="0 0 40 40" fill="none">
-        <polygon points="20,2 38,20 20,38 2,20" stroke="#00f0ff" stroke-width="2" fill="rgba(255,0,127,0.25)" />
-        <circle cx="20" cy="20" r="6" fill="#ffcc00" />
-      </svg>
+      <div class="stepping-stones">
+        <span class="stone-pebble" style="width:12px; height:9px;"></span>
+        <span class="stone-pebble" style="width:18px; height:12px;"></span>
+        <span class="stone-pebble" style="width:12px; height:9px;"></span>
+      </div>
       <div class="divider-line"></div>
     </div>
 
     <!-- SECTION G: Personal Reflection -->
     <section id="sec-g" class="reveal-section">
       <div class="section-header-row">
-        <svg class="rangoli-badge-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
-          <circle cx="30" cy="30" r="25" stroke="#ff007f" stroke-width="2" stroke-dasharray="6 4" />
-          <polygon points="30,6 54,30 30,54 6,30" stroke="#ffcc00" stroke-width="2" fill="rgba(255,0,127,0.2)" />
-          <circle cx="30" cy="30" r="7" fill="#00f0ff" />
+        <svg class="zen-emblem-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+          <circle cx="30" cy="30" r="24" stroke="#f5c84c" stroke-width="2" stroke-dasharray="105 20" />
+          <ellipse cx="30" cy="30" rx="14" ry="8" stroke="#5ec2b7" stroke-width="1.8" />
         </svg>
         <div>
           <span class="section-kicker">SECTION G // SELF-REFLECTION</span>
@@ -1582,22 +1552,22 @@
       </div>
     </section>
 
-    <div class="rangoli-zen-divider" aria-hidden="true">
+    <div class="zen-stream-divider" aria-hidden="true">
       <div class="divider-line"></div>
-      <svg width="26" height="26" viewBox="0 0 40 40" fill="none">
-        <circle cx="20" cy="20" r="14" stroke="#ffcc00" stroke-width="2" />
-        <polygon points="20,6 34,20 20,34 6,20" fill="#ff6b00" />
-      </svg>
+      <div class="stepping-stones">
+        <span class="stone-pebble" style="width:12px; height:9px;"></span>
+        <span class="stone-pebble" style="width:18px; height:12px;"></span>
+        <span class="stone-pebble" style="width:12px; height:9px;"></span>
+      </div>
       <div class="divider-line"></div>
     </div>
 
     <!-- SECTION H: Supporting Evidence and References -->
     <section id="sec-h" class="reveal-section">
       <div class="section-header-row">
-        <svg class="rangoli-badge-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
-          <circle cx="30" cy="30" r="25" stroke="#ffcc00" stroke-width="2" />
-          <polygon points="30,6 54,30 30,54 6,30" stroke="#ff6b00" stroke-width="2" fill="rgba(255,204,0,0.22)" />
-          <circle cx="30" cy="30" r="8" fill="#00ff9d" />
+        <svg class="zen-emblem-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+          <circle cx="30" cy="30" r="24" stroke="#88b84b" stroke-width="2" />
+          <circle cx="30" cy="30" r="8" fill="#f5c84c" />
         </svg>
         <div>
           <span class="section-kicker">SECTION H // VERIFICATION &amp; CITATIONS</span>
@@ -1605,7 +1575,7 @@
         </div>
       </div>
 
-      <p style="color:#e2e8f0; margin-bottom:1rem;">
+      <p style="color:var(--sand-cream); margin-bottom:1rem;">
         Documented evidence of my personal projects, hackathon certifications, industry job market research, professional profile, and cited references:
       </p>
 
@@ -1698,7 +1668,7 @@
 
   <footer>
     <p>JHAYAGANEISH A/L YOGAMANALAN &bull; BACHELOR OF COMPUTER SCIENCE, UNIVERSITI SULTAN ZAINAL ABIDIN (UNISZA)</p>
-    <p style="margin-top:0.35rem; opacity:0.78;">CSA30203 SPECIAL TOPICS IN COMPUTER NETWORK SECURITY &bull; CHROMATIC RANGOLI × JAPANESE ZEN CYBER E-PORTFOLIO</p>
+    <p style="margin-top:0.35rem; opacity:0.8;">CSA30203 SPECIAL TOPICS IN COMPUTER NETWORK SECURITY &bull; ZEN SANCTUARY CYBER E-PORTFOLIO</p>
   </footer>
 
   <script>
@@ -1722,9 +1692,9 @@
       const bootPercent = document.getElementById('boot-percent');
 
       const bootSteps = [
-        '> Awakening Chromatic Rangoli & Zen Garden OS...',
-        '> Rendering Zen Koi Pond, Bamboo & Sakura Petals...',
-        '> Illuminating 16-Petal Rangoli Mandala...',
+        '> Awakening Zen Sanctuary & Misty Forest OS...',
+        '> Raking Karesansui sand & illuminating pagoda lantern...',
+        '> Releasing golden fireflies & drifting sakura petals...',
         '> Verifying CSA30203 sections [A] through [H]...'
       ];
 
@@ -1754,7 +1724,7 @@
               } else {
                 preloader.style.display = 'none';
               }
-            }, 250);
+            }, 240);
           }
         }, 240);
       }
@@ -1779,10 +1749,10 @@
       updateMalaysiaClock();
       setInterval(updateMalaysiaClock, 1000);
 
-      /* 4. CUSTOM CURSOR, ZEN WATER RIPPLES & MANDALA PARALLAX */
+      /* 4. CUSTOM CURSOR, WATER RIPPLES & PAGODA PARALLAX */
       const dot = document.getElementById('cursor-dot');
       const ring = document.getElementById('cursor-ring');
-      const mandalaEl = document.getElementById('hero-mandala');
+      const sanctuaryEl = document.getElementById('hero-sanctuary');
       let mouseX = window.innerWidth / 2;
       let mouseY = window.innerHeight / 2;
       let ringX = mouseX;
@@ -1794,10 +1764,10 @@
         dot.style.left = mouseX + 'px';
         dot.style.top = mouseY + 'px';
 
-        if (mandalaEl && !prefersReducedMotion) {
-          const offsetX = (mouseX / window.innerWidth - 0.5) * 26;
-          const offsetY = (mouseY / window.innerHeight - 0.5) * 26;
-          mandalaEl.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+        if (sanctuaryEl && !prefersReducedMotion) {
+          const offsetX = (mouseX / window.innerWidth - 0.5) * 20;
+          const offsetY = (mouseY / window.innerHeight - 0.5) * 20;
+          sanctuaryEl.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
         }
       });
 
@@ -1838,11 +1808,10 @@
         });
       });
 
-      /* 5. LIVE 2D JAPANESE ZEN GARDEN CANVAS:
-            - Glowing Full Moon & Mist
-            - Raked Sand Concentric Ripples
-            - Swimming Luminous Koi Fish (Saffron-Gold & Ruby-White)
-            - Drifting 5-Petal Cherry Blossoms (Sakura) Reacting to Cursor
+      /* 5. LIVE 2D ZEN GARDEN & MISTY FOREST CANVAS:
+            - Raked Sand Concentric Ripples (#e8e0cf / #c9bfa8)
+            - Glowing Golden Forest Fireflies (#f5c84c)
+            - Drifting Sakura Petals (#f2a8c2) & Moss/Ginkgo Leaves (#88b84b)
       ------------------------------------------------------------------ */
       const zenCanvas = document.getElementById('zen-garden-canvas');
       if (zenCanvas) {
@@ -1855,107 +1824,86 @@
           h = zenCanvas.height = window.innerHeight;
         });
 
-        // Cherry Blossom Petals
-        const petals = Array.from({ length: 42 }, () => ({
+        // Sakura Petals & Green Ginkgo/Moss Leaves
+        const leaves = Array.from({ length: 44 }, (_, idx) => ({
           x: Math.random() * w,
           y: Math.random() * h,
-          size: 5 + Math.random() * 6,
-          speedY: 0.45 + Math.random() * 0.75,
-          speedX: -0.3 + Math.random() * 0.6,
+          size: 5 + Math.random() * 5,
+          speedY: 0.4 + Math.random() * 0.65,
+          speedX: -0.25 + Math.random() * 0.5,
           angle: Math.random() * Math.PI * 2,
-          spin: (Math.random() - 0.5) * 0.03,
-          color: Math.random() > 0.35 ? 'rgba(255, 126, 182, 0.72)' : 'rgba(255, 0, 127, 0.58)'
+          spin: (Math.random() - 0.5) * 0.025,
+          isSakura: idx % 2 === 0
         }));
 
-        // Luminous Zen Koi Fish
-        const kois = [
-          { x: w * 0.2, y: h * 0.72, vx: 0.65, vy: -0.18, len: 54, bodyColor: 'rgba(255, 107, 0, 0.36)', spotColor: 'rgba(255, 204, 0, 0.55)', phase: 0 },
-          { x: w * 0.78, y: h * 0.35, vx: -0.55, vy: 0.22, len: 46, bodyColor: 'rgba(255, 23, 68, 0.32)', spotColor: 'rgba(255, 255, 255, 0.45)', phase: 2.1 },
-          { x: w * 0.5, y: h * 0.85, vx: 0.48, vy: 0.14, len: 50, bodyColor: 'rgba(0, 240, 255, 0.26)', spotColor: 'rgba(255, 184, 0, 0.45)', phase: 4.2 }
-        ];
+        // Glowing Golden Spirit Fireflies (inspired by The Legend of Hei)
+        const fireflies = Array.from({ length: 24 }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 1.8 + Math.random() * 2.2,
+          vx: (Math.random() - 0.5) * 0.4,
+          vy: (Math.random() - 0.5) * 0.4,
+          phase: Math.random() * Math.PI * 2
+        }));
 
         function drawZenGarden() {
           zCtx.clearRect(0, 0, w, h);
 
-          // 1. Moonlit Zen Halo (Top Left)
-          const moonGrad = zCtx.createRadialGradient(w * 0.14, h * 0.16, 10, w * 0.14, h * 0.16, 180);
-          moonGrad.addColorStop(0, 'rgba(255, 244, 214, 0.22)');
-          moonGrad.addColorStop(0.45, 'rgba(255, 184, 0, 0.08)');
-          moonGrad.addColorStop(1, 'rgba(7, 6, 14, 0)');
+          // 1. Soft Moonlight Mist Halo
+          const moonGrad = zCtx.createRadialGradient(w * 0.16, h * 0.16, 10, w * 0.16, h * 0.16, 200);
+          moonGrad.addColorStop(0, 'rgba(232, 224, 207, 0.18)');
+          moonGrad.addColorStop(0.5, 'rgba(136, 184, 75, 0.07)');
+          moonGrad.addColorStop(1, 'rgba(8, 23, 24, 0)');
           zCtx.fillStyle = moonGrad;
           zCtx.beginPath();
-          zCtx.arc(w * 0.14, h * 0.16, 180, 0, Math.PI * 2);
+          zCtx.arc(w * 0.16, h * 0.16, 200, 0, Math.PI * 2);
           zCtx.fill();
 
-          // 2. Raked Sand Garden Concentric Ripples (Bottom Left & Top Right)
+          // 2. Karesansui Raked Sand Concentric Waves
           zCtx.lineWidth = 1;
-          for (let r = 45; r <= 240; r += 26) {
-            zCtx.strokeStyle = `rgba(255, 184, 0, ${0.14 - r * 0.0004})`;
+          for (let r = 45; r <= 250; r += 26) {
+            zCtx.strokeStyle = `rgba(232, 224, 207, ${0.14 - r * 0.0004})`;
             zCtx.beginPath();
             zCtx.arc(w * 0.12, h * 0.88, r, 0, Math.PI * 2);
             zCtx.stroke();
 
-            zCtx.strokeStyle = `rgba(0, 240, 255, ${0.12 - r * 0.00035})`;
+            zCtx.strokeStyle = `rgba(136, 184, 75, ${0.12 - r * 0.00035})`;
             zCtx.beginPath();
-            zCtx.arc(w * 0.9, h * 0.15, r * 0.85, 0, Math.PI * 2);
+            zCtx.arc(w * 0.88, h * 0.18, r * 0.85, 0, Math.PI * 2);
             zCtx.stroke();
           }
 
-          // 3. Swimming Koi Fish Silhouettes
-          if (!prefersReducedMotion) {
-            kois.forEach((k) => {
-              k.x += k.vx;
-              k.y += k.vy;
-              k.phase += 0.06;
+          // 3. Glowing Golden Fireflies
+          fireflies.forEach((f) => {
+            if (!prefersReducedMotion) {
+              f.x += f.vx;
+              f.y += f.vy;
+              f.phase += 0.04;
+              if (f.x < 0) f.x = w;
+              if (f.x > w) f.x = 0;
+              if (f.y < 0) f.y = h;
+              if (f.y > h) f.y = 0;
+            }
+            const glowAlpha = 0.35 + Math.sin(f.phase) * 0.3;
+            zCtx.fillStyle = `rgba(245, 200, 76, ${glowAlpha})`;
+            zCtx.beginPath();
+            zCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            zCtx.fill();
+          });
 
-              if (k.x < -80) k.x = w + 80;
-              if (k.x > w + 80) k.x = -80;
-              if (k.y < -80) k.y = h + 80;
-              if (k.y > h + 80) k.y = -80;
-
-              const angle = Math.atan2(k.vy, k.vx);
-              const wiggle = Math.sin(k.phase) * 5;
-
-              zCtx.save();
-              zCtx.translate(k.x, k.y);
-              zCtx.rotate(angle);
-
-              // Koi Body
-              zCtx.fillStyle = k.bodyColor;
-              zCtx.beginPath();
-              zCtx.moveTo(k.len * 0.5, 0);
-              zCtx.quadraticCurveTo(0, -13, -k.len * 0.45, wiggle * 0.6);
-              zCtx.lineTo(-k.len * 0.75, -10 + wiggle);
-              zCtx.lineTo(-k.len * 0.6, wiggle * 0.6);
-              zCtx.lineTo(-k.len * 0.75, 10 + wiggle);
-              zCtx.lineTo(-k.len * 0.45, wiggle * 0.6);
-              zCtx.quadraticCurveTo(0, 13, k.len * 0.5, 0);
-              zCtx.fill();
-
-              // Koi Golden/White Pattern Spot
-              zCtx.fillStyle = k.spotColor;
-              zCtx.beginPath();
-              zCtx.ellipse(4, 0, 10, 5, 0, 0, Math.PI * 2);
-              zCtx.fill();
-
-              zCtx.restore();
-            });
-          }
-
-          // 4. Floating Sakura Cherry Blossom Petals
-          petals.forEach((p) => {
+          // 4. Drifting Sakura Petals & Moss Leaves
+          leaves.forEach((p) => {
             if (!prefersReducedMotion) {
               p.y += p.speedY;
-              p.x += p.speedX + Math.sin(p.angle) * 0.35;
+              p.x += p.speedX + Math.sin(p.angle) * 0.3;
               p.angle += p.spin;
 
-              // Gentle cursor breeze interaction
               const dx = p.x - mouseX;
               const dy = p.y - mouseY;
               const dist = Math.hypot(dx, dy);
               if (dist < 110 && dist > 0) {
-                p.x += (dx / dist) * 1.4;
-                p.y += (dy / dist) * 1.4;
+                p.x += (dx / dist) * 1.3;
+                p.y += (dy / dist) * 1.3;
               }
 
               if (p.y > h + 20) { p.y = -20; p.x = Math.random() * w; }
@@ -1966,7 +1914,7 @@
             zCtx.save();
             zCtx.translate(p.x, p.y);
             zCtx.rotate(p.angle);
-            zCtx.fillStyle = p.color;
+            zCtx.fillStyle = p.isSakura ? 'rgba(242, 168, 194, 0.72)' : 'rgba(136, 184, 75, 0.65)';
             zCtx.beginPath();
             zCtx.moveTo(0, -p.size);
             zCtx.bezierCurveTo(p.size, -p.size, p.size, p.size * 0.6, 0, p.size);
@@ -1980,9 +1928,9 @@
         drawZenGarden();
       }
 
-      /* 6. THREE.JS 3D FLOATING ZEN STONES & MULTI-SPECTRUM RANGOLI DUST */
+      /* 6. THREE.JS 3D FLOATING ZEN STONES & NATURE PARTICLES */
       const canvas = document.getElementById('webgl-canvas');
-      let stoneMat, petalMat;
+      let stoneMat;
 
       if (window.THREE && canvas) {
         try {
@@ -1995,10 +1943,10 @@
           renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
           stoneMat = new THREE.MeshBasicMaterial({
-            color: 0xffb800,
+            color: 0x88b84b,
             wireframe: true,
             transparent: true,
-            opacity: 0.25
+            opacity: 0.24
           });
           const stones = [];
           const stoneCoords = [
@@ -2013,15 +1961,15 @@
             stones.push(sMesh);
           });
 
-          const particleCount = 550;
+          const particleCount = 460;
           const posArray = new Float32Array(particleCount * 3);
           const colorArray = new Float32Array(particleCount * 3);
           const palette = [
-            new THREE.Color(0xff6b00),
-            new THREE.Color(0xffcc00),
-            new THREE.Color(0xff007f),
-            new THREE.Color(0x00f0ff),
-            new THREE.Color(0x00ff9d)
+            new THREE.Color(0x88b84b), // Moss Green
+            new THREE.Color(0xf5c84c), // Lantern Gold
+            new THREE.Color(0xf2a8c2), // Sakura Pink
+            new THREE.Color(0xe8e0cf), // Zen Sand Cream
+            new THREE.Color(0x5ec2b7)  // Stream Teal
           ];
 
           for (let i = 0; i < particleCount; i++) {
@@ -2039,11 +1987,11 @@
           particlesGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
           particlesGeo.setAttribute('color', new THREE.BufferAttribute(colorArray, 3));
 
-          petalMat = new THREE.PointsMaterial({
-            size: 0.055,
+          const petalMat = new THREE.PointsMaterial({
+            size: 0.05,
             vertexColors: true,
             transparent: true,
-            opacity: 0.72
+            opacity: 0.68
           });
           const particleCloud = new THREE.Points(particlesGeo, petalMat);
           scene.add(particleCloud);
@@ -2051,8 +1999,8 @@
           let targetX = 0;
           let targetY = 0;
           window.addEventListener('mousemove', (e) => {
-            targetX = (e.clientX / window.innerWidth - 0.5) * 0.7;
-            targetY = (e.clientY / window.innerHeight - 0.5) * 0.7;
+            targetX = (e.clientX / window.innerWidth - 0.5) * 0.65;
+            targetY = (e.clientY / window.innerHeight - 0.5) * 0.65;
           });
 
           window.addEventListener('resize', () => {
@@ -2065,10 +2013,10 @@
             requestAnimationFrame(animate3D);
             if (!prefersReducedMotion) {
               stones.forEach((s, idx) => {
-                s.rotation.y += 0.003 * (idx + 1);
-                s.position.y += Math.sin(Date.now() * 0.001 + idx) * 0.0015;
+                s.rotation.y += 0.0025 * (idx + 1);
+                s.position.y += Math.sin(Date.now() * 0.001 + idx) * 0.0014;
               });
-              particleCloud.rotation.y += 0.0005;
+              particleCloud.rotation.y += 0.0004;
               camera.position.x += (targetX - camera.position.x) * 0.04;
               camera.position.y += (-targetY - camera.position.y) * 0.04;
               camera.lookAt(scene.position);
@@ -2081,50 +2029,50 @@
         }
       }
 
-      /* 7. CHROMATIC 4-MODE THEME SWITCHER */
+      /* 7. ZEN & CAREER THEME SWITCHER */
       const themes = {
-        chromatic: {
-          primary: '#00f0ff',
-          secondary: '#ff007f',
-          tertiary: '#ffcc00',
-          quaternary: '#00ff9d',
-          warm: '#ff6b00',
-          stoneHex: 0xffb800
+        zen: {
+          primary: '#88b84b',
+          secondary: '#f2a8c2',
+          tertiary: '#f5c84c',
+          quaternary: '#5ec2b7',
+          wood: '#9e4a2b',
+          stoneHex: 0x88b84b
+        },
+        moss: {
+          primary: '#9ad158',
+          secondary: '#5ec2b7',
+          tertiary: '#e8e0cf',
+          quaternary: '#88b84b',
+          wood: '#4e7c3e',
+          stoneHex: 0x5ec2b7
         },
         fintech: {
-          primary: '#38bdf8',
-          secondary: '#fbbf24',
-          tertiary: '#f59e0b',
-          quaternary: '#10b981',
-          warm: '#d97706',
-          stoneHex: 0xfbbf24
+          primary: '#f5c84c',
+          secondary: '#5ec2b7',
+          tertiary: '#e8e0cf',
+          quaternary: '#88b84b',
+          wood: '#9e4a2b',
+          stoneHex: 0xf5c84c
         },
         gaming: {
-          primary: '#ff007f',
-          secondary: '#9d4edd',
-          tertiary: '#00f0ff',
-          quaternary: '#ff1744',
-          warm: '#ff0055',
-          stoneHex: 0xff007f
-        },
-        netsec: {
-          primary: '#00ff9d',
-          secondary: '#00f0ff',
-          tertiary: '#34d399',
-          quaternary: '#00ff88',
-          warm: '#10b981',
-          stoneHex: 0x00ff9d
+          primary: '#f2a8c2',
+          secondary: '#5ec2b7',
+          tertiary: '#f5c84c',
+          quaternary: '#88b84b',
+          wood: '#7a4988',
+          stoneHex: 0xf2a8c2
         }
       };
 
       function applyTheme(key) {
-        const t = themes[key] || themes.chromatic;
+        const t = themes[key] || themes.zen;
         const root = document.documentElement;
-        root.style.setProperty('--primary', t.primary);
-        root.style.setProperty('--secondary', t.secondary);
-        root.style.setProperty('--tertiary', t.tertiary);
-        root.style.setProperty('--quaternary', t.quaternary);
-        root.style.setProperty('--accent-warm', t.warm);
+        root.style.setProperty('--moss-bright', t.primary);
+        root.style.setProperty('--sakura-soft', t.secondary);
+        root.style.setProperty('--lantern-gold', t.tertiary);
+        root.style.setProperty('--mist-aqua', t.quaternary);
+        root.style.setProperty('--cedar-wood', t.wood);
         if (stoneMat) stoneMat.color.setHex(t.stoneHex);
 
         document.querySelectorAll('.theme-btn').forEach((b) => {
@@ -2142,7 +2090,7 @@
         gsap.utils.toArray('.reveal-section').forEach((sec) => {
           gsap.from(sec, {
             opacity: 0,
-            y: 34,
+            y: 32,
             duration: 0.78,
             ease: 'power3.out',
             scrollTrigger: {
@@ -2167,12 +2115,13 @@
       const termInput = document.getElementById('terminal-input');
 
       const commands = {
-        help: 'Commands: <span class="term-cmd">career</span>, <span class="term-cmd">security</span>, <span class="term-cmd">fintech</span>, <span class="term-cmd">gaming</span>, <span class="term-cmd">zen</span>, <span class="term-cmd">clear</span>',
+        help: 'Commands: <span class="term-cmd">career</span>, <span class="term-cmd">security</span>, <span class="term-cmd">moss</span>, <span class="term-cmd">fintech</span>, <span class="term-cmd">gaming</span>, <span class="term-cmd">zen</span>, <span class="term-cmd">clear</span>',
         career: 'Selected Role: Application Security (AppSec) Engineer (FinTech). Explored: FinTech AppSec, Game Security & Anti-Cheat, IoT Security.',
         security: 'Focus: TLS 1.3, API signing (HMAC), OAuth 2.0/JWT, OWASP Top 10 & MASVS, Zero Trust Architecture, Post-Quantum Cryptography.',
-        fintech: 'Switched to FINTECH GOLD theme — securing digital banking, e-wallets, and currency exchange APIs.',
-        gaming: 'Switched to GAMING NEON theme — defending multiplayer servers, packet integrity, and anti-cheat systems.',
-        zen: 'Restored RANGOLI ZEN theme — vibrant 16-petal mandala meets moonlit Koi pond & Sakura garden.',
+        moss: 'Switched to MOSS FOREST palette — deep woodland greens and misty stream tones.',
+        fintech: 'Switched to FINTECH GOLD palette — warm lantern gold and sand cream highlights.',
+        gaming: 'Switched to GAMING MIST palette — sakura and twilight stream tones.',
+        zen: 'Restored ZEN GARDEN palette — moss green, raked sand cream, cedar lantern & sakura pink.',
         sudo: '<span class="term-warn">ACCESS DENIED:</span> Zero Trust verification required.'
       };
 
@@ -2189,9 +2138,10 @@
         if (!cmd) return;
         printToTerminal(raw, true);
         if (cmd === 'clear') { termOutput.innerHTML = ''; return; }
+        if (cmd === 'moss') { applyTheme('moss'); printToTerminal(commands.moss); return; }
         if (cmd === 'fintech') { applyTheme('fintech'); printToTerminal(commands.fintech); return; }
         if (cmd === 'gaming') { applyTheme('gaming'); printToTerminal(commands.gaming); return; }
-        if (cmd === 'zen' || cmd === 'rangoli' || cmd === 'chromatic') { applyTheme('chromatic'); printToTerminal(commands.zen); return; }
+        if (cmd === 'zen') { applyTheme('zen'); printToTerminal(commands.zen); return; }
         if (commands[cmd]) {
           printToTerminal(commands[cmd]);
         } else {
