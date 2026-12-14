@@ -3,30 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Jhayaganeish A/L Yogamanalan — CSA30203 Special Topics in Computer Network Security Individual E-Portfolio" />
-  <title>JHAYAGANEISH // CSA30203 Network Security E-Portfolio</title>
+  <meta name="description" content="Jhayaganeish A/L Yogamanalan — CSA30203 Special Topics in Computer Network Security Chromatic Cyber-Zen E-Portfolio" />
+  <title>JHAYAGANEISH // Chromatic Cyber-Zen E-Portfolio</title>
 
   <!-- Google Fonts: Orbitron, Space Grotesk, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Three.js & GSAP via CDN -->
+  <!-- Three.js, GSAP & Lenis Smooth Scroll via CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
 
   <style>
     :root {
-      --bg-void: #05050a;
-      --bg-carbon: #0b0e17;
-      --glass-bg: rgba(13, 18, 30, 0.78);
-      --glass-border: rgba(0, 240, 255, 0.24);
-      --cyan: #00f0ff;
-      --magenta: #ff0055;
-      --violet: #8a2be2;
-      --emerald: #00ff88;
-      --text-main: #f1f5f9;
+      /* Deep Obsidian & Charcoal Zen Canvas */
+      --bg-void: #05050b;
+      --bg-carbon: #0b0d17;
+      --glass-bg: rgba(12, 15, 27, 0.78);
+
+      /* Rangoli Vibrant Spectrum */
+      --saffron: #ff6b00;
+      --turmeric: #ffb800;
+      --ruby: #ff1744;
+      --magenta: #ff007f;
+      --peacock: #00f0ff;
+      --royal: #8a2be2;
+      --emerald: #00ff9d;
+
+      /* Active Dynamic Theme Tokens (Default: Chromatic Zen) */
+      --primary: var(--peacock);
+      --secondary: var(--magenta);
+      --tertiary: var(--turmeric);
+      --quaternary: var(--emerald);
+      --accent-warm: var(--saffron);
+      --glass-border: rgba(255, 184, 0, 0.3);
+
+      --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --font-display: 'Orbitron', sans-serif;
       --font-body: 'Space Grotesk', sans-serif;
@@ -40,7 +55,6 @@
     }
 
     html {
-      scroll-behavior: smooth;
       background-color: var(--bg-void);
       color: var(--text-main);
       font-family: var(--font-body);
@@ -48,7 +62,12 @@
     }
 
     body {
-      background: radial-gradient(circle at 50% 0%, #0d1528 0%, var(--bg-void) 65%);
+      background:
+        radial-gradient(circle at 12% 14%, rgba(255, 107, 0, 0.1) 0%, transparent 38%),
+        radial-gradient(circle at 88% 18%, rgba(0, 240, 255, 0.11) 0%, transparent 42%),
+        radial-gradient(circle at 75% 65%, rgba(255, 0, 127, 0.09) 0%, transparent 45%),
+        radial-gradient(circle at 22% 85%, rgba(0, 255, 157, 0.08) 0%, transparent 42%),
+        var(--bg-void);
       min-height: 100vh;
       overflow-x: hidden;
       cursor: none;
@@ -66,30 +85,45 @@
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
       }
-      .scanlines { display: none !important; }
+      .scanlines, .mandala-spin, .mandala-spin-reverse { display: none !important; }
     }
 
-    /* Subtle CRT Scanlines & Background Grid */
+    /* Japanese Zen Raked Sand & Geometric Wave Pattern */
+    .zen-sand-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.15;
+      background-image: url("data:image/svg+xml,%3Csvg width='100' height='50' viewBox='0 0 100 50' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffb800' stroke-width='0.7'%3E%3Cpath d='M0 50 A 25 25 0 0 1 50 50'/%3E%3Cpath d='M10 50 A 15 15 0 0 1 40 50'/%3E%3Cpath d='M50 50 A 25 25 0 0 1 100 50'/%3E%3Cpath d='M60 50 A 15 15 0 0 1 90 50'/%3E%3Cpath d='M25 25 A 25 25 0 0 1 75 25' stroke='%2300f0ff'/%3E%3C/g%3E%3C/svg%3E");
+      mask-image: radial-gradient(ellipse at center, black 28%, transparent 82%);
+    }
+
     .scanlines {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 900;
-      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.2) 50%);
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.16) 50%);
       background-size: 100% 4px;
-      opacity: 0.4;
+      opacity: 0.32;
     }
 
-    .cyber-grid-bg {
+    /* Interactive Water Ripple Effect on Click */
+    .zen-ripple {
       position: fixed;
-      inset: 0;
+      border-radius: 50%;
       pointer-events: none;
-      z-index: 0;
-      background-image:
-        linear-gradient(to right, rgba(0, 240, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
-      background-size: 54px 54px;
-      mask-image: radial-gradient(ellipse at center, black 35%, transparent 85%);
+      z-index: 890;
+      border: 1.5px solid var(--primary);
+      box-shadow: 0 0 14px var(--tertiary), inset 0 0 10px var(--secondary);
+      transform: translate(-50%, -50%) scale(0);
+      animation: rippleExpand 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes rippleExpand {
+      0% { width: 12px; height: 12px; opacity: 0.9; transform: translate(-50%, -50%) scale(0.2); }
+      100% { width: 240px; height: 240px; opacity: 0; transform: translate(-50%, -50%) scale(1); }
     }
 
     /* Custom Cursor */
@@ -104,24 +138,25 @@
     }
 
     .cursor-dot {
-      width: 6px;
-      height: 6px;
-      background: var(--cyan);
-      box-shadow: 0 0 10px var(--cyan);
+      width: 7px;
+      height: 7px;
+      background: var(--tertiary);
+      box-shadow: 0 0 12px var(--tertiary), 0 0 20px var(--accent-warm);
     }
 
     .cursor-ring {
-      width: 34px;
-      height: 34px;
-      border: 1.5px solid rgba(0, 240, 255, 0.65);
+      width: 38px;
+      height: 38px;
+      border: 1.5px solid var(--primary);
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.25);
       transition: width 0.22s ease, height 0.22s ease, border-color 0.22s ease, background 0.22s ease;
     }
 
     .cursor-ring.hovered {
-      width: 54px;
-      height: 54px;
-      border-color: var(--magenta);
-      background: rgba(255, 0, 85, 0.08);
+      width: 58px;
+      height: 58px;
+      border-color: var(--secondary);
+      background: rgba(255, 0, 127, 0.12);
     }
 
     /* Preloader / Boot Screen */
@@ -139,18 +174,18 @@
 
     .boot-box {
       width: 100%;
-      max-width: 480px;
-      border: 1px solid var(--glass-border);
-      background: rgba(10, 14, 24, 0.94);
-      padding: 1.75rem;
-      border-radius: 8px;
-      box-shadow: 0 0 40px rgba(0, 240, 255, 0.14);
+      max-width: 520px;
+      border: 1px solid var(--tertiary);
+      background: rgba(10, 13, 24, 0.96);
+      padding: 1.85rem;
+      border-radius: 10px;
+      box-shadow: 0 0 50px rgba(255, 107, 0, 0.2), 0 0 30px rgba(0, 240, 255, 0.15);
     }
 
     .boot-title {
       font-family: var(--font-display);
-      font-size: 0.88rem;
-      color: var(--cyan);
+      font-size: 0.86rem;
+      color: var(--tertiary);
       letter-spacing: 2px;
       margin-bottom: 1rem;
       display: flex;
@@ -161,14 +196,14 @@
       font-family: var(--font-mono);
       font-size: 0.78rem;
       color: var(--text-muted);
-      line-height: 1.7;
-      min-height: 92px;
+      line-height: 1.75;
+      min-height: 94px;
       margin-bottom: 1rem;
     }
 
     .boot-bar-track {
       width: 100%;
-      height: 4px;
+      height: 5px;
       background: rgba(255, 255, 255, 0.08);
       border-radius: 999px;
       overflow: hidden;
@@ -177,8 +212,7 @@
     .boot-bar-fill {
       width: 0%;
       height: 100%;
-      background: linear-gradient(90deg, var(--cyan), var(--violet), var(--magenta));
-      box-shadow: 0 0 12px var(--cyan);
+      background: linear-gradient(90deg, var(--saffron), var(--turmeric), var(--magenta), var(--peacock), var(--emerald));
     }
 
     /* Top HUD Navigation */
@@ -188,62 +222,93 @@
       left: 0;
       width: 100%;
       z-index: 800;
-      padding: 0.85rem 4%;
+      padding: 0.78rem 3.5%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(5, 5, 10, 0.85);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(0, 240, 255, 0.16);
+      gap: 0.75rem;
+      background: rgba(5, 5, 11, 0.86);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 184, 0, 0.25);
     }
 
     .brand-logo {
       font-family: var(--font-display);
       font-weight: 900;
-      font-size: 0.98rem;
+      font-size: 0.94rem;
       letter-spacing: 2px;
       color: var(--text-main);
       text-decoration: none;
       display: flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.4rem;
       white-space: nowrap;
     }
 
-    .brand-logo span { color: var(--cyan); }
+    .brand-logo span { color: var(--tertiary); }
 
     .nav-links {
       display: flex;
-      gap: 1rem;
+      gap: 0.82rem;
       align-items: center;
       flex-wrap: wrap;
     }
 
     .nav-links a {
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.71rem;
       color: var(--text-muted);
       text-decoration: none;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.7px;
       transition: color 0.25s, text-shadow 0.25s;
     }
 
     .nav-links a:hover, .nav-links a.active {
-      color: var(--cyan);
-      text-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
+      color: var(--primary);
+      text-shadow: 0 0 10px var(--primary);
+    }
+
+    /* Chromatic Theme Switcher */
+    .theme-switcher {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 184, 0, 0.35);
+      padding: 0.22rem;
+      border-radius: 999px;
+    }
+
+    .theme-btn {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      padding: 0.24rem 0.55rem;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.22s ease;
+      white-space: nowrap;
+    }
+
+    .theme-btn.active {
+      background: linear-gradient(90deg, var(--accent-warm), var(--tertiary), var(--secondary));
+      color: #05050a;
+      font-weight: 700;
     }
 
     .hud-telemetry {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.5rem;
       font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--emerald);
-      background: rgba(0, 255, 136, 0.06);
-      border: 1px solid rgba(0, 255, 136, 0.25);
-      padding: 0.3rem 0.65rem;
+      font-size: 0.71rem;
+      color: var(--quaternary);
+      background: rgba(0, 255, 157, 0.08);
+      border: 1px solid rgba(0, 255, 157, 0.3);
+      padding: 0.28rem 0.6rem;
       border-radius: 6px;
       white-space: nowrap;
     }
@@ -252,8 +317,8 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 8px var(--emerald);
+      background: var(--quaternary);
+      box-shadow: 0 0 8px var(--quaternary);
       animation: pulse 1.6s infinite;
     }
 
@@ -265,15 +330,15 @@
     .mobile-menu-btn {
       display: none;
       background: transparent;
-      border: 1px solid var(--cyan);
-      color: var(--cyan);
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
       font-family: var(--font-mono);
-      padding: 0.35rem 0.65rem;
+      padding: 0.32rem 0.6rem;
       border-radius: 4px;
       cursor: pointer;
     }
 
-    @media (max-width: 1120px) {
+    @media (max-width: 1260px) {
       .nav-links {
         display: none;
         position: absolute;
@@ -281,7 +346,7 @@
         left: 0;
         width: 100%;
         flex-direction: column;
-        background: rgba(5, 5, 10, 0.97);
+        background: rgba(5, 5, 11, 0.97);
         padding: 1.5rem;
         border-bottom: 1px solid var(--glass-border);
       }
@@ -306,14 +371,38 @@
       padding: 5.5rem 5% 3.5rem;
       max-width: 1240px;
       margin: 0 auto;
-      scroll-margin-top: 68px;
+      scroll-margin-top: 72px;
+    }
+
+    /* Japanese Zen Kintsugi Gold-Rangoli Divider */
+    .zen-kintsugi-divider {
+      width: 100%;
+      height: 1px;
+      margin: 0 auto;
+      max-width: 1240px;
+      background: linear-gradient(90deg, transparent 0%, var(--saffron) 20%, var(--turmeric) 40%, var(--magenta) 60%, var(--peacock) 80%, transparent 100%);
+      opacity: 0.65;
+      position: relative;
+    }
+
+    .zen-kintsugi-divider::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) rotate(45deg);
+      width: 10px;
+      height: 10px;
+      background: var(--bg-void);
+      border: 1.5px solid var(--turmeric);
+      box-shadow: 0 0 12px var(--turmeric);
     }
 
     .section-kicker {
       font-family: var(--font-mono);
       font-size: 0.78rem;
-      color: var(--cyan);
-      letter-spacing: 2.5px;
+      color: var(--tertiary);
+      letter-spacing: 2.8px;
       text-transform: uppercase;
       margin-bottom: 0.45rem;
       display: block;
@@ -321,16 +410,16 @@
 
     .section-heading {
       font-family: var(--font-display);
-      font-size: clamp(1.5rem, 3vw, 2.3rem);
+      font-size: clamp(1.5rem, 3vw, 2.35rem);
       font-weight: 800;
       letter-spacing: 1.2px;
       margin-bottom: 1.8rem;
-      background: linear-gradient(90deg, #ffffff 0%, var(--cyan) 65%, var(--violet) 100%);
+      background: linear-gradient(90deg, #ffffff 0%, var(--tertiary) 30%, var(--accent-warm) 55%, var(--secondary) 78%, var(--primary) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    /* HERO SECTION */
+    /* HERO SECTION + Rotating Multi-Ring Rangoli Mandala */
     #hero {
       min-height: 100vh;
       display: flex;
@@ -341,13 +430,46 @@
       position: relative;
     }
 
+    .rangoli-mandala-backdrop {
+      position: absolute;
+      right: 2%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: min(560px, 82vw);
+      height: min(560px, 82vw);
+      pointer-events: none;
+      opacity: 0.34;
+      z-index: -1;
+      transition: transform 0.3s ease-out;
+    }
+
+    .mandala-spin {
+      animation: rotateMandala 52s linear infinite;
+      transform-origin: center;
+    }
+
+    .mandala-spin-reverse {
+      animation: rotateMandalaReverse 36s linear infinite;
+      transform-origin: center;
+    }
+
+    @keyframes rotateMandala {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes rotateMandalaReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
     .hero-status-pill {
       font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--cyan);
-      border: 1px solid rgba(0, 240, 255, 0.35);
-      background: rgba(0, 240, 255, 0.06);
-      padding: 0.4rem 0.9rem;
+      font-size: 0.75rem;
+      color: var(--tertiary);
+      border: 1px solid rgba(255, 184, 0, 0.5);
+      background: linear-gradient(90deg, rgba(255, 107, 0, 0.14), rgba(255, 0, 127, 0.12));
+      padding: 0.44rem 1rem;
       border-radius: 999px;
       margin-bottom: 1.3rem;
       letter-spacing: 1.4px;
@@ -360,11 +482,11 @@
 
     .hero-name {
       font-family: var(--font-display);
-      font-size: clamp(2.1rem, 5.6vw, 4.6rem);
+      font-size: clamp(2.1rem, 5.6vw, 4.7rem);
       font-weight: 900;
       letter-spacing: 3px;
       color: #ffffff;
-      text-shadow: 0 0 24px rgba(0, 240, 255, 0.35);
+      text-shadow: 0 0 28px rgba(255, 184, 0, 0.4), 0 0 45px rgba(0, 240, 255, 0.25);
       position: relative;
     }
 
@@ -376,17 +498,17 @@
       left: 0;
       width: 100%;
       height: 100%;
-      opacity: 0.75;
+      opacity: 0.78;
     }
 
     .hero-name::before {
-      color: var(--cyan);
+      color: var(--primary);
       z-index: -1;
       animation: glitch-anim-1 3.5s infinite linear alternate-reverse;
     }
 
     .hero-name::after {
-      color: var(--magenta);
+      color: var(--secondary);
       z-index: -2;
       animation: glitch-anim-2 2.8s infinite linear alternate-reverse;
     }
@@ -407,9 +529,11 @@
 
     .hero-headline {
       font-family: var(--font-display);
-      font-size: clamp(1rem, 2.1vw, 1.65rem);
+      font-size: clamp(1rem, 2.1vw, 1.68rem);
       font-weight: 700;
-      color: var(--cyan);
+      background: linear-gradient(90deg, var(--accent-warm), var(--tertiary), var(--primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       letter-spacing: 1.8px;
       margin-bottom: 0.9rem;
     }
@@ -419,7 +543,7 @@
       color: var(--text-muted);
       max-width: 720px;
       margin-bottom: 2rem;
-      line-height: 1.7;
+      line-height: 1.75;
     }
 
     .hero-actions {
@@ -441,35 +565,35 @@
       letter-spacing: 1.8px;
       text-transform: uppercase;
       text-decoration: none;
-      color: var(--bg-void);
-      background: var(--cyan);
+      color: #05050a;
+      background: linear-gradient(90deg, var(--accent-warm), var(--tertiary), var(--primary));
       border: none;
       clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
       cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease;
-      box-shadow: 0 0 22px rgba(0, 240, 255, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.25s ease;
+      box-shadow: 0 0 26px rgba(255, 107, 0, 0.38);
     }
 
     .btn-cyber:hover {
-      background: #ffffff;
-      box-shadow: 0 0 32px rgba(0, 240, 255, 0.75);
+      filter: brightness(1.14);
+      box-shadow: 0 0 36px rgba(0, 240, 255, 0.65);
     }
 
     .btn-cyber-outline {
-      background: rgba(0, 240, 255, 0.06);
-      color: var(--cyan);
-      border: 1px solid var(--cyan);
+      background: rgba(255, 0, 127, 0.1);
+      color: var(--text-main);
+      border: 1px solid var(--secondary);
       box-shadow: none;
     }
 
     .btn-cyber-outline:hover {
-      background: rgba(0, 240, 255, 0.16);
+      background: rgba(255, 0, 127, 0.22);
       color: #ffffff;
     }
 
     .scroll-indicator {
       position: absolute;
-      bottom: 1.75rem;
+      bottom: 1.6rem;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
@@ -478,14 +602,14 @@
       gap: 0.45rem;
       font-family: var(--font-mono);
       font-size: 0.7rem;
-      color: var(--text-muted);
+      color: var(--tertiary);
       letter-spacing: 2px;
     }
 
     .scroll-line {
       width: 1px;
       height: 38px;
-      background: linear-gradient(to bottom, var(--cyan), transparent);
+      background: linear-gradient(to bottom, var(--accent-warm), var(--tertiary), var(--secondary), transparent);
       animation: scrollPulse 2s infinite;
     }
 
@@ -496,20 +620,21 @@
       100% { transform: scaleY(0); transform-origin: bottom; }
     }
 
-    /* GLASS PANELS & TYPOGRAPHY */
+    /* GLASS PANELS WITH CHROMATIC RANGOLI BORDERS */
     .cyber-panel {
       background: var(--glass-bg);
       border: 1px solid var(--glass-border);
+      border-top: 2px solid var(--accent-warm);
       padding: 2rem;
-      backdrop-filter: blur(14px);
-      border-radius: 8px;
-      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(16px);
+      border-radius: 10px;
+      box-shadow: 0 12px 38px rgba(0, 0, 0, 0.5);
     }
 
     .cyber-panel h3 {
       font-family: var(--font-display);
       font-size: 1.05rem;
-      color: var(--cyan);
+      color: var(--tertiary);
       margin: 1.4rem 0 0.6rem;
       letter-spacing: 0.8px;
     }
@@ -519,7 +644,7 @@
     .cyber-panel p, .cyber-panel li {
       color: #cbd5e1;
       font-size: 0.98rem;
-      line-height: 1.75;
+      line-height: 1.78;
       margin-bottom: 0.7rem;
     }
 
@@ -528,8 +653,9 @@
       margin-bottom: 1rem;
     }
 
-    .highlight-cyan { color: var(--cyan); font-weight: 600; }
-    .highlight-magenta { color: var(--magenta); font-weight: 600; }
+    .highlight-cyan { color: var(--primary); font-weight: 600; }
+    .highlight-magenta { color: var(--secondary); font-weight: 600; }
+    .highlight-gold { color: var(--tertiary); font-weight: 600; }
 
     /* SECTION A GRID */
     .about-layout {
@@ -545,17 +671,17 @@
 
     .holo-identity-panel {
       background: var(--glass-bg);
-      border: 1px solid var(--glass-border);
+      border: 1px solid rgba(0, 240, 255, 0.3);
       padding: 1.8rem;
       clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
-      backdrop-filter: blur(14px);
+      backdrop-filter: blur(16px);
     }
 
     .holo-identity-panel::before {
-      content: "STUDENT.TELEMETRY // UNISZA";
+      content: "ZEN.TELEMETRY // UNISZA";
       font-family: var(--font-mono);
       font-size: 0.72rem;
-      color: var(--cyan);
+      color: var(--tertiary);
       display: block;
       margin-bottom: 1rem;
       letter-spacing: 2px;
@@ -574,14 +700,14 @@
     .telemetry-row span:first-child { color: var(--text-muted); }
     .telemetry-row span:last-child { color: #ffffff; text-align: right; }
 
-    /* RESPONSIVE CYBER TABLES (Sections B, E, F) */
+    /* RESPONSIVE CYBER TABLES */
     .table-scroll {
       width: 100%;
       overflow-x: auto;
-      border: 1px solid var(--glass-border);
-      border-radius: 8px;
+      border: 1px solid rgba(255, 184, 0, 0.32);
+      border-radius: 10px;
       background: var(--glass-bg);
-      backdrop-filter: blur(14px);
+      backdrop-filter: blur(16px);
     }
 
     table {
@@ -592,23 +718,23 @@
     }
 
     th, td {
-      border: 1px solid rgba(0, 240, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       padding: 0.95rem 1rem;
       text-align: left;
       vertical-align: top;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     th {
-      background: rgba(0, 240, 255, 0.1);
-      color: var(--cyan);
+      background: linear-gradient(90deg, rgba(255, 107, 0, 0.18), rgba(255, 0, 127, 0.14), rgba(0, 240, 255, 0.16));
+      color: var(--tertiary);
       font-family: var(--font-display);
       font-size: 0.82rem;
       letter-spacing: 1px;
     }
 
     td { color: #cbd5e1; }
-    tr:nth-child(even) td { background: rgba(5, 8, 18, 0.45); }
+    tr:nth-child(even) td { background: rgba(6, 8, 18, 0.45); }
 
     .badge {
       display: inline-block;
@@ -618,11 +744,10 @@
       font-size: 0.75rem;
       font-weight: 700;
     }
-    .gap-min { background: rgba(0, 255, 136, 0.14); color: var(--emerald); border: 1px solid var(--emerald); }
-    .gap-mod { background: rgba(250, 204, 21, 0.14); color: #facc15; border: 1px solid #eab308; }
-    .gap-maj { background: rgba(255, 0, 85, 0.15); color: var(--magenta); border: 1px solid var(--magenta); }
+    .gap-min { background: rgba(0, 255, 157, 0.14); color: var(--quaternary); border: 1px solid var(--quaternary); }
+    .gap-mod { background: rgba(255, 184, 0, 0.14); color: var(--tertiary); border: 1px solid var(--tertiary); }
+    .gap-maj { background: rgba(255, 0, 127, 0.15); color: var(--secondary); border: 1px solid var(--secondary); }
 
-    /* TWO-COLUMN CARDS (Sections C & D) */
     .dual-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -631,12 +756,12 @@
 
     /* INTERACTIVE TERMINAL */
     .terminal-shell {
-      background: rgba(7, 10, 18, 0.94);
-      border: 1px solid rgba(0, 240, 255, 0.32);
+      background: rgba(7, 10, 18, 0.95);
+      border: 1px solid rgba(0, 240, 255, 0.35);
       border-radius: 10px;
       overflow: hidden;
       box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
-      margin-top: 2rem;
+      margin-top: 1.6rem;
     }
 
     .terminal-header {
@@ -645,42 +770,42 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid rgba(0, 240, 255, 0.18);
+      border-bottom: 1px solid rgba(255, 184, 0, 0.25);
     }
 
     .term-dots { display: flex; gap: 0.45rem; }
     .term-dots span { width: 11px; height: 11px; border-radius: 50%; }
-    .term-dots span:nth-child(1) { background: #ff5f56; }
-    .term-dots span:nth-child(2) { background: #ffbd2e; }
-    .term-dots span:nth-child(3) { background: #27c93f; }
+    .term-dots span:nth-child(1) { background: var(--ruby); }
+    .term-dots span:nth-child(2) { background: var(--turmeric); }
+    .term-dots span:nth-child(3) { background: var(--emerald); }
 
     .term-title { font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted); }
 
     .terminal-body {
-      padding: 1.2rem 1.4rem;
+      padding: 1.1rem 1.3rem;
       font-family: var(--font-mono);
-      font-size: 0.84rem;
-      height: 230px;
+      font-size: 0.82rem;
+      height: 215px;
       overflow-y: auto;
       color: #cbd5e1;
       line-height: 1.65;
     }
 
     .term-line { margin-bottom: 0.4rem; }
-    .term-cmd { color: var(--cyan); }
-    .term-success { color: var(--emerald); }
-    .term-warn { color: var(--magenta); }
+    .term-cmd { color: var(--primary); }
+    .term-success { color: var(--quaternary); }
+    .term-warn { color: var(--secondary); }
 
     .terminal-input-row {
       display: flex;
       align-items: center;
-      padding: 0.8rem 1.4rem;
+      padding: 0.75rem 1.3rem;
       background: rgba(11, 15, 26, 0.98);
       border-top: 1px solid rgba(0, 240, 255, 0.15);
       gap: 0.6rem;
     }
 
-    .term-prompt { font-family: var(--font-mono); font-size: 0.84rem; color: var(--emerald); white-space: nowrap; }
+    .term-prompt { font-family: var(--font-mono); font-size: 0.84rem; color: var(--tertiary); white-space: nowrap; }
 
     #terminal-input {
       flex: 1;
@@ -689,24 +814,24 @@
       outline: none;
       color: #ffffff;
       font-family: var(--font-mono);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
-    .quick-cmds { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
+    .quick-cmds { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.8rem; }
 
     .quick-cmd-btn {
       font-family: var(--font-mono);
-      font-size: 0.74rem;
-      background: rgba(0, 240, 255, 0.08);
-      border: 1px solid rgba(0, 240, 255, 0.25);
-      color: var(--cyan);
-      padding: 0.3rem 0.7rem;
+      font-size: 0.72rem;
+      background: rgba(255, 184, 0, 0.09);
+      border: 1px solid rgba(255, 184, 0, 0.35);
+      color: var(--tertiary);
+      padding: 0.28rem 0.65rem;
       border-radius: 4px;
       cursor: pointer;
     }
-    .quick-cmd-btn:hover { background: rgba(0, 240, 255, 0.2); }
+    .quick-cmd-btn:hover { background: rgba(255, 184, 0, 0.24); }
 
-    /* SECTION G TIMELINE REFLECTION */
+    /* SECTION G ZEN REFLECTION */
     .reflection-list {
       display: flex;
       flex-direction: column;
@@ -715,18 +840,22 @@
 
     .reflection-item {
       background: var(--glass-bg);
-      border-left: 3px solid var(--cyan);
-      border-top: 1px solid rgba(255,255,255,0.06);
-      border-right: 1px solid rgba(255,255,255,0.06);
-      border-bottom: 1px solid rgba(255,255,255,0.06);
+      border-left: 3px solid var(--secondary);
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      border-right: 1px solid rgba(255, 255, 255, 0.07);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
       padding: 1.4rem 1.6rem;
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
+    }
+
+    .reflection-item:nth-child(even) {
+      border-left-color: var(--tertiary);
     }
 
     .reflection-item h3 {
       font-family: var(--font-display);
       font-size: 0.98rem;
-      color: var(--cyan);
+      color: var(--primary);
       margin-bottom: 0.5rem;
     }
 
@@ -746,16 +875,17 @@
 
     .evidence-card {
       background: var(--glass-bg);
-      border: 1px solid rgba(0, 240, 255, 0.22);
+      border: 1px solid rgba(255, 184, 0, 0.28);
       padding: 1.35rem;
       clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
-      backdrop-filter: blur(12px);
-      transition: transform 0.25s, border-color 0.25s;
+      backdrop-filter: blur(14px);
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
     }
 
     .evidence-card:hover {
       transform: translateY(-4px);
-      border-color: var(--cyan);
+      border-color: var(--primary);
+      box-shadow: 0 10px 30px rgba(0, 240, 255, 0.18);
     }
 
     .evidence-card img {
@@ -763,7 +893,7 @@
       height: 175px;
       object-fit: cover;
       border-radius: 4px;
-      border: 1px solid rgba(0, 240, 255, 0.25);
+      border: 1px solid rgba(255, 184, 0, 0.3);
       margin-bottom: 0.85rem;
       background: #0b0f1c;
     }
@@ -771,7 +901,7 @@
     .evidence-tag {
       font-family: var(--font-mono);
       font-size: 0.7rem;
-      color: var(--magenta);
+      color: var(--secondary);
       letter-spacing: 1.2px;
       text-transform: uppercase;
       display: block;
@@ -794,7 +924,7 @@
     .sub-heading-h {
       font-family: var(--font-display);
       font-size: 1.12rem;
-      color: #ffffff;
+      color: var(--tertiary);
       margin: 2rem 0 0.75rem;
       letter-spacing: 1px;
     }
@@ -802,7 +932,7 @@
     footer {
       text-align: center;
       padding: 2.5rem 5%;
-      border-top: 1px solid rgba(0, 240, 255, 0.14);
+      border-top: 1px solid rgba(255, 184, 0, 0.22);
       font-family: var(--font-mono);
       font-size: 0.78rem;
       color: var(--text-muted);
@@ -812,8 +942,9 @@
   </style>
 </head>
 <body>
+  <!-- Japanese Zen Raked Sand & Wave Geometry -->
+  <div class="zen-sand-bg" aria-hidden="true"></div>
   <div class="scanlines" aria-hidden="true"></div>
-  <div class="cyber-grid-bg" aria-hidden="true"></div>
 
   <!-- Custom Cursor -->
   <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
@@ -823,7 +954,7 @@
   <div id="preloader" role="status" aria-live="polite">
     <div class="boot-box">
       <div class="boot-title">
-        <span>JHAYAGANEISH // CSA30203</span>
+        <span>JHAYAGANEISH // CHROMATIC ZEN OS</span>
         <span id="boot-percent">0%</span>
       </div>
       <div class="boot-log" id="boot-log"></div>
@@ -836,7 +967,7 @@
   <!-- Three.js Spatial Background -->
   <canvas id="webgl-canvas" aria-hidden="true"></canvas>
 
-  <!-- HUD Navigation mapped directly to Rubric Sections A–H -->
+  <!-- HUD Navigation mapped directly to Rubric Sections A–H + 4-Mode Theme Switcher -->
   <header class="hud-nav">
     <a href="#hero" class="brand-logo magnetic">JHAYA<span>//</span>CSA30203</a>
 
@@ -851,7 +982,13 @@
       <a href="#sec-h">h) Evidence</a>
     </nav>
 
-    <div style="display:flex; align-items:center; gap:0.65rem;">
+    <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+      <div class="theme-switcher" role="group" aria-label="Chromatic Theme Switcher">
+        <button class="theme-btn active" data-theme="chromatic">CHROMATIC ZEN</button>
+        <button class="theme-btn" data-theme="fintech">FINTECH GOLD</button>
+        <button class="theme-btn" data-theme="gaming">GAMING NEON</button>
+        <button class="theme-btn" data-theme="netsec">NETSEC EMERALD</button>
+      </div>
       <div class="hud-telemetry" title="Live Malaysia Standard Time (UTC+8)">
         <span class="pulse-dot"></span>
         <span id="my-clock">MYT --:--:--</span>
@@ -863,6 +1000,25 @@
   <main>
     <!-- HERO SECTION -->
     <section id="hero">
+      <!-- Intricate Rangoli Radial Mandala & Zen Enso Geometry (Purely Geometric, Zero Alphabets) -->
+      <svg class="rangoli-mandala-backdrop" id="hero-mandala" viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g class="mandala-spin">
+          <circle cx="210" cy="210" r="196" stroke="#ff6b00" stroke-width="1.3" stroke-dasharray="10 6" />
+          <circle cx="210" cy="210" r="168" stroke="#ffb800" stroke-width="1.1" />
+          <polygon points="210,18 376,114 376,306 210,402 44,306 44,114" stroke="#ff007f" stroke-width="1.3" />
+          <polygon points="210,402 376,306 376,114 210,18 44,114 44,306" stroke="#00f0ff" stroke-width="1.1" transform="rotate(30 210 210)" />
+          <polygon points="210,36 360,210 210,384 60,210" stroke="#8a2be2" stroke-width="1.2" />
+          <polygon points="210,36 360,210 210,384 60,210" stroke="#00ff9d" stroke-width="1.2" transform="rotate(45 210 210)" />
+        </g>
+        <g class="mandala-spin-reverse">
+          <circle cx="210" cy="210" r="118" stroke="#00ff9d" stroke-width="1.4" stroke-dasharray="14 8" />
+          <rect x="130" y="130" width="160" height="160" stroke="#ffb800" stroke-width="1.2" />
+          <rect x="130" y="130" width="160" height="160" stroke="#00f0ff" stroke-width="1.2" transform="rotate(45 210 210)" />
+          <circle cx="210" cy="210" r="52" stroke="#ff1744" stroke-width="1.6" />
+          <circle cx="210" cy="210" r="22" stroke="#ffb800" stroke-width="1.4" />
+        </g>
+      </svg>
+
       <div class="hero-status-pill">CSA30203 SPECIAL TOPICS IN COMPUTER NETWORK SECURITY &bull; INDIVIDUAL E-PORTFOLIO</div>
       <div class="glitch-wrapper">
         <h1 class="hero-name" data-text="JHAYAGANEISH">JHAYAGANEISH</h1>
@@ -877,10 +1033,12 @@
       </div>
 
       <div class="scroll-indicator" aria-hidden="true">
-        <span>SCROLL</span>
+        <span>SCROLL &bull; CLICK ANYWHERE FOR RIPPLE</span>
         <div class="scroll-line"></div>
       </div>
     </section>
+
+    <div class="zen-kintsugi-divider" aria-hidden="true"></div>
 
     <!-- SECTION A: Academic Background, Interests and Career Direction -->
     <section id="sec-a" class="reveal-section">
@@ -891,7 +1049,7 @@
         <div class="cyber-panel">
           <h3>1. Current Academic Background</h3>
           <p>
-            I am <span class="highlight-cyan">Jhayaganeish A/L Yogamanalan</span>, an undergraduate Bachelor of Computer Science student at the Faculty of Informatics and Computing (FIK), <span class="highlight-cyan">Universiti Sultan Zainal Abidin (UniSZA)</span>, Malaysia. My core academic foundation covers <em>Computer Network Security (CSA30203)</em>, <em>Cybersecurity</em>, <em>Distributed Systems</em>, <em>Operating Systems</em>, <em>Database Systems</em>, <em>Mobile Application Development</em>, and <em>Algorithm Design and Analysis</em>.
+            I am <span class="highlight-gold">Jhayaganeish A/L Yogamanalan</span>, an undergraduate Bachelor of Computer Science student at the Faculty of Informatics and Computing (FIK), <span class="highlight-cyan">Universiti Sultan Zainal Abidin (UniSZA)</span>, Malaysia. My core academic foundation covers <em>Computer Network Security (CSA30203)</em>, <em>Cybersecurity</em>, <em>Distributed Systems</em>, <em>Operating Systems</em>, <em>Database Systems</em>, <em>Mobile Application Development</em>, and <em>Algorithm Design and Analysis</em>.
           </p>
 
           <h3>2. Computing Areas That Interest Me</h3>
@@ -914,7 +1072,7 @@
 
           <h3>5. Initial Career Aspiration</h3>
           <p>
-            My initial career aspiration is to become an <span class="highlight-magenta">Application Security (AppSec) Engineer</span> in the <span class="highlight-cyan">FinTech and digital banking sector</span>, safeguarding financial APIs, user authentication flows, and payment platforms.
+            My initial career aspiration is to become an <span class="highlight-magenta">Application Security (AppSec) Engineer</span> in the <span class="highlight-gold">FinTech and digital banking sector</span>, safeguarding financial APIs, user authentication flows, and payment platforms.
           </p>
         </div>
 
@@ -941,34 +1099,37 @@
           </div>
           <div class="telemetry-row" style="border-bottom:none;">
             <span>SECTOR FOCUS</span>
-            <span style="color:var(--emerald);">FinTech &amp; Connected Systems</span>
+            <span style="color:var(--quaternary);">FinTech &amp; Connected Systems</span>
           </div>
 
-          <!-- Interactive Terminal Embedded Right Below Identity Card -->
+          <!-- Interactive Terminal -->
           <div class="terminal-shell">
             <div class="terminal-header">
               <div class="term-dots"><span></span><span></span><span></span></div>
               <div class="term-title">jhaya@unisza:~</div>
             </div>
             <div class="terminal-body" id="terminal-output" aria-live="polite">
-              <div class="term-line term-success">JHAYA//OS Security Shell Ready.</div>
+              <div class="term-line term-success">JHAYA//OS Chromatic Zen Shell Ready.</div>
               <div class="term-line">Type <span class="term-cmd">'help'</span> or click a button below to query portfolio data.</div>
             </div>
             <div class="terminal-input-row">
               <span class="term-prompt">$</span>
-              <input type="text" id="terminal-input" placeholder="help, career, security, matrix..." autocomplete="off" aria-label="Terminal Command Input" />
+              <input type="text" id="terminal-input" placeholder="help, career, security, fintech, gaming, zen..." autocomplete="off" aria-label="Terminal Command Input" />
             </div>
           </div>
           <div class="quick-cmds">
             <button class="quick-cmd-btn" data-cmd="help">help</button>
             <button class="quick-cmd-btn" data-cmd="career">career</button>
             <button class="quick-cmd-btn" data-cmd="security">security</button>
-            <button class="quick-cmd-btn" data-cmd="matrix">matrix</button>
+            <button class="quick-cmd-btn" data-cmd="fintech">fintech</button>
+            <button class="quick-cmd-btn" data-cmd="gaming">gaming</button>
             <button class="quick-cmd-btn" data-cmd="clear">clear</button>
           </div>
         </aside>
       </div>
     </section>
+
+    <div class="zen-kintsugi-divider" aria-hidden="true"></div>
 
     <!-- SECTION B: Career Exploration (3 Pathways) -->
     <section id="sec-b" class="reveal-section">
@@ -1030,13 +1191,15 @@
       </div>
     </section>
 
+    <div class="zen-kintsugi-divider" aria-hidden="true"></div>
+
     <!-- SECTION C: Selected Career and Relevance to Network Security -->
     <section id="sec-c" class="reveal-section">
       <span class="section-kicker">SECTION C // ROLE DEEP DIVE</span>
       <h2 class="section-heading">c) My Selected Career and Its Relevance to Network Security</h2>
 
       <div class="cyber-panel">
-        <p><span class="highlight-cyan">Selected Career Pathway:</span> <strong>Application Security (AppSec) Engineer — FinTech &amp; Financial Systems</strong></p>
+        <p><span class="highlight-gold">Selected Career Pathway:</span> <strong>Application Security (AppSec) Engineer — FinTech &amp; Financial Systems</strong></p>
 
         <h3>1. Why I Selected This Career &amp; How It Relates to My Interests</h3>
         <p>
@@ -1058,6 +1221,8 @@
         </ul>
       </div>
     </section>
+
+    <div class="zen-kintsugi-divider" aria-hidden="true"></div>
 
     <!-- SECTION D: Future Prospects and Emerging Developments -->
     <section id="sec-d" class="reveal-section">
@@ -1091,6 +1256,8 @@
         </div>
       </div>
     </section>
+
+    <div class="zen-kintsugi-divider" aria-hidden="true"></div>
 
     <!-- SECTION E: Transferable Skills and Competency Gaps -->
     <section id="sec-e" class="reveal-section">
@@ -1159,6 +1326,8 @@
       </div>
     </section>
 
+    <div class="zen-kintsugi-divider" aria-hidden="true"></div>
+
     <!-- SECTION F: Personal Career Development Plan -->
     <section id="sec-f" class="reveal-section">
       <span class="section-kicker">SECTION F // ACTION ROADMAP</span>
@@ -1213,6 +1382,8 @@
       </div>
     </section>
 
+    <div class="zen-kintsugi-divider" aria-hidden="true"></div>
+
     <!-- SECTION G: Personal Reflection -->
     <section id="sec-g" class="reveal-section">
       <span class="section-kicker">SECTION G // SELF-REFLECTION</span>
@@ -1255,6 +1426,8 @@
         </div>
       </div>
     </section>
+
+    <div class="zen-kintsugi-divider" aria-hidden="true"></div>
 
     <!-- SECTION H: Supporting Evidence and References -->
     <section id="sec-h" class="reveal-section">
@@ -1353,24 +1526,34 @@
 
   <footer>
     <p>JHAYAGANEISH A/L YOGAMANALAN &bull; BACHELOR OF COMPUTER SCIENCE, UNIVERSITI SULTAN ZAINAL ABIDIN (UNISZA)</p>
-    <p style="margin-top:0.35rem; opacity:0.75;">CSA30203 SPECIAL TOPICS IN COMPUTER NETWORK SECURITY &bull; INDIVIDUAL E-PORTFOLIO</p>
+    <p style="margin-top:0.35rem; opacity:0.75;">CSA30203 SPECIAL TOPICS IN COMPUTER NETWORK SECURITY &bull; CHROMATIC CYBER-ZEN E-PORTFOLIO</p>
   </footer>
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      /* 1. BOOT PRELOADER */
+      /* 1. LENIS SMOOTH SCROLL */
+      if (window.Lenis && !prefersReducedMotion) {
+        const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+        function raf(time) {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+      }
+
+      /* 2. BOOT PRELOADER */
       const preloader = document.getElementById('preloader');
       const bootLog = document.getElementById('boot-log');
       const bootBar = document.getElementById('boot-bar');
       const bootPercent = document.getElementById('boot-percent');
 
       const bootSteps = [
-        '> Initializing CSA30203 E-Portfolio environment...',
-        '> Loading Three.js spatial security mesh...',
-        '> Verifying sections [A] through [H]...',
-        '> System online. Welcome, Lecturer & Visitors.'
+        '> Initializing Chromatic Cyber-Zen OS...',
+        '> Weaving Rangoli mandala & Zen sand geometry...',
+        '> Spawning cherry blossom & multi-spectrum particles...',
+        '> Verifying CSA30203 sections [A] through [H]...'
       ];
 
       if (prefersReducedMotion) {
@@ -1404,7 +1587,7 @@
         }, 250);
       }
 
-      /* 2. LIVE MALAYSIAN DIGITAL CLOCK (Asia/Kuala_Lumpur) */
+      /* 3. LIVE MALAYSIAN DIGITAL CLOCK (Asia/Kuala_Lumpur) */
       const clockEl = document.getElementById('my-clock');
       function updateMalaysiaClock() {
         try {
@@ -1424,9 +1607,10 @@
       updateMalaysiaClock();
       setInterval(updateMalaysiaClock, 1000);
 
-      /* 3. CUSTOM ANIMATED CURSOR & MAGNETIC BUTTONS */
+      /* 4. CUSTOM ANIMATED CURSOR, WATER RIPPLES & MAGNETIC BUTTONS */
       const dot = document.getElementById('cursor-dot');
       const ring = document.getElementById('cursor-ring');
+      const mandalaEl = document.getElementById('hero-mandala');
       let mouseX = window.innerWidth / 2;
       let mouseY = window.innerHeight / 2;
       let ringX = mouseX;
@@ -1437,6 +1621,23 @@
         mouseY = e.clientY;
         dot.style.left = mouseX + 'px';
         dot.style.top = mouseY + 'px';
+
+        if (mandalaEl && !prefersReducedMotion) {
+          const offsetX = (mouseX / window.innerWidth - 0.5) * 24;
+          const offsetY = (mouseY / window.innerHeight - 0.5) * 24;
+          mandalaEl.style.transform = `translate(${offsetX}px, calc(-50% + ${offsetY}px))`;
+        }
+      });
+
+      // Zen Pond Water Ripple on Click
+      window.addEventListener('click', (e) => {
+        if (prefersReducedMotion) return;
+        const ripple = document.createElement('div');
+        ripple.className = 'zen-ripple';
+        ripple.style.left = e.clientX + 'px';
+        ripple.style.top = e.clientY + 'px';
+        document.body.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 1200);
       });
 
       function animateCursor() {
@@ -1466,67 +1667,107 @@
         });
       });
 
-      /* 4. THREE.JS 3D HOLOGRAPHIC CORE & PARTICLE UNIVERSE */
+      /* 5. THREE.JS 3D RANGOLI MANDALA CORE, FLOATING ZEN STONES & CHERRY BLOSSOM PETALS */
       const canvas = document.getElementById('webgl-canvas');
-      let matrixMode = false;
-      let coreMat, particlesMat;
+      let coreMat, outerRingMat, petalMat;
 
       if (window.THREE && canvas) {
         try {
           const scene = new THREE.Scene();
           const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-          camera.position.z = 6.5;
+          camera.position.z = 6.8;
 
           const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
           renderer.setSize(window.innerWidth, window.innerHeight);
           renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-          const coreGeo = new THREE.TorusKnotGeometry(1.5, 0.4, 120, 16);
+          // Central Rangoli TorusKnot Sculpture
+          const coreGeo = new THREE.TorusKnotGeometry(1.45, 0.36, 140, 18, 3, 4);
           coreMat = new THREE.MeshBasicMaterial({
-            color: 0x00f0ff,
+            color: 0xffb800,
             wireframe: true,
             transparent: true,
-            opacity: 0.2
+            opacity: 0.24
           });
           const coreMesh = new THREE.Mesh(coreGeo, coreMat);
-          coreMesh.position.set(2.3, 0.2, -1);
+          coreMesh.position.set(2.4, 0.15, -1);
           scene.add(coreMesh);
 
-          const innerGeo = new THREE.OctahedronGeometry(0.92, 1);
-          const innerMat = new THREE.MeshBasicMaterial({
-            color: 0xff0055,
-            wireframe: true,
-            transparent: true,
-            opacity: 0.25
-          });
-          const innerMesh = new THREE.Mesh(innerGeo, innerMat);
-          coreMesh.add(innerMesh);
-
-          const particleCount = 600;
-          const posArray = new Float32Array(particleCount * 3);
-          for (let i = 0; i < particleCount * 3; i++) {
-            posArray[i] = (Math.random() - 0.5) * 22;
-          }
-          const particlesGeo = new THREE.BufferGeometry();
-          particlesGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
-          particlesMat = new THREE.PointsMaterial({
-            size: 0.032,
+          // Concentric Zen Enso & Peacock Ring
+          const ringGeo = new THREE.TorusGeometry(2.35, 0.025, 16, 100);
+          outerRingMat = new THREE.MeshBasicMaterial({
             color: 0x00f0ff,
             transparent: true,
-            opacity: 0.6
+            opacity: 0.35
           });
-          const particleCloud = new THREE.Points(particlesGeo, particlesMat);
+          const outerRing = new THREE.Mesh(ringGeo, outerRingMat);
+          coreMesh.add(outerRing);
+
+          // Floating Zen Garden Stones (Low-poly faceted crystals)
+          const stoneMat = new THREE.MeshBasicMaterial({
+            color: 0x8a2be2,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.28
+          });
+          const stones = [];
+          const stoneCoords = [
+            [-3.5, 1.8, -2.5, 0.45],
+            [-2.8, -2.1, -1.8, 0.35],
+            [3.8, -2.2, -2.2, 0.4]
+          ];
+          stoneCoords.forEach(([x, y, z, r]) => {
+            const sMesh = new THREE.Mesh(new THREE.DodecahedronGeometry(r, 0), stoneMat);
+            sMesh.position.set(x, y, z);
+            scene.add(sMesh);
+            stones.push(sMesh);
+          });
+
+          // Multi-Colour Rangoli & Cherry Blossom Particle Cloud
+          const particleCount = 720;
+          const posArray = new Float32Array(particleCount * 3);
+          const colorArray = new Float32Array(particleCount * 3);
+          const palette = [
+            new THREE.Color(0xff6b00), // Saffron
+            new THREE.Color(0xffb800), // Turmeric Gold
+            new THREE.Color(0xff007f), // Sakura / Lotus Magenta
+            new THREE.Color(0x00f0ff), // Peacock Cyan
+            new THREE.Color(0x00ff9d)  // Emerald
+          ];
+
+          for (let i = 0; i < particleCount; i++) {
+            posArray[i * 3] = (Math.random() - 0.5) * 22;
+            posArray[i * 3 + 1] = (Math.random() - 0.5) * 18;
+            posArray[i * 3 + 2] = (Math.random() - 0.5) * 16;
+
+            const c = palette[i % palette.length];
+            colorArray[i * 3] = c.r;
+            colorArray[i * 3 + 1] = c.g;
+            colorArray[i * 3 + 2] = c.b;
+          }
+
+          const particlesGeo = new THREE.BufferGeometry();
+          particlesGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+          particlesGeo.setAttribute('color', new THREE.BufferAttribute(colorArray, 3));
+
+          petalMat = new THREE.PointsMaterial({
+            size: 0.055,
+            vertexColors: true,
+            transparent: true,
+            opacity: 0.78
+          });
+          const particleCloud = new THREE.Points(particlesGeo, petalMat);
           scene.add(particleCloud);
 
           let targetX = 0;
           let targetY = 0;
           window.addEventListener('mousemove', (e) => {
-            targetX = (e.clientX / window.innerWidth - 0.5) * 0.75;
-            targetY = (e.clientY / window.innerHeight - 0.5) * 0.75;
+            targetX = (e.clientX / window.innerWidth - 0.5) * 0.85;
+            targetY = (e.clientY / window.innerHeight - 0.5) * 0.85;
           });
 
           window.addEventListener('scroll', () => {
-            coreMesh.position.y = 0.2 - window.scrollY * 0.001;
+            coreMesh.position.y = 0.15 - window.scrollY * 0.001;
           });
 
           window.addEventListener('resize', () => {
@@ -1538,10 +1779,23 @@
           function animate3D() {
             requestAnimationFrame(animate3D);
             if (!prefersReducedMotion) {
-              coreMesh.rotation.x += 0.003;
-              coreMesh.rotation.y += 0.005;
-              innerMesh.rotation.y -= 0.008;
-              particleCloud.rotation.y += 0.0006;
+              coreMesh.rotation.x += 0.0025;
+              coreMesh.rotation.y += 0.0045;
+              outerRing.rotation.x += 0.006;
+
+              stones.forEach((s, idx) => {
+                s.rotation.y += 0.003 * (idx + 1);
+                s.position.y += Math.sin(Date.now() * 0.001 + idx) * 0.0015;
+              });
+
+              // Gentle drifting cherry blossom & rangoli dust motion
+              const positions = particlesGeo.attributes.position.array;
+              for (let i = 0; i < particleCount; i++) {
+                positions[i * 3 + 1] -= 0.004;
+                positions[i * 3] += Math.sin(Date.now() * 0.0008 + i) * 0.0015;
+                if (positions[i * 3 + 1] < -9) positions[i * 3 + 1] = 9;
+              }
+              particlesGeo.attributes.position.needsUpdate = true;
 
               camera.position.x += (targetX - camera.position.x) * 0.04;
               camera.position.y += (-targetY - camera.position.y) * 0.04;
@@ -1555,14 +1809,74 @@
         }
       }
 
-      /* 5. GSAP SCROLL REVEAL */
+      /* 6. CHROMATIC 4-MODE THEME SWITCHER */
+      const themes = {
+        chromatic: {
+          primary: '#00f0ff',
+          secondary: '#ff007f',
+          tertiary: '#ffb800',
+          quaternary: '#00ff9d',
+          warm: '#ff6b00',
+          coreHex: 0xffb800,
+          ringHex: 0x00f0ff
+        },
+        fintech: {
+          primary: '#38bdf8',
+          secondary: '#fbbf24',
+          tertiary: '#f59e0b',
+          quaternary: '#10b981',
+          warm: '#d97706',
+          coreHex: 0xfbbf24,
+          ringHex: 0x38bdf8
+        },
+        gaming: {
+          primary: '#ff007f',
+          secondary: '#8a2be2',
+          tertiary: '#00f0ff',
+          quaternary: '#ff1744',
+          warm: '#ff0055',
+          coreHex: 0xff007f,
+          ringHex: 0x8a2be2
+        },
+        netsec: {
+          primary: '#00ff9d',
+          secondary: '#00f0ff',
+          tertiary: '#34d399',
+          quaternary: '#00ff88',
+          warm: '#10b981',
+          coreHex: 0x00ff9d,
+          ringHex: 0x00f0ff
+        }
+      };
+
+      function applyTheme(key) {
+        const t = themes[key] || themes.chromatic;
+        const root = document.documentElement;
+        root.style.setProperty('--primary', t.primary);
+        root.style.setProperty('--secondary', t.secondary);
+        root.style.setProperty('--tertiary', t.tertiary);
+        root.style.setProperty('--quaternary', t.quaternary);
+        root.style.setProperty('--accent-warm', t.warm);
+        if (coreMat) coreMat.color.setHex(t.coreHex);
+        if (outerRingMat) outerRingMat.color.setHex(t.ringHex);
+
+        document.querySelectorAll('.theme-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.theme === key);
+        });
+      }
+
+      document.querySelectorAll('.theme-btn').forEach((btn) => {
+        btn.addEventListener('click', () => applyTheme(btn.dataset.theme));
+      });
+
+      /* 7. GSAP SCROLL REVEAL */
       if (window.gsap && window.ScrollTrigger && !prefersReducedMotion) {
         gsap.registerPlugin(ScrollTrigger);
         gsap.utils.toArray('.reveal-section').forEach((sec) => {
           gsap.from(sec, {
             opacity: 0,
-            y: 32,
-            duration: 0.75,
+            y: 34,
+            duration: 0.78,
             ease: 'power3.out',
             scrollTrigger: {
               trigger: sec,
@@ -1573,7 +1887,7 @@
         });
       }
 
-      /* 6. MOBILE MENU */
+      /* 8. MOBILE MENU */
       const mobileMenuBtn = document.getElementById('mobile-menu-btn');
       const navLinks = document.getElementById('nav-links');
       mobileMenuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
@@ -1581,17 +1895,18 @@
         link.addEventListener('click', () => navLinks.classList.remove('open'));
       });
 
-      /* 7. INTERACTIVE TERMINAL */
+      /* 9. INTERACTIVE TERMINAL */
       const termOutput = document.getElementById('terminal-output');
       const termInput = document.getElementById('terminal-input');
 
       const commands = {
-        help: 'Commands: <span class="term-cmd">career</span>, <span class="term-cmd">security</span>, <span class="term-cmd">projects</span>, <span class="term-cmd">plan</span>, <span class="term-cmd">matrix</span>, <span class="term-cmd">clear</span>',
+        help: 'Commands: <span class="term-cmd">career</span>, <span class="term-cmd">security</span>, <span class="term-cmd">fintech</span>, <span class="term-cmd">gaming</span>, <span class="term-cmd">zen</span>, <span class="term-cmd">clear</span>',
         career: 'Selected Role: Application Security (AppSec) Engineer (FinTech). Explored: FinTech AppSec, Game Security & Anti-Cheat, IoT Security.',
         security: 'Focus: TLS 1.3, API signing (HMAC), OAuth 2.0/JWT, OWASP Top 10 & MASVS, Zero Trust Architecture, Post-Quantum Cryptography.',
-        projects: 'Evidence: Currency Exchange XML Web App, Java Distributed Library System, FireSentrix IoT Robotics, NexG GodamLah 2.0.',
-        plan: '12-Month Roadmap: PortSwigger Labs (M1-3) -> STRIDE & TLS Hardening (M2-4) -> Wireshark/TryHackMe (M3-6) -> CompTIA Security+ (M6-9) -> FinTech Internship (M6-12).',
-        sudo: '<span class="term-warn">ACCESS DENIED:</span> Zero Trust policy active.'
+        fintech: 'Switching to FINTECH GOLD theme — securing digital banking, e-wallets, and currency exchange APIs.',
+        gaming: 'Switching to GAMING NEON theme — defending multiplayer servers, packet integrity, and anti-cheat systems.',
+        zen: 'Restoring CHROMATIC ZEN theme — Rangoli geometry meets tranquil digital architecture.',
+        sudo: '<span class="term-warn">ACCESS DENIED:</span> Zero Trust verification required.'
       };
 
       function printToTerminal(html, isCmd = false) {
@@ -1602,21 +1917,14 @@
         termOutput.scrollTop = termOutput.scrollHeight;
       }
 
-      function toggleMatrixTheme() {
-        matrixMode = !matrixMode;
-        const newColor = matrixMode ? '#00ff88' : '#00f0ff';
-        document.documentElement.style.setProperty('--cyan', newColor);
-        if (coreMat) coreMat.color.set(matrixMode ? 0x00ff88 : 0x00f0ff);
-        if (particlesMat) particlesMat.color.set(matrixMode ? 0x00ff88 : 0x00f0ff);
-        printToTerminal(matrixMode ? '<span class="term-success">MATRIX MODE ENABLED.</span>' : '<span class="term-cmd">CYBER CYAN RESTORED.</span>');
-      }
-
       function handleCommand(raw) {
         const cmd = raw.trim().toLowerCase();
         if (!cmd) return;
         printToTerminal(raw, true);
         if (cmd === 'clear') { termOutput.innerHTML = ''; return; }
-        if (cmd === 'matrix') { toggleMatrixTheme(); return; }
+        if (cmd === 'fintech') { applyTheme('fintech'); printToTerminal(commands.fintech); return; }
+        if (cmd === 'gaming') { applyTheme('gaming'); printToTerminal(commands.gaming); return; }
+        if (cmd === 'zen' || cmd === 'rangoli' || cmd === 'chromatic') { applyTheme('chromatic'); printToTerminal(commands.zen); return; }
         if (commands[cmd]) {
           printToTerminal(commands[cmd]);
         } else {
