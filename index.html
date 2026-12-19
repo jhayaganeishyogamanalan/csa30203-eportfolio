@@ -1612,7 +1612,137 @@
           for (let i = 0; i < Math.max(10, Math.round(area / 60000)); i++) flies.push({ x: rnd(0, gw), y: rnd(gh * 0.3, gh), a: rnd(0, 6.28), p: rnd(0, 6.28), r: rnd(1.2, 2.4) });
         }
         seed();
-        window.addEventListener('resize', seed);
+        /* ---- lotus garden: flowers bloom one by one as you scroll, bees visit them ---- */
+        const GARDEN_PALETTES = {
+          twilight: [['#ff8fa8', '#ffe1ea'], ['#e9c46a', '#fff3c4'], ['#7cc6ea', '#dff4ff'], ['#a99cff', '#ece8ff'], ['#f472b6', '#ffd9ec']],
+          lagoon:   [['#45d6c4', '#d4fff7'], ['#f1dd8a', '#fff8d0'], ['#ff8f6b', '#ffe0d4'], ['#8aa4ff', '#e3eaff'], ['#7be8d6', '#e6fffa']],
+          ballroom: [['#f472b6', '#ffd9ec'], ['#f3c969', '#fff0c4'], ['#f6a9cf', '#ffe6f2'], ['#d59bff', '#f3e3ff'], ['#ff9ec4', '#ffe9f3']]
+        };
+        const SPOTS = [
+          [0.05, 0.18, 92], [0.945, 0.26, 98], [0.1, 0.48, 78], [0.9, 0.54, 86], [0.05, 0.74, 96],
+          [0.95, 0.84, 92], [0.11, 0.92, 80], [0.885, 0.12, 76], [0.04, 0.4, 70], [0.935, 0.68, 74]
+        ];
+        const flowers = SPOTS.map((s, i) => {
+          const c = i / (SPOTS.length - 1);
+          return { rx: s[0], ry: s[1], size: s[2], pal: i % 5, bloom: i < 2 ? 0.95 : 0.2, start: c - 0.16, openStart: c - 0.06, openEnd: c + 0.07, end: c + 0.2 };
+        });
+        function targetBloom(p, f) {
+          if (reducedMotion) return 0.95;
+          if (p <= f.start || p >= f.end) return 0.2;
+          const sm = (t) => t * t * (3 - 2 * t);
+          if (p < f.openStart) return 0.2 + 0.8 * sm((p - f.start) / (f.openStart - f.start));
+          if (p <= f.openEnd) return 1;
+          return 1 - 0.8 * sm((p - f.openEnd) / (f.end - f.openEnd));
+        }
+        function petalPath(c, len, wid) {
+          c.beginPath(); c.moveTo(0, 0);
+          c.bezierCurveTo(-wid, -len * 0.45, -wid * 0.7, -len * 0.92, 0, -len);
+          c.bezierCurveTo(wid * 0.7, -len * 0.92, wid, -len * 0.45, 0, 0);
+        }
+        function drawFlower(c, f, x, y, sc, theme) {
+          const [col, light] = (GARDEN_PALETTES[theme] || GARDEN_PALETTES.twilight)[f.pal];
+          const b = f.bloom, R = (f.size / 2) * sc * (0.45 + b * 0.55);
+          c.save(); c.translate(x, y); c.rotate(b * 0.5);
+          // soft halo
+          const halo = c.createRadialGradient(0, 0, R * 0.1, 0, 0, R * 2.1);
+          halo.addColorStop(0, col + '66'); halo.addColorStop(1, col + '00');
+          c.globalAlpha = 0.25 + b * 0.75; c.fillStyle = halo; c.beginPath(); c.arc(0, 0, R * 2.1, 0, 6.2832); c.fill();
+          c.globalAlpha = 0.9;
+          const open = 0.3 + b * 0.7;
+          // outer petals
+          for (let i = 0; i < 8; i++) {
+            c.save(); c.rotate((i * 6.2832) / 8);
+            petalPath(c, R, R * 0.42 * open);
+            const g = c.createLinearGradient(0, 0, 0, -R);
+            g.addColorStop(0, light); g.addColorStop(1, col);
+            c.fillStyle = g; c.fill();
+            c.strokeStyle = 'rgba(255,255,255,0.55)'; c.lineWidth = 0.9; c.stroke();
+            c.restore();
+          }
+          // inner petals
+          for (let i = 0; i < 8; i++) {
+            c.save(); c.rotate((i * 6.2832) / 8 + 0.3927);
+            petalPath(c, R * 0.74, R * 0.32 * open);
+            const g = c.createLinearGradient(0, 0, 0, -R * 0.74);
+            g.addColorStop(0, '#ffffff'); g.addColorStop(1, light);
+            c.fillStyle = g; c.fill();
+            c.strokeStyle = 'rgba(255,255,255,0.7)'; c.lineWidth = 0.8; c.stroke();
+            c.restore();
+          }
+          // core
+          const core = c.createRadialGradient(0, 0, 0, 0, 0, R * 0.26);
+          core.addColorStop(0, '#fff6c9'); core.addColorStop(1, '#e9b44c');
+          c.fillStyle = core; c.beginPath(); c.arc(0, 0, R * 0.2 + b * R * 0.06, 0, 6.2832); c.fill();
+          c.restore();
+        }
+
+        const bees = [], flutters = [];
+        function seedCreatures() {
+          bees.length = flutters.length = 0;
+          for (let i = 0; i < 6; i++) bees.push({ x: rnd(0, gw), y: rnd(0, gh), vx: -1, vy: 0.5, wing: i * 1.2, state: 'flying', target: (i * 2 + 1) % flowers.length, timer: 90 + i * 28 });
+          for (let i = 0; i < 3; i++) flutters.push({ x: rnd(0, gw), y: rnd(0, gh), vx: 1, vy: -0.4, wing: i * 0.9, state: 'flying', target: (i * 3) % flowers.length, timer: 110 + i * 40, ci: i });
+        }
+        function moveCreature(cr, idx, speed, isFly) {
+          if (isFly) cr.wing += 0.22; else cr.wing += 0.7;
+          const f = flowers[cr.target];
+          const tx = f.rx * gw, ty = f.ry * gh;
+          if (cr.state === 'flying') {
+            const dx = tx - cr.x, dy = ty - cr.y, d = Math.hypot(dx, dy);
+            if (d < 20 && f.bloom > 0.5) { cr.state = 'landed'; cr.timer = 160 + (idx % 4) * 45; }
+            else {
+              const ang = Math.atan2(dy, dx) + Math.sin(cr.wing * (isFly ? 1 : 0.1) + idx) * 0.55;
+              cr.vx += (Math.cos(ang) * speed - cr.vx) * 0.08; cr.vy += (Math.sin(ang) * speed - cr.vy) * 0.08;
+              cr.x += cr.vx; cr.y += cr.vy;
+            }
+          } else {
+            cr.x += (tx - cr.x) * 0.14; cr.y += (ty - cr.y) * 0.14;
+            if (--cr.timer <= 0) { cr.state = 'flying'; cr.target = (cr.target + 2) % flowers.length; }
+          }
+        }
+        function drawBee(c, b) {
+          c.save(); c.translate(b.x, b.y); c.rotate(b.state === 'landed' ? -0.35 : Math.atan2(b.vy, b.vx));
+          const fl = b.state === 'landed' ? 0.1 : Math.sin(b.wing) * 0.6;
+          c.fillStyle = 'rgba(0,0,0,0.18)'; c.beginPath(); c.ellipse(3, 9, 8, 4, 0, 0, 6.2832); c.fill();
+          c.fillStyle = 'rgba(235,246,255,0.8)';
+          c.beginPath(); c.ellipse(-1, -6.5 + fl * 2.2, 6.4, 3.4, -0.3, 0, 6.2832); c.ellipse(-1, 6.5 - fl * 2.2, 6.4, 3.4, 0.3, 0, 6.2832); c.fill();
+          c.fillStyle = '#f7c531'; c.beginPath(); c.ellipse(0, 0, 8.4, 5.2, 0, 0, 6.2832); c.fill();
+          c.strokeStyle = '#1b1712'; c.lineWidth = 1.8; c.beginPath(); c.moveTo(-2.4, -4.6); c.lineTo(-2.4, 4.6); c.moveTo(1.8, -4.7); c.lineTo(1.8, 4.7); c.stroke();
+          c.fillStyle = '#1b1712'; c.beginPath(); c.arc(7.8, 0, 2.9, 0, 6.2832); c.fill();
+          c.restore();
+        }
+        const FLY_COLORS = [['#ff8fa8', '#e9c46a'], ['#7cc6ea', '#a99cff'], ['#f472b6', '#fde68a']];
+        function drawFlutter(c, b) {
+          c.save(); c.translate(b.x, b.y); c.rotate(b.state === 'landed' ? -0.4 : Math.atan2(b.vy, b.vx) + 1.5708);
+          const ws = b.state === 'landed' ? 0.65 : 0.35 + Math.abs(Math.sin(b.wing)) * 0.75;
+          const [t, u] = FLY_COLORS[b.ci % 3];
+          [-1, 1].forEach((s) => {
+            c.save(); c.scale(s * ws, 1);
+            c.fillStyle = t; c.beginPath(); c.moveTo(0, -2); c.bezierCurveTo(14, -16, 20, -2, 4, 3); c.fill();
+            c.fillStyle = u; c.beginPath(); c.moveTo(0, 2); c.bezierCurveTo(14, 4, 12, 16, 2, 10); c.fill();
+            c.restore();
+          });
+          c.fillStyle = '#1e1b4b'; c.beginPath(); c.ellipse(0, 2, 1.8, 8, 0, 0, 6.2832); c.fill();
+          c.restore();
+        }
+        function drawGarden(c, now) {
+          const theme = document.body.classList.contains('theme-lagoon') ? 'lagoon' : document.body.classList.contains('theme-ballroom') ? 'ballroom' : 'twilight';
+          const doc = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          const p = Math.min(1, Math.max(0, window.scrollY / doc));
+          const narrow = gw < 700 ? 0.7 : 1;
+          c.globalAlpha = 1;
+          flowers.forEach((f) => {
+            f.bloom += (targetBloom(p, f) - f.bloom) * 0.14;
+            drawFlower(c, f, f.rx * gw, f.ry * gh + Math.sin(now * 0.0008 + f.size) * 3, (f.size / 68) * 0.9 * narrow, theme);
+          });
+          c.globalAlpha = 1;
+          if (!reducedMotion) {
+            flutters.forEach((b, i) => { moveCreature(b, i, 2.1, true); drawFlutter(c, b); });
+            bees.forEach((b, i) => { moveCreature(b, i, 2.5, false); drawBee(c, b); });
+          }
+        }
+
+        seedCreatures();
+        window.addEventListener('resize', () => { seed(); seedCreatures(); });
         let gt = 0, gVisible = true;
         document.addEventListener('visibilitychange', () => { gVisible = !document.hidden; });
         function drawAmbient(now) {
@@ -1644,6 +1774,7 @@
               g.globalAlpha = a; g.fillStyle = '#fff6d6'; g.beginPath(); g.arc(f.x, f.y, f.r * 0.7, 0, 6.283); g.fill();
             });
             g.globalAlpha = 1;
+            drawGarden(g, gt);
           }
           if (!reducedMotion) requestAnimationFrame(drawAmbient);
         }
