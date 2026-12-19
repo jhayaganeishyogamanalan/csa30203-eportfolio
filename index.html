@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Jhayaganeish A/L Yogamanalan — CSA30203 Special Topics in Computer Network Security E-Portfolio" />
+  <meta name="description" content="Jhayaganeish Yogamanalan — CSA30203 Special Topics in Computer Network Security E-Portfolio" />
   <title>JHAYAGANEISH // CSA30203 Network Security E-Portfolio</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -90,7 +90,6 @@
       }
     }
 
-    /* Layer 1: Circular Live Koi Pond (Three.js + 2D Fallback) */
     #webgl-canvas {
       position: fixed;
       inset: 0;
@@ -98,7 +97,6 @@
       pointer-events: none;
     }
 
-    /* Layer 5: Sprite-Cached Zero-Lag Garden Canvas */
     #garden-canvas {
       position: fixed;
       inset: 0;
@@ -106,7 +104,6 @@
       pointer-events: none;
     }
 
-    /* Click Ripple */
     .zen-ripple {
       position: fixed;
       border-radius: 50%;
@@ -122,18 +119,17 @@
       100% { width: 220px; height: 220px; opacity: 0; transform: translate(-50%, -50%) scale(1); }
     }
 
-    /* Top HUD Navigation */
     header.hud-nav {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
       z-index: 800;
-      padding: 0.8rem 3.5%;
+      padding: 0.72rem 3%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.7rem;
       background: rgba(11, 16, 38, 0.94);
       border-bottom: 2px solid transparent;
       border-image: linear-gradient(90deg, var(--accent-rose), var(--accent-gold), var(--accent-cyan), var(--accent-lavender)) 1;
@@ -142,7 +138,7 @@
     .brand-logo {
       font-family: var(--font-display);
       font-weight: 900;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       letter-spacing: 2px;
       color: #ffffff;
       text-decoration: none;
@@ -154,26 +150,34 @@
 
     .brand-logo span { color: var(--accent-gold); }
 
+    /* Navigation Links Styled as Buttons */
     .nav-links {
       display: flex;
-      gap: 0.82rem;
+      gap: 0.42rem;
       align-items: center;
       flex-wrap: wrap;
     }
 
     .nav-links a {
       font-family: var(--font-mono);
-      font-size: 0.71rem;
+      font-size: 0.67rem;
       font-weight: 600;
-      color: var(--text-muted);
+      color: #f1f5f9;
       text-decoration: none;
       text-transform: uppercase;
-      letter-spacing: 0.7px;
-      transition: color 0.2s;
+      letter-spacing: 0.6px;
+      padding: 0.34rem 0.68rem;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
     }
 
     .nav-links a:hover, .nav-links a.active {
+      background: rgba(251, 191, 36, 0.18);
+      border-color: var(--accent-gold);
       color: var(--accent-gold);
+      transform: translateY(-1px);
     }
 
     .theme-switcher {
@@ -254,15 +258,16 @@
         width: 100%;
         flex-direction: column;
         background: rgba(11, 16, 38, 0.98);
-        padding: 1.5rem;
+        padding: 1.2rem;
         border-bottom: 1.5px solid var(--accent-gold);
       }
       .nav-links.open { display: flex; }
+      .nav-links a { width: 100%; text-align: center; }
       .mobile-menu-btn { display: inline-block; }
     }
 
     main { position: relative; z-index: 10; }
-    section { padding: 5.5rem 7% 3.5rem; max-width: 1120px; margin: 0 auto; scroll-margin-top: 72px; }
+    section { padding: 5.8rem 7% 3.5rem; max-width: 1120px; margin: 0 auto; scroll-margin-top: 72px; }
 
     .zen-stream-divider {
       width: 100%;
@@ -314,7 +319,6 @@
       -webkit-text-fill-color: transparent;
     }
 
-    /* HERO SECTION */
     #hero {
       min-height: 100vh;
       display: flex;
@@ -341,12 +345,13 @@
 
     .hero-name {
       font-family: var(--font-display);
-      font-size: clamp(2.2rem, 5.4vw, 4.5rem);
+      font-size: clamp(2.1rem, 4.8vw, 4.2rem);
       font-weight: 900;
       letter-spacing: 3px;
       color: #ffffff;
       text-shadow: 0 0 24px rgba(56, 189, 248, 0.45);
       margin-bottom: 0.5rem;
+      line-height: 1.12;
     }
 
     .hero-headline {
@@ -410,7 +415,6 @@
       color: var(--accent-gold);
     }
 
-    /* SOLID LOW-OVERHEAD PANELS */
     .cyber-panel {
       position: relative;
       background: var(--glass-card);
@@ -476,7 +480,6 @@
     .telemetry-row span:first-child { color: var(--text-muted); }
     .telemetry-row span:last-child { color: #ffffff; font-weight: 600; text-align: right; }
 
-    /* TABLES */
     .table-scroll {
       width: 100%;
       overflow-x: auto;
@@ -504,7 +507,6 @@
 
     .dual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
 
-    /* INTERACTIVE TERMINAL */
     .terminal-shell {
       background: rgba(10, 15, 36, 0.96);
       border: 1.5px solid var(--accent-cyan);
@@ -566,7 +568,6 @@
     }
     .quick-cmd-btn:hover { background: var(--accent-gold); color: #0f1736; }
 
-    /* REFLECTION CARDS */
     .reflection-list { display: flex; flex-direction: column; gap: 1.25rem; }
     .reflection-item {
       background: var(--glass-card);
@@ -583,7 +584,6 @@
     .reflection-item h3 { font-family: var(--font-display); font-size: 0.98rem; color: var(--accent-gold); margin-bottom: 0.5rem; }
     .reflection-item p { color: var(--text-body); font-size: 0.96rem; line-height: 1.75; }
 
-    /* EVIDENCE GRID */
     .evidence-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.4rem; margin: 1rem 0 2rem; }
     .evidence-card {
       background: var(--glass-card);
@@ -617,16 +617,13 @@
   </style>
 </head>
 <body>
-  <!-- Circular Interactive Live Koi Pond (Three.js + 2D Canvas Fallback) -->
   <canvas id="webgl-canvas" aria-hidden="true"></canvas>
-
-  <!-- Zero-Lag Sprite-Cached Garden Canvas (Exact 16-Lotus Layout + Butterflies, Bees, Clouds & Falling Blossoms) -->
   <canvas id="garden-canvas" aria-hidden="true"></canvas>
 
   <header class="hud-nav">
     <a href="#hero" class="brand-logo">JHAYA<span>//</span>CSA30203</a>
 
-    <nav class="nav-links" id="nav-links" aria-label="E-Portfolio Navigation">
+    <nav class="nav-links" id="nav-links" aria-label="E Portfolio Navigation">
       <a href="#sec-a">a) About</a>
       <a href="#sec-b">b) Careers</a>
       <a href="#sec-c">c) Selected Role</a>
@@ -652,16 +649,15 @@
   </header>
 
   <main>
-    <!-- HERO SECTION -->
     <section id="hero">
-      <div class="hero-status-pill">CSA30203 SPECIAL TOPICS IN COMPUTER NETWORK SECURITY &bull; INDIVIDUAL E-PORTFOLIO</div>
-      <h1 class="hero-name">JHAYAGANEISH</h1>
+      <div class="hero-status-pill">CSA30203 SPECIAL TOPICS IN COMPUTER NETWORK SECURITY &bull; INDIVIDUAL E PORTFOLIO</div>
+      <h1 class="hero-name">JHAYAGANEISH<br>YOGAMANALAN</h1>
       <p class="hero-headline">ENGINEERING THE FUTURE. ONE IDEA AT A TIME.</p>
       <p class="hero-subtitle">
-        Jhayaganeish A/L Yogamanalan &bull; Bachelor of Computer Science Student at Universiti Sultan Zainal Abidin (UniSZA) &bull; Aspiring Application Security Engineer (FinTech) &amp; IoT/AI Builder.
+        Jhayaganeish Yogamanalan &bull; Bachelor of Computer Science (Internet Computing) Student at Universiti Sultan Zainal Abidin (UniSZA) &bull; Aspiring Application Security Engineer (FinTech) &amp; IoT/AI Builder.
       </p>
       <div class="hero-actions">
-        <a href="#sec-a" class="btn-cyber">ENTER E-PORTFOLIO &rarr;</a>
+        <a href="#sec-a" class="btn-cyber">ENTER E PORTFOLIO &rarr;</a>
         <a href="#sec-h" class="btn-cyber btn-cyber-outline">VIEW EVIDENCE &amp; CV</a>
       </div>
     </section>
@@ -672,7 +668,6 @@
       <div class="divider-line"></div>
     </div>
 
-    <!-- SECTION A -->
     <section id="sec-a">
       <div class="section-header-row">
         <svg class="zen-emblem-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
@@ -689,25 +684,25 @@
         <div class="cyber-panel">
           <h3>1. Current Academic Background</h3>
           <p>
-            I am <span class="highlight-rose">Jhayaganeish A/L Yogamanalan</span>, an undergraduate Bachelor of Computer Science student at the Faculty of Informatics and Computing (FIK), <span class="highlight-cyan">Universiti Sultan Zainal Abidin (UniSZA)</span>, Malaysia. My core academic foundation covers <em>Computer Network Security (CSA30203)</em>, <em>Cybersecurity</em>, <em>Distributed Systems</em>, <em>Operating Systems</em>, <em>Database Systems</em>, <em>Mobile Application Development</em>, and <em>Algorithm Design and Analysis</em>.
+            I am <span class="highlight-rose">Jhayaganeish Yogamanalan</span>, an undergraduate Bachelor of Computer Science (Internet Computing) student at the Faculty of Informatics and Computing (FIK), <span class="highlight-cyan">Universiti Sultan Zainal Abidin (UniSZA)</span>, Malaysia. My core academic foundation covers <em>Computer Network Security (CSA30203)</em>, <em>Cybersecurity</em>, <em>Distributed Systems</em>, <em>Operating Systems</em>, <em>Database Systems</em>, <em>Mobile Application Development</em>, and <em>Algorithm Design and Analysis</em>.
           </p>
 
           <h3>2. Computing Areas That Interest Me</h3>
           <ul>
             <li><strong>Financial Technology (FinTech) &amp; Secure Web/Mobile Systems:</strong> Engineering reliable currency exchange, payment, and digital banking applications protected against API abuse and transaction tampering.</li>
-            <li><strong>Online Gaming Infrastructure &amp; Real-Time Networking:</strong> Exploring low-latency client-server protocols, anti-cheat validation, and DDoS mitigation for multiplayer environments.</li>
-            <li><strong>Internet of Things (IoT), Robotics &amp; Edge AI:</strong> Building autonomous hardware-software prototypes that integrate sensors, microcontrollers, and real-time network telemetry.</li>
+            <li><strong>Online Gaming Infrastructure &amp; Real Time Networking:</strong> Exploring low latency client server protocols, anti cheat validation, and DDoS mitigation for multiplayer environments.</li>
+            <li><strong>Internet of Things (IoT), Robotics &amp; Edge AI:</strong> Building autonomous hardware software prototypes that integrate sensors, microcontrollers, and real time network telemetry.</li>
           </ul>
 
           <h3>3. Existing Technical and Personal Skills</h3>
           <ul>
             <li><strong>Technical Skills:</strong> Web &amp; Mobile Development (Flutter/Dart, PHP with Laravel, Java, HTML5/CSS3/JS, XML &amp; REST APIs), Programming &amp; Embedded Systems (Python, Arduino C++), Relational Database Design (SQL/ERD), and Distributed Node Simulation.</li>
-            <li><strong>Personal &amp; Professional Skills:</strong> Analytical troubleshooting, technical documentation, cross-functional teamwork, event logistics coordination, and structured presentation delivery.</li>
+            <li><strong>Personal &amp; Professional Skills:</strong> Analytical troubleshooting, technical documentation, cross functional teamwork, event logistics coordination, and structured presentation delivery.</li>
           </ul>
 
           <h3>4. Type of Work That Interests Me</h3>
           <p>
-            I enjoy hands-on engineering work where I can architect full-stack applications or connected hardware systems, trace how data travels across network layers, and proactively harden software against real-world security vulnerabilities.
+            I enjoy hands on engineering work where I can architect full stack applications or connected hardware systems, trace how data travels across network layers, and proactively harden software against real world security vulnerabilities.
           </p>
 
           <h3>5. Initial Career Aspiration</h3>
@@ -719,7 +714,7 @@
         <aside class="holo-identity-panel">
           <div class="telemetry-row">
             <span>FULL NAME</span>
-            <span>Jhayaganeish A/L Yogamanalan</span>
+            <span>Jhayaganeish Yogamanalan</span>
           </div>
           <div class="telemetry-row">
             <span>UNIVERSITY</span>
@@ -727,7 +722,7 @@
           </div>
           <div class="telemetry-row">
             <span>PROGRAMME</span>
-            <span>Bachelor of Computer Science</span>
+            <span>Bachelor of Computer Science (Internet Computing)</span>
           </div>
           <div class="telemetry-row">
             <span>COURSE</span>
@@ -773,7 +768,6 @@
       <div class="divider-line"></div>
     </div>
 
-    <!-- SECTION B -->
     <section id="sec-b">
       <div class="section-header-row">
         <svg class="zen-emblem-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
@@ -782,7 +776,7 @@
         </svg>
         <div>
           <span class="section-kicker">SECTION B // PATHWAY ANALYSIS</span>
-          <h2 class="section-heading">b) Career Exploration (Three Security-Related Pathways)</h2>
+          <h2 class="section-heading">b) Career Exploration (Three Security Related Pathways)</h2>
         </div>
       </div>
 
@@ -796,7 +790,7 @@
             <tr>
               <th style="width:17%;">Criterion</th>
               <th style="width:28%;">Career 1: Application Security (AppSec) Engineer (FinTech)</th>
-              <th style="width:27%;">Career 2: Game Security &amp; Anti-Cheat Engineer</th>
+              <th style="width:27%;">Career 2: Game Security &amp; Anti Cheat Engineer</th>
               <th style="width:28%;">Career 3: IoT Security Engineer</th>
             </tr>
           </thead>
@@ -804,20 +798,20 @@
             <tr>
               <td><strong>Main Responsibilities</strong></td>
               <td>Conduct secure code reviews, API penetration testing, threat modeling, and vulnerability remediation across digital banking web/mobile apps and payment gateways.</td>
-              <td>Protect multiplayer game servers from DDoS attacks, prevent packet spoofing and client memory tampering, secure virtual economies, and engineer anti-cheat detection.</td>
-              <td>Secure embedded device firmware, hardware interfaces, edge-to-cloud telemetry protocols (MQTT/TLS), and wireless networks against physical and remote exploits.</td>
+              <td>Protect multiplayer game servers from DDoS attacks, prevent packet spoofing and client memory tampering, secure virtual economies, and engineer anti cheat detection.</td>
+              <td>Secure embedded device firmware, hardware interfaces, edge to cloud telemetry protocols (MQTT/TLS), and wireless networks against physical and remote exploits.</td>
             </tr>
             <tr>
               <td><strong>Technical Skills</strong></td>
               <td>Web/Mobile stacks (Java, PHP/Laravel, Flutter/Dart), REST/XML APIs, OWASP Top 10 &amp; MASVS, OAuth 2.0/JWT, TLS 1.3/HTTPS, Burp Suite, SAST/DAST pipelines.</td>
-              <td>C++, Python, UDP/TCP network protocol inspection, reverse engineering, memory protection, DDoS mitigation, server-side authority validation, cryptography.</td>
-              <td>Embedded C/C++, Python, RTOS/Linux, TCP/IP, Wi-Fi/BLE/MQTT protocols, X.509 device certificates, firmware extraction/auditing, hardware debugging.</td>
+              <td>C++, Python, UDP/TCP network protocol inspection, reverse engineering, memory protection, DDoS mitigation, server side authority validation, cryptography.</td>
+              <td>Embedded C/C++, Python, RTOS/Linux, TCP/IP, Wi Fi/BLE/MQTT protocols, X.509 device certificates, firmware extraction/auditing, hardware debugging.</td>
             </tr>
             <tr>
               <td><strong>Personal / Professional Skills</strong></td>
-              <td>Clear communication with software developers, risk prioritization, regulatory compliance awareness, and structured analytical problem-solving.</td>
-              <td>Adversarial mindset, rapid incident response during live operations, attention to low-latency performance trade-offs, and cross-team collaboration.</td>
-              <td>Cross-disciplinary teamwork (hardware + software), meticulous troubleshooting under resource constraints, and clear technical documentation.</td>
+              <td>Clear communication with software developers, risk prioritization, regulatory compliance awareness, and structured analytical problem solving.</td>
+              <td>Adversarial mindset, rapid incident response during live operations, attention to low latency performance trade offs, and cross team collaboration.</td>
+              <td>Cross disciplinary teamwork (hardware + software), meticulous troubleshooting under resource constraints, and clear technical documentation.</td>
             </tr>
             <tr>
               <td><strong>Qualifications &amp; Certifications</strong></td>
@@ -827,14 +821,14 @@
             </tr>
             <tr>
               <td><strong>Possible Industries</strong></td>
-              <td>Digital banking, e-wallets, payment gateways, FinTech startups, InsurTech, enterprise e-commerce platforms.</td>
+              <td>Digital banking, e wallets, payment gateways, FinTech startups, InsurTech, enterprise e commerce platforms.</td>
               <td>AAA &amp; mobile game studios, esports platforms, cloud gaming providers, digital distribution storefronts.</td>
               <td>Smart manufacturing (Industry 4.0), autonomous robotics, smart buildings, medical devices, connected automotive.</td>
             </tr>
             <tr>
               <td><strong>Career Progression</strong></td>
               <td>Software Developer &rarr; Junior AppSec Engineer &rarr; Senior AppSec Engineer &rarr; Product Security Architect / CISO track.</td>
-              <td>Game Network Programmer &rarr; Anti-Cheat / Game Security Engineer &rarr; Lead Game Security Architect &rarr; Director of Trust &amp; Safety.</td>
+              <td>Game Network Programmer &rarr; Anti Cheat / Game Security Engineer &rarr; Lead Game Security Architect &rarr; Director of Trust &amp; Safety.</td>
               <td>Embedded / IoT Developer &rarr; IoT Security Engineer &rarr; Senior CPS / IoT Security Architect &rarr; Principal Hardware Security Lead.</td>
             </tr>
           </tbody>
@@ -848,7 +842,6 @@
       <div class="divider-line"></div>
     </div>
 
-    <!-- SECTION C -->
     <section id="sec-c">
       <div class="section-header-row">
         <svg class="zen-emblem-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
@@ -862,25 +855,25 @@
       </div>
 
       <div class="cyber-panel">
-        <p><span class="highlight-rose">Selected Career Pathway:</span> <strong>Application Security (AppSec) Engineer — FinTech &amp; Financial Systems</strong></p>
+        <p><span class="highlight-rose">Selected Career Pathway:</span> <strong>Application Security (AppSec) Engineer (FinTech &amp; Financial Systems)</strong></p>
 
         <h3>1. Why I Selected This Career &amp; How It Relates to My Interests</h3>
         <p>
-          I selected <strong>Application Security Engineering</strong> because it combines my passion for building functional web and mobile software with the high-impact responsibility of defending financial platforms. Money-based applications—such as digital banks, e-wallets, and cross-border currency exchange platforms—handle sensitive financial transactions over public networks, making robust security engineering essential to maintaining user trust.
+          I selected <strong>Application Security Engineering</strong> because it combines my passion for building functional web and mobile software with the high impact responsibility of defending financial platforms. Money based applications such as digital banks, e wallets, and cross border currency exchange platforms handle sensitive financial transactions over public networks, making robust security engineering essential to maintaining user trust.
         </p>
 
         <h3>2. Connection to My Existing Academic Background</h3>
         <p>
-          My Computer Science coursework and practical projects at UniSZA directly support this career path. Developing a <strong>Currency Exchange Web Application</strong> that consumes live XML exchange-rate data gave me hands-on experience implementing input sanitization and network error handling for financial data feeds. Additionally, building mobile applications in <strong>Flutter</strong> (<em>Jhaya Travel Agency</em>, <em>LABTEST</em>), designing relational schemas (<em>Seri Mawar Wedding Hall ERD</em>), and simulating replication and node failure recovery in my <strong>Java Distributed Library Management System</strong> provided practical insight into how client-server architectures communicate and where network vulnerabilities emerge.
+          My Computer Science coursework and practical projects at UniSZA directly support this career path. Developing a <strong>Currency Exchange Web Application</strong> that consumes live XML exchange rate data gave me hands on experience implementing input sanitization and network error handling for financial data feeds. Additionally, building mobile applications in <strong>Flutter</strong> (<em>Jhaya Travel Agency</em>, <em>LABTEST</em>), designing relational schemas (<em>Seri Mawar Wedding Hall ERD</em>), and simulating replication and node failure recovery in my <strong>Java Distributed Library Management System</strong> provided practical insight into how client server architectures communicate and where network vulnerabilities emerge.
         </p>
 
         <h3>3. Where Network Security Is Relevant &amp; Key Security Responsibilities</h3>
         <ul>
-          <li><strong>Secure Network Communication (TLS / HTTPS &amp; Certificate Pinning):</strong> Configuring TLS 1.3 encryption and mobile certificate pinning so attackers on untrusted public Wi-Fi networks cannot perform Man-in-the-Middle (MitM) interception or session hijacking.</li>
+          <li><strong>Secure Network Communication (TLS / HTTPS &amp; Certificate Pinning):</strong> Configuring TLS 1.3 encryption and mobile certificate pinning so attackers on untrusted public Wi Fi networks cannot perform Man in the Middle (MitM) interception or session hijacking.</li>
           <li><strong>API Security &amp; Integrity Verification:</strong> Protecting REST and XML financial APIs against replay attacks, injection payloads, and parameter tampering using HMAC request signing, strict schema validation, and API gateway rate limiting.</li>
-          <li><strong>Authentication &amp; Access Control:</strong> Implementing multi-factor authentication (MFA), short-lived OAuth 2.0 / OpenID Connect tokens, and role-based access control to block credential stuffing and unauthorized account access.</li>
-          <li><strong>Application Vulnerability Auditing:</strong> Reviewing source code and network traffic against the <em>OWASP Top 10</em> and <em>OWASP Mobile Application Security Verification Standard (MASVS)</em> to reduce risks of SQL injection, Cross-Site Scripting (XSS), and Broken Object Level Authorization (BOLA).</li>
-          <li><strong>Data Protection &amp; Regulatory Compliance:</strong> Ensuring personally identifiable information (PII) and payment data are encrypted in transit and at rest in alignment with Bank Negara Malaysia's Risk Management in Technology (RMiT) and PCI-DSS standards.</li>
+          <li><strong>Authentication &amp; Access Control:</strong> Implementing multi factor authentication (MFA), short lived OAuth 2.0 / OpenID Connect tokens, and role based access control to block credential stuffing and unauthorized account access.</li>
+          <li><strong>Application Vulnerability Auditing:</strong> Reviewing source code and network traffic against the <em>OWASP Top 10</em> and <em>OWASP Mobile Application Security Verification Standard (MASVS)</em> to reduce risks of SQL injection, Cross Site Scripting (XSS), and Broken Object Level Authorization (BOLA).</li>
+          <li><strong>Data Protection &amp; Regulatory Compliance:</strong> Ensuring personally identifiable information (PII) and payment data are encrypted in transit and at rest in alignment with Bank Negara Malaysia's Risk Management in Technology (RMiT) and PCI DSS standards.</li>
         </ul>
       </div>
     </section>
@@ -891,7 +884,6 @@
       <div class="divider-line"></div>
     </div>
 
-    <!-- SECTION D -->
     <section id="sec-d">
       <div class="section-header-row">
         <svg class="zen-emblem-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
@@ -906,27 +898,27 @@
 
       <div class="dual-grid">
         <div class="cyber-panel">
-          <h3>1. AI-Driven Cyber Threats &amp; Automated AppSec</h3>
+          <h3>1. AI Driven Cyber Threats &amp; Automated AppSec</h3>
           <p>
-            <strong>(a) How It Changes the Selected Career:</strong> Threat actors increasingly leverage generative AI and automated botnets to discover zero-day API flaws, bypass traditional CAPTCHAs, and execute adaptive credential-stuffing attacks against financial apps. Consequently, AppSec Engineers are transitioning from manual, periodic security audits toward orchestrating automated, AI-assisted Static and Dynamic Application Security Testing (SAST/DAST) inside continuous deployment pipelines.
+            <strong>(a) How It Changes the Selected Career:</strong> Threat actors increasingly leverage generative AI and automated botnets to discover zero day API flaws, bypass traditional CAPTCHAs, and execute adaptive credential stuffing attacks against financial apps. Consequently, AppSec Engineers are transitioning from manual, periodic security audits toward orchestrating automated, AI assisted Static and Dynamic Application Security Testing (SAST/DAST) inside continuous deployment pipelines.
           </p>
           <p><strong>(b) New Security Knowledge &amp; Skills Required:</strong></p>
           <ul>
             <li>Integrating automated SAST/DAST scanners into CI/CD pipelines (DevSecOps) and filtering false positives efficiently.</li>
-            <li>Defending AI-powered FinTech services (chatbots, credit/fraud scoring models) against prompt injection and adversarial input manipulation.</li>
-            <li>Implementing behavioral bot detection and adaptive API throttling to stop automated network-level abuse.</li>
+            <li>Defending AI powered FinTech services (chatbots, credit/fraud scoring models) against prompt injection and adversarial input manipulation.</li>
+            <li>Implementing behavioral bot detection and adaptive API throttling to stop automated network level abuse.</li>
           </ul>
         </div>
 
         <div class="cyber-panel">
-          <h3>2. Zero Trust Architecture (ZTA) &amp; Post-Quantum Cryptography</h3>
+          <h3>2. Zero Trust Architecture (ZTA) &amp; Post Quantum Cryptography</h3>
           <p>
-            <strong>(a) How It Changes the Selected Career:</strong> Modern cloud-native financial platforms have outgrown traditional firewall-perimeter defenses. Under <em>Zero Trust</em>, every microservice and API call must be continuously authenticated and encrypted regardless of network origin. Simultaneously, banks and payment networks are preparing for <em>Post-Quantum Cryptography (PQC)</em> to prevent "harvest now, decrypt later" attacks against long-lived financial records.
+            <strong>(a) How It Changes the Selected Career:</strong> Modern cloud native financial platforms have outgrown traditional firewall perimeter defenses. Under <em>Zero Trust</em>, every microservice and API call must be continuously authenticated and encrypted regardless of network origin. Simultaneously, banks and payment networks are preparing for <em>Post Quantum Cryptography (PQC)</em> to prevent "harvest now, decrypt later" attacks against long lived financial records.
           </p>
           <p><strong>(b) New Security Knowledge &amp; Skills Required:</strong></p>
           <ul>
-            <li>Configuring mutual TLS (mTLS), workload identity verification, and fine-grained Identity and Access Management (IAM) across cloud microservices.</li>
-            <li>Designing cryptographically agile applications capable of migrating smoothly to NIST-standardized post-quantum encryption algorithms (such as ML-KEM) without breaking core services.</li>
+            <li>Configuring mutual TLS (mTLS), workload identity verification, and fine grained Identity and Access Management (IAM) across cloud microservices.</li>
+            <li>Designing cryptographically agile applications capable of migrating smoothly to NIST standardized post quantum encryption algorithms (such as ML KEM) without breaking core services.</li>
           </ul>
         </div>
       </div>
@@ -938,7 +930,6 @@
       <div class="divider-line"></div>
     </div>
 
-    <!-- SECTION E -->
     <section id="sec-e">
       <div class="section-header-row">
         <svg class="zen-emblem-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
@@ -952,7 +943,7 @@
       </div>
 
       <p style="color:var(--text-body); margin-bottom:1.25rem;">
-        Self-evaluation comparing my current technical and professional capabilities against the industry requirements of a FinTech Application Security Engineer:
+        Self evaluation comparing my current technical and professional capabilities against the industry requirements of a FinTech Application Security Engineer:
       </p>
 
       <div class="table-scroll">
@@ -990,10 +981,10 @@
             </tr>
             <tr>
               <td><strong>Networking &amp; Distributed Systems</strong></td>
-              <td>Foundational&ndash;Intermediate</td>
-              <td>Java Distributed Library Management System (3-node replication, consistency, fault recovery) &amp; CSA30203 coursework</td>
+              <td>Foundational to Intermediate</td>
+              <td>Java Distributed Library Management System (3 node replication, consistency, fault recovery) &amp; CSA30203 coursework</td>
               <td><span class="badge gap-mod">Moderate</span></td>
-              <td>Hands-on TLS packet analysis in Wireshark, mutual TLS (mTLS), and API gateway firewall rules</td>
+              <td>Hands on TLS packet analysis in Wireshark, mutual TLS (mTLS), and API gateway firewall rules</td>
             </tr>
             <tr>
               <td><strong>Web/API Penetration Testing &amp; SAST/DAST</strong></td>
@@ -1005,9 +996,9 @@
             <tr>
               <td><strong>Problem Solving, Teamwork &amp; Communication</strong></td>
               <td>Strong</td>
-              <td>Multi-member web service presentation, <em>NexG GodamLah 2.0</em> Smart ID hackathon, technical reports &amp; literature reviews</td>
+              <td>Multi member web service presentation, <em>NexG GodamLah 2.0</em> Smart ID hackathon, technical reports &amp; literature reviews</td>
               <td><span class="badge gap-min">Minimal</span></td>
-              <td>Authoring formal STRIDE threat models and developer-ready vulnerability remediation reports</td>
+              <td>Authoring formal STRIDE threat models and developer ready vulnerability remediation reports</td>
             </tr>
           </tbody>
         </table>
@@ -1020,7 +1011,6 @@
       <div class="divider-line"></div>
     </div>
 
-    <!-- SECTION F -->
     <section id="sec-f">
       <div class="section-header-row">
         <svg class="zen-emblem-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
@@ -1034,7 +1024,7 @@
       </div>
 
       <p style="color:var(--text-body); margin-bottom:1.25rem;">
-        A structured 12-month action plan designed to close my identified competency gaps and prepare for entry-level Application Security roles:
+        A structured 12 month action plan designed to close my identified competency gaps and prepare for entry level Application Security roles:
       </p>
 
       <div class="table-scroll">
@@ -1051,32 +1041,32 @@
             <tr>
               <td><strong>1. Master Web &amp; API Security Fundamentals</strong></td>
               <td>Complete PortSwigger Web Security Academy learning paths (SQLi, XSS, Authentication, API Testing) and OWASP Top 10 labs.</td>
-              <td>PortSwigger profile progress screenshots &amp; lab write-up notes</td>
-              <td>Months 1&ndash;3</td>
+              <td>PortSwigger profile progress screenshots &amp; lab write up notes</td>
+              <td>Months 1 to 3</td>
             </tr>
             <tr>
               <td><strong>2. Harden Existing Software Portfolio</strong></td>
               <td>Conduct a formal STRIDE threat model and implement HTTPS/TLS enforcement, rate limiting, and JWT authentication on my Currency Exchange and Flutter apps.</td>
-              <td>Updated GitHub repository commits, architecture diagram, and security audit write-up</td>
-              <td>Months 2&ndash;4</td>
+              <td>Updated GitHub repository commits, architecture diagram, and security audit write up</td>
+              <td>Months 2 to 4</td>
             </tr>
             <tr>
               <td><strong>3. Build Practical AppSec &amp; Network Tooling Skills</strong></td>
               <td>Practice TLS packet inspection in Wireshark and complete TryHackMe <em>Web Application Pentesting</em> and <em>DevSecOps</em> rooms.</td>
               <td>TryHackMe public profile badges &amp; Wireshark packet analysis screenshots</td>
-              <td>Months 3&ndash;6</td>
+              <td>Months 3 to 6</td>
             </tr>
             <tr>
               <td><strong>4. Earn Industry Security Certification</strong></td>
-              <td>Prepare for and pass the <strong>CompTIA Security+ (SY0-701)</strong> certification exam to validate core network and application security competency.</td>
+              <td>Prepare for and pass the <strong>CompTIA Security+ (SY0 701)</strong> certification exam to validate core network and application security competency.</td>
               <td>Official CompTIA digital certificate &amp; Credly verification badge</td>
-              <td>Months 6&ndash;9</td>
+              <td>Months 6 to 9</td>
             </tr>
             <tr>
               <td><strong>5. Gain FinTech / AppSec Industry Experience</strong></td>
               <td>Apply for Application Security or Secure Software Engineering internships/graduate roles at Malaysian banks and FinTech organizations.</td>
               <td>Tailored technical CV, LinkedIn portfolio, and internship completion logbook</td>
-              <td>Months 6&ndash;12</td>
+              <td>Months 6 to 12</td>
             </tr>
           </tbody>
         </table>
@@ -1089,7 +1079,6 @@
       <div class="divider-line"></div>
     </div>
 
-    <!-- SECTION G -->
     <section id="sec-g">
       <div class="section-header-row">
         <svg class="zen-emblem-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
@@ -1097,7 +1086,7 @@
           <ellipse cx="30" cy="30" rx="14" ry="8" stroke="#fbbf24" stroke-width="2" />
         </svg>
         <div>
-          <span class="section-kicker">SECTION G // SELF-REFLECTION</span>
+          <span class="section-kicker">SECTION G // SELF REFLECTION</span>
           <h2 class="section-heading">g) Personal Reflection</h2>
         </div>
       </div>
@@ -1106,28 +1095,28 @@
         <div class="reflection-item">
           <h3>1. What I Learned About My Selected Career</h3>
           <p>
-            Exploring Application Security Engineering showed me that security is not a gatekeeping barrier added after coding finishes—it is an engineering discipline integrated into every stage of software design. In financial systems, every API endpoint, currency feed, and user session carries direct monetary risk, requiring an engineer who understands both clean software architecture and adversarial attack paths.
+            Exploring Application Security Engineering showed me that security is not a gatekeeping barrier added after coding finishes; it is an engineering discipline integrated into every stage of software design. In financial systems, every API endpoint, currency feed, and user session carries direct monetary risk, requiring an engineer who understands both clean software architecture and adversarial attack paths.
           </p>
         </div>
 
         <div class="reflection-item">
           <h3>2. How My Understanding of Network Security Has Changed</h3>
           <p>
-            Before taking CSA30203 and completing this career exploration, I associated network security primarily with perimeter hardware such as firewalls and routers. I now understand how deeply network security operates inside the application layer—from TLS 1.3 handshakes and certificate validation to JWT session tokens, API gateway throttling, and Zero Trust micro-segmentation.
+            Before taking CSA30203 and completing this career exploration, I associated network security primarily with perimeter hardware such as firewalls and routers. I now understand how deeply network security operates inside the application layer, from TLS 1.3 handshakes and certificate validation to JWT session tokens, API gateway throttling, and Zero Trust micro segmentation.
           </p>
         </div>
 
         <div class="reflection-item">
           <h3>3. Which of My Existing Skills Could Help Me Enter This Career</h3>
           <p>
-            My strongest advantage is my hands-on software and systems development background. Having built Flutter mobile apps, a live XML Currency Exchange web application, a Java distributed node simulation, and the <em>FireSentrix</em> embedded IoT project, I already understand how developers build systems and where network requests break—allowing me to identify flaws and propose practical code-level fixes.
+            My strongest advantage is my hands on software and systems development background. Having built Flutter mobile apps, a live XML Currency Exchange web application, a Java distributed node simulation, and the <em>FireSentrix</em> embedded IoT project, I already understand how developers build systems and where network requests break, allowing me to identify flaws and propose practical code level fixes.
           </p>
         </div>
 
         <div class="reflection-item">
           <h3>4. My Most Important Competency Gap</h3>
           <p>
-            My most significant competency gap is hands-on offensive and defensive AppSec tooling—specifically intercepting and manipulating HTTP/API traffic with <strong>Burp Suite</strong>, analyzing encrypted handshakes in <strong>Wireshark</strong>, and configuring automated SAST/DAST vulnerability checks inside CI/CD pipelines.
+            My most significant competency gap is hands on offensive and defensive AppSec tooling, specifically intercepting and manipulating HTTP/API traffic with <strong>Burp Suite</strong>, analyzing encrypted handshakes in <strong>Wireshark</strong>, and configuring automated SAST/DAST vulnerability checks inside CI/CD pipelines.
           </p>
         </div>
 
@@ -1146,7 +1135,6 @@
       <div class="divider-line"></div>
     </div>
 
-    <!-- SECTION H -->
     <section id="sec-h">
       <div class="section-header-row">
         <svg class="zen-emblem-svg" viewBox="0 0 60 60" fill="none" aria-hidden="true">
@@ -1169,21 +1157,21 @@
           <img src="assets/project-currency.png" alt="Currency Exchange XML Web Application" onerror="this.style.display='none'">
           <span class="evidence-tag">WEB SERVICE &amp; API VALIDATION</span>
           <h4>Currency Exchange Web Application</h4>
-          <p>Built a web service converting US Dollars using live XML exchange-rate data with strict input validation and network error handling—demonstrating secure external API consumption.</p>
+          <p>Built a web service converting US Dollars using live XML exchange rate data with strict input validation and network error handling, demonstrating secure external API consumption.</p>
         </div>
 
         <div class="evidence-card">
           <img src="assets/project-distributed.png" alt="Java Distributed Library Management System" onerror="this.style.display='none'">
           <span class="evidence-tag">DISTRIBUTED SYSTEMS</span>
           <h4>Java Distributed Library Management System</h4>
-          <p>Engineered a 3-node distributed simulation evaluating naming lookup services, sequential vs. eventual consistency, and automated node failure recovery.</p>
+          <p>Engineered a 3 node distributed simulation evaluating naming lookup services, sequential vs. eventual consistency, and automated node failure recovery.</p>
         </div>
 
         <div class="evidence-card">
           <img src="assets/project-firesentrix.png" alt="FireSentrix Autonomous IoT Robotics Project" onerror="this.style.display='none'">
           <span class="evidence-tag">IOT &amp; EMBEDDED HARDWARE</span>
           <h4>FireSentrix Autonomous Robotics Prototype</h4>
-          <p>Designed a mobile 2WD fire-localization and suppression system integrating IR flame sensors, OLED telemetry display, and servo-actuated response mechanisms.</p>
+          <p>Designed a mobile 2WD fire localization and suppression system integrating IR flame sensors, OLED telemetry display, and servo actuated response mechanisms.</p>
         </div>
       </div>
 
@@ -1192,14 +1180,14 @@
         <div class="evidence-card">
           <img src="assets/cert-godamlah.png" alt="NexG GodamLah 2.0 Smart ID Hackathon" onerror="this.style.display='none'">
           <span class="evidence-tag">NATIONAL HACKATHON</span>
-          <h4>NexG GodamLah 2.0 &mdash; Smart ID Hackathon</h4>
+          <h4>NexG GodamLah 2.0 Smart ID Hackathon</h4>
           <p>Participated in designing digital identity and smart verification workflows, applying authentication and identity protection concepts.</p>
         </div>
 
         <div class="evidence-card">
           <img src="assets/cert-novitech.png" alt="NoviTech R&D AI & Data Analytics Masterclasses" onerror="this.style.display='none'">
           <span class="evidence-tag">TECHNICAL TRAINING</span>
-          <h4>NoviTech R&amp;D &mdash; AI &amp; Data Analytics</h4>
+          <h4>NoviTech R&amp;D AI &amp; Data Analytics</h4>
           <p>Completed structured training challenges in Artificial Intelligence and Data Analytics, supporting anomaly detection and security analytics foundations.</p>
         </div>
       </div>
@@ -1210,21 +1198,21 @@
           <img src="assets/job-appsec.png" alt="Application Security Engineer Job Posting" onerror="this.style.display='none'">
           <span class="evidence-tag">JOB AD 01 // FINTECH</span>
           <h4>Application Security Engineer (Malaysia)</h4>
-          <p>Sourced from JobStreet / LinkedIn Malaysia &mdash; verifies industry demand for OWASP Top 10 auditing, REST API security, SAST/DAST tools, and secure SDLC knowledge.</p>
+          <p>Sourced from JobStreet / LinkedIn Malaysia, verifies industry demand for OWASP Top 10 auditing, REST API security, SAST/DAST tools, and secure SDLC knowledge.</p>
         </div>
 
         <div class="evidence-card">
           <img src="assets/job-gamesec.png" alt="Game Security Engineer Job Posting" onerror="this.style.display='none'">
           <span class="evidence-tag">JOB AD 02 // GAMING</span>
-          <h4>Game Security &amp; Anti-Cheat Engineer</h4>
-          <p>Sourced from LinkedIn &mdash; verifies requirements in C++, network packet validation, DDoS mitigation, and reverse-engineering defense.</p>
+          <h4>Game Security &amp; Anti Cheat Engineer</h4>
+          <p>Sourced from LinkedIn, verifies requirements in C++, network packet validation, DDoS mitigation, and reverse engineering defense.</p>
         </div>
 
         <div class="evidence-card">
           <img src="assets/job-iotsec.png" alt="IoT Security Engineer Job Posting" onerror="this.style.display='none'">
           <span class="evidence-tag">JOB AD 03 // EMBEDDED &amp; IOT</span>
           <h4>IoT / Embedded Security Engineer</h4>
-          <p>Sourced from LinkedIn &mdash; verifies requirements in firmware auditing, MQTT/TLS encryption, and hardware device authentication.</p>
+          <p>Sourced from LinkedIn, verifies requirements in firmware auditing, MQTT/TLS encryption, and hardware device authentication.</p>
         </div>
       </div>
 
@@ -1242,8 +1230,8 @@
       <div class="cyber-panel">
         <ul>
           <li>Bank Negara Malaysia (BNM). (2020). <em>Risk Management in Technology (RMiT) Policy Document</em>. Kuala Lumpur: Bank Negara Malaysia.</li>
-          <li>CompTIA. (2024). <em>CompTIA Security+ (SY0-701) Certification Exam Objectives</em>. Downers Grove, IL: CompTIA, Inc.</li>
-          <li>National Institute of Standards and Technology (NIST). (2020). <em>Zero Trust Architecture (NIST Special Publication 800-207)</em>. U.S. Department of Commerce.</li>
+          <li>CompTIA. (2024). <em>CompTIA Security+ (SY0 701) Certification Exam Objectives</em>. Downers Grove, IL: CompTIA, Inc.</li>
+          <li>National Institute of Standards and Technology (NIST). (2020). <em>Zero Trust Architecture (NIST Special Publication 800 207)</em>. U.S. Department of Commerce.</li>
           <li>OWASP Foundation. (2023). <em>OWASP API Security Top 10 &amp; Mobile Application Security Verification Standard (MASVS)</em>. Retrieved from https://owasp.org</li>
         </ul>
       </div>
@@ -1251,15 +1239,14 @@
   </main>
 
   <footer>
-    <p>JHAYAGANEISH A/L YOGAMANALAN &bull; BACHELOR OF COMPUTER SCIENCE, UNIVERSITI SULTAN ZAINAL ABIDIN (UNISZA)</p>
-    <p style="margin-top:0.35rem; opacity:0.85;">CSA30203 SPECIAL TOPICS IN COMPUTER NETWORK SECURITY &bull; INDIVIDUAL E-PORTFOLIO</p>
+    <p>JHAYAGANEISH YOGAMANALAN &bull; BACHELOR OF COMPUTER SCIENCE (INTERNET COMPUTING), UNIVERSITI SULTAN ZAINAL ABIDIN (UNISZA)</p>
+    <p style="margin-top:0.35rem; opacity:0.85;">CSA30203 SPECIAL TOPICS IN COMPUTER NETWORK SECURITY &bull; INDIVIDUAL E PORTFOLIO</p>
   </footer>
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      /* 1. LIVE MALAYSIAN DIGITAL CLOCK */
       const clockEl = document.getElementById('my-clock');
       function updateMalaysiaClock() {
         try {
@@ -1278,7 +1265,6 @@
       updateMalaysiaClock();
       setInterval(updateMalaysiaClock, 1000);
 
-      /* 2. CLICK RIPPLES */
       window.addEventListener('click', (e) => {
         if (prefersReducedMotion) return;
         const ripple = document.createElement('div');
@@ -1289,7 +1275,6 @@
         setTimeout(() => ripple.remove(), 950);
       });
 
-      /* 3. CIRCULAR LIVE KOI POND (THREE.JS + 2D FALLBACK) IN HERO RIGHT POSITION */
       const pondCanvas = document.getElementById('webgl-canvas');
       let waterMat, rimMat, webglInitialized = false;
 
@@ -1304,15 +1289,13 @@
           renderer.setSize(window.innerWidth, window.innerHeight);
           renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
 
-          // Elevated Perspective Circular Koi Pond Group on Right Side of Hero
           const pondGroup = new THREE.Group();
           pondGroup.position.set(window.innerWidth > 900 ? 3.15 : 0, 0.05, 0);
-          pondGroup.rotation.x = 0.52; // Elevated top-down pond angle
+          pondGroup.rotation.x = 0.52;
           scene.add(pondGroup);
 
           const pondRadius = 1.92;
 
-          // Pre-rendered Lagoon-Teal Water Depth & Caustic Light Texture
           const waterTexCanvas = document.createElement('canvas');
           waterTexCanvas.width = 512;
           waterTexCanvas.height = 512;
@@ -1325,7 +1308,6 @@
           wtCtx.fillStyle = wGrad;
           wtCtx.fillRect(0, 0, 512, 512);
 
-          // Subtle Underwater Pebbles & Caustic Shimmer
           for (let p = 0; p < 34; p++) {
             const ang = (p / 34) * Math.PI * 2;
             const dist = 40 + (p % 5) * 38;
@@ -1345,7 +1327,6 @@
           const waterDisc = new THREE.Mesh(waterGeo, waterMat);
           pondGroup.add(waterDisc);
 
-          // Luminous Circular Pond Rim
           const rimGeo = new THREE.RingGeometry(pondRadius - 0.03, pondRadius + 0.045, 64);
           rimMat = new THREE.MeshBasicMaterial({
             color: 0x38bdf8,
@@ -1357,7 +1338,6 @@
           pondRim.position.z = 0.01;
           pondGroup.add(pondRim);
 
-          // Outer Soft Glow Ring
           const outerGlowGeo = new THREE.RingGeometry(pondRadius + 0.045, pondRadius + 0.16, 64);
           const outerGlowMat = new THREE.MeshBasicMaterial({
             color: 0x2dd4bf,
@@ -1369,7 +1349,6 @@
           outerGlow.position.z = 0.005;
           pondGroup.add(outerGlow);
 
-          // Create Procedural Koi Fish Texture (White, Orange, Red, Black & Gold Patches)
           function createKoiTexture(pattern) {
             const c = document.createElement('canvas');
             c.width = 128;
@@ -1386,7 +1365,6 @@
               ctx.fill();
             });
 
-            // Subtle Dorsal Ridge & Eyes
             ctx.fillStyle = 'rgba(255,255,255,0.22)';
             ctx.fillRect(61, 30, 6, 160);
             ctx.fillStyle = '#0f172a';
@@ -1399,7 +1377,6 @@
           }
 
           const koiPatterns = [
-            // Kohaku: Pure White with Red-Orange Patches
             {
               base: '#ffffff',
               patches: [
@@ -1408,7 +1385,6 @@
                 { x: 70, y: 175, rx: 28, ry: 32, color: '#dc2626' }
               ]
             },
-            // Yamabuki Ogon: Metallic Golden-Yellow
             {
               base: '#facc15',
               patches: [
@@ -1416,7 +1392,6 @@
                 { x: 64, y: 165, rx: 24, ry: 36, color: '#fef08a' }
               ]
             },
-            // Showa / Sanke: White, Crimson-Orange & Sumi Black Patches
             {
               base: '#fffbeb',
               patches: [
@@ -1426,7 +1401,6 @@
                 { x: 66, y: 195, rx: 18, ry: 20, color: '#1e293b' }
               ]
             },
-            // Tancho Kohaku: Pure White with Crimson Crown Spot
             {
               base: '#f8fafc',
               patches: [
@@ -1434,7 +1408,6 @@
                 { x: 64, y: 135, rx: 22, ry: 45, color: '#fed7aa' }
               ]
             },
-            // Ki Utsuri: Gold-Orange with Black Markings
             {
               base: '#fb923c',
               patches: [
@@ -1445,7 +1418,6 @@
             }
           ];
 
-          // Build Articulated 3D Koi Fish Meshes with Underwater Shadows
           const koiFishList = [];
           const fishCount = 7;
 
@@ -1454,13 +1426,11 @@
             const tex = createKoiTexture(pattern);
             const scale = 0.78 + (i % 3) * 0.14;
 
-            // Segmented PlaneGeometry for smooth S-curve tail & body swimming wave
             const bodyGeo = new THREE.PlaneGeometry(0.32 * scale, 0.86 * scale, 6, 16);
             const pos = bodyGeo.attributes.position;
             for (let v = 0; v < pos.count; v++) {
-              const vy = pos.getY(v); // +0.43 (head) to -0.43 (tail)
-              const t = (0.43 * scale - vy) / (0.86 * scale); // 0 at head -> 1 at tail
-              // Taper body silhouette like a real koi & flare at tail fin
+              const vy = pos.getY(v);
+              const t = (0.43 * scale - vy) / (0.86 * scale);
               let widthProfile = Math.sin(Math.pow(t, 0.65) * Math.PI) * 1.15;
               if (t > 0.76) widthProfile = (t - 0.76) * 3.4;
               pos.setX(v, pos.getX(v) * Math.max(0.08, widthProfile));
@@ -1474,7 +1444,6 @@
             });
             const fishMesh = new THREE.Mesh(bodyGeo, fishMat);
 
-            // Soft Underwater Shadow beneath each fish
             const shadowGeo = new THREE.PlaneGeometry(0.28 * scale, 0.76 * scale);
             const shadowMat = new THREE.MeshBasicMaterial({
               color: 0x02141c,
@@ -1485,7 +1454,6 @@
             shadowMesh.position.set(0.05, -0.05, 0.015);
             pondGroup.add(shadowMesh);
 
-            // Pectoral Fins
             const finGeo = new THREE.PlaneGeometry(0.36 * scale, 0.16 * scale);
             const finMat = new THREE.MeshBasicMaterial({
               color: 0xffffff,
@@ -1517,7 +1485,6 @@
             });
           }
 
-          // Water Ripples Pool (Fish swim wakes + Hover ripples)
           const ripples = [];
           const rippleGeo = new THREE.RingGeometry(0.06, 0.085, 36);
 
@@ -1537,7 +1504,6 @@
             ripples.push({ mesh, mat, scale: 0.3, maxScale, life: 1.0 });
           }
 
-          // Mouse-over gentle ripple interaction
           const raycaster = new THREE.Raycaster();
           const pointerNDC = new THREE.Vector2();
           let lastHoverRipple = 0;
@@ -1571,18 +1537,13 @@
             frameTick++;
 
             if (!prefersReducedMotion) {
-              // Subtle water rotation & shimmer
               waterDisc.rotation.z += 0.0008;
               pondGroup.position.y = 0.05 - window.scrollY * 0.00075;
 
-              // Update each koi fish smoothly inside the circular boundary
               koiFishList.forEach((koi, idx) => {
                 koi.phase += 0.11;
-
-                // Gentle organic steering
                 koi.angle += Math.sin(koi.phase * 0.16 + idx) * 0.012 + koi.turnBias * 0.25;
 
-                // Smoothly steer inward before touching circular pond wall
                 const distFromCenter = Math.hypot(koi.x, koi.y);
                 const safeLimit = pondRadius - 0.52;
                 if (distFromCenter > safeLimit) {
@@ -1602,7 +1563,6 @@
                 koi.shadow.position.set(koi.x + 0.05, koi.y - 0.05, 0.015);
                 koi.shadow.rotation.z = koi.mesh.rotation.z;
 
-                // Undulate spine & tail vertices for lifelike swimming motion
                 const posAttr = koi.mesh.geometry.attributes.position;
                 for (let v = 0; v < posAttr.count; v++) {
                   const bx = koi.baseX[v * 3];
@@ -1613,16 +1573,13 @@
                 }
                 posAttr.needsUpdate = true;
 
-                // Subtle pectoral fin rowing
                 koi.fins.rotation.z = Math.sin(koi.phase * 0.9) * 0.14;
 
-                // Occasional gentle swim wake ripple
                 if (frameTick % 55 === (idx * 8) % 55) {
                   spawnPondRipple(koi.x, koi.y, 2.4, 0.3);
                 }
               });
 
-              // Expand & fade water ripples
               for (let r = ripples.length - 1; r >= 0; r--) {
                 const rp = ripples[r];
                 rp.scale += 0.045;
@@ -1647,7 +1604,6 @@
         }
       }
 
-      /* 4. ZERO-LAG SPRITE-CACHED GARDEN CANVAS (+ 2D KOI POND FALLBACK IF WEBGL UNAVAILABLE) */
       const gardenCanvas = document.getElementById('garden-canvas');
       if (gardenCanvas) {
         const ctx = gardenCanvas.getContext('2d');
@@ -1681,34 +1637,35 @@
 
         const lotusCache = {};
         function getLotusSprite(outerCol, innerCol, coreCol, glowCol) {
-          const key = outerCol + innerCol;
+          const key = outerCol + innerCol + coreCol;
           if (lotusCache[key]) return lotusCache[key];
 
-          const size = 240;
+          const size = 260;
           const half = size / 2;
-          const maxR = 64;
+          const maxR = 68;
           const off = document.createElement('canvas');
           off.width = size;
           off.height = size;
           const oCtx = off.getContext('2d');
           oCtx.translate(half, half);
 
-          const halo = oCtx.createRadialGradient(0, 0, 4, 0, 0, maxR * 1.75);
+          const halo = oCtx.createRadialGradient(0, 0, 4, 0, 0, maxR * 1.85);
           halo.addColorStop(0, glowCol);
-          halo.addColorStop(0.55, 'rgba(254, 240, 138, 0.16)');
+          halo.addColorStop(0.5, 'rgba(254, 240, 138, 0.24)');
           halo.addColorStop(1, 'rgba(15, 23, 54, 0)');
           oCtx.fillStyle = halo;
           oCtx.beginPath();
-          oCtx.arc(0, 0, maxR * 1.75, 0, Math.PI * 2);
+          oCtx.arc(0, 0, maxR * 1.85, 0, Math.PI * 2);
           oCtx.fill();
 
+          const outerSpread = maxR * 0.45;
           for (let i = 0; i < 8; i++) {
             oCtx.save();
             oCtx.rotate((i * Math.PI * 2) / 8);
             oCtx.beginPath();
             oCtx.moveTo(0, 0);
-            oCtx.bezierCurveTo(-maxR * 0.42, -maxR * 0.45, -maxR * 0.3, -maxR * 0.9, 0, -maxR);
-            oCtx.bezierCurveTo(maxR * 0.3, -maxR * 0.9, maxR * 0.42, -maxR * 0.45, 0, 0);
+            oCtx.bezierCurveTo(-outerSpread, -maxR * 0.45, -outerSpread * 0.72, -maxR * 0.9, 0, -maxR);
+            oCtx.bezierCurveTo(outerSpread * 0.72, -maxR * 0.9, outerSpread, -maxR * 0.45, 0, 0);
             oCtx.fillStyle = outerCol + '66';
             oCtx.strokeStyle = outerCol;
             oCtx.lineWidth = 1.6;
@@ -1717,16 +1674,18 @@
             oCtx.restore();
           }
 
+          const innerLen = maxR * 0.78;
+          const innerSpread = maxR * 0.35;
           for (let i = 0; i < 8; i++) {
             oCtx.save();
             oCtx.rotate((i * Math.PI * 2) / 8 + Math.PI / 8);
             oCtx.beginPath();
             oCtx.moveTo(0, 0);
-            oCtx.bezierCurveTo(-maxR * 0.32, -maxR * 0.35, -maxR * 0.22, -maxR * 0.72, 0, -maxR * 0.78);
-            oCtx.bezierCurveTo(maxR * 0.22, -maxR * 0.72, maxR * 0.32, -maxR * 0.35, 0, 0);
-            oCtx.fillStyle = innerCol + '99';
-            oCtx.strokeStyle = innerCol;
-            oCtx.lineWidth = 1.3;
+            oCtx.bezierCurveTo(-innerSpread, -innerLen * 0.45, -innerSpread * 0.68, -innerLen * 0.88, 0, -innerLen);
+            oCtx.bezierCurveTo(innerSpread * 0.68, -innerLen * 0.88, innerSpread, -innerLen * 0.45, 0, 0);
+            oCtx.fillStyle = innerCol + '88';
+            oCtx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+            oCtx.lineWidth = 1.25;
             oCtx.fill();
             oCtx.stroke();
             oCtx.restore();
@@ -1734,7 +1693,7 @@
 
           oCtx.fillStyle = coreCol;
           oCtx.beginPath();
-          oCtx.arc(0, 0, maxR * 0.22, 0, Math.PI * 2);
+          oCtx.arc(0, 0, maxR * 0.23, 0, Math.PI * 2);
           oCtx.fill();
 
           lotusCache[key] = off;
@@ -1764,23 +1723,23 @@
         }));
 
         const lotusGarden = [
-          { rx: 0.06, ry: 0.16, size: 88,  start: -0.05, openStart: 0.00, openEnd: 0.32, end: 0.44, outer: '#fb7185', inner: '#fecdd3', core: '#fbbf24', glow: 'rgba(251, 113, 133, 0.45)' },
-          { rx: 0.92, ry: 0.14, size: 92,  start: -0.05, openStart: 0.01, openEnd: 0.34, end: 0.46, outer: '#fbbf24', inner: '#fef08a', core: '#fb7185', glow: 'rgba(251, 191, 36, 0.45)' },
-          { rx: 0.72, ry: 0.26, size: 78,  start: -0.02, openStart: 0.03, openEnd: 0.30, end: 0.42, outer: '#38bdf8', inner: '#bae6fd', core: '#fbbf24', glow: 'rgba(56, 189, 248, 0.45)' },
-          { rx: 0.14, ry: 0.34, size: 80,  start:  0.03, openStart: 0.08, openEnd: 0.40, end: 0.52, outer: '#c084fc', inner: '#f3e8ff', core: '#fbbf24', glow: 'rgba(192, 132, 252, 0.45)' },
-          { rx: 0.94, ry: 0.38, size: 90,  start:  0.06, openStart: 0.12, openEnd: 0.44, end: 0.56, outer: '#f472b6', inner: '#fbcfe8', core: '#fde047', glow: 'rgba(244, 114, 182, 0.45)' },
-          { rx: 0.05, ry: 0.52, size: 98,  start:  0.12, openStart: 0.18, openEnd: 0.50, end: 0.62, outer: '#fbbf24', inner: '#fef3c7', core: '#fb7185', glow: 'rgba(251, 191, 36, 0.45)' },
-          { rx: 0.88, ry: 0.56, size: 84,  start:  0.18, openStart: 0.24, openEnd: 0.56, end: 0.68, outer: '#4ade80', inner: '#dcfce7', core: '#fbbf24', glow: 'rgba(74, 222, 128, 0.45)' },
-          { rx: 0.15, ry: 0.68, size: 84,  start:  0.25, openStart: 0.31, openEnd: 0.64, end: 0.76, outer: '#fb7185', inner: '#ffe4e6', core: '#fde047', glow: 'rgba(251, 113, 133, 0.45)' },
-          { rx: 0.94, ry: 0.72, size: 100, start:  0.32, openStart: 0.38, openEnd: 0.70, end: 0.82, outer: '#38bdf8', inner: '#e0f2fe', core: '#fbbf24', glow: 'rgba(56, 189, 248, 0.45)' },
-          { rx: 0.06, ry: 0.84, size: 94,  start:  0.40, openStart: 0.46, openEnd: 0.80, end: 0.92, outer: '#f472b6', inner: '#fce7f3', core: '#fbbf24', glow: 'rgba(244, 114, 182, 0.45)' },
-          { rx: 0.50, ry: 0.92, size: 90,  start:  0.55, openStart: 0.62, openEnd: 1.00, end: 1.12, outer: '#fb7185', inner: '#fecdd3', core: '#fde047', glow: 'rgba(251, 113, 133, 0.48)' },
-          { rx: 0.93, ry: 0.90, size: 96,  start:  0.65, openStart: 0.72, openEnd: 1.06, end: 1.16, outer: '#fbbf24', inner: '#fef3c7', core: '#fb7185', glow: 'rgba(251, 191, 36, 0.48)' }
+          { rx: 0.06, ry: 0.16, size: 92,  start: -0.05, openStart: 0.00, openEnd: 0.32, end: 0.44, outer: '#fb7185', inner: '#fecdd3', core: '#fbbf24', glow: 'rgba(251, 113, 133, 0.48)' },
+          { rx: 0.92, ry: 0.14, size: 96,  start: -0.05, openStart: 0.01, openEnd: 0.34, end: 0.46, outer: '#fbbf24', inner: '#fef08a', core: '#fb7185', glow: 'rgba(251, 191, 36, 0.48)' },
+          { rx: 0.72, ry: 0.26, size: 80,  start: -0.02, openStart: 0.03, openEnd: 0.30, end: 0.42, outer: '#38bdf8', inner: '#bae6fd', core: '#fbbf24', glow: 'rgba(56, 189, 248, 0.48)' },
+          { rx: 0.14, ry: 0.34, size: 82,  start:  0.03, openStart: 0.08, openEnd: 0.40, end: 0.52, outer: '#c084fc', inner: '#f3e8ff', core: '#fbbf24', glow: 'rgba(192, 132, 252, 0.48)' },
+          { rx: 0.93, ry: 0.38, size: 92,  start:  0.06, openStart: 0.12, openEnd: 0.44, end: 0.56, outer: '#f472b6', inner: '#fbcfe8', core: '#fde047', glow: 'rgba(244, 114, 182, 0.48)' },
+          { rx: 0.05, ry: 0.52, size: 100, start:  0.12, openStart: 0.18, openEnd: 0.50, end: 0.62, outer: '#fbbf24', inner: '#fef3c7', core: '#fb7185', glow: 'rgba(251, 191, 36, 0.48)' },
+          { rx: 0.88, ry: 0.56, size: 86,  start:  0.18, openStart: 0.24, openEnd: 0.56, end: 0.68, outer: '#4ade80', inner: '#dcfce7', core: '#fbbf24', glow: 'rgba(74, 222, 128, 0.48)' },
+          { rx: 0.15, ry: 0.68, size: 86,  start:  0.25, openStart: 0.31, openEnd: 0.64, end: 0.76, outer: '#fb7185', inner: '#ffe4e6', core: '#fde047', glow: 'rgba(251, 113, 133, 0.48)' },
+          { rx: 0.94, ry: 0.72, size: 102, start:  0.32, openStart: 0.38, openEnd: 0.70, end: 0.82, outer: '#38bdf8', inner: '#e0f2fe', core: '#fbbf24', glow: 'rgba(56, 189, 248, 0.48)' },
+          { rx: 0.06, ry: 0.84, size: 96,  start:  0.40, openStart: 0.46, openEnd: 0.80, end: 0.92, outer: '#f472b6', inner: '#fce7f3', core: '#fbbf24', glow: 'rgba(244, 114, 182, 0.48)' },
+          { rx: 0.50, ry: 0.92, size: 92,  start:  0.55, openStart: 0.62, openEnd: 1.00, end: 1.12, outer: '#fb7185', inner: '#fecdd3', core: '#fde047', glow: 'rgba(251, 113, 133, 0.5)' },
+          { rx: 0.93, ry: 0.90, size: 98,  start:  0.65, openStart: 0.72, openEnd: 1.06, end: 1.16, outer: '#fbbf24', inner: '#fef3c7', core: '#fb7185', glow: 'rgba(251, 191, 36, 0.5)' }
         ];
 
         lotusGarden.forEach((f, idx) => {
           f.sprite = getLotusSprite(f.outer, f.inner, f.core, f.glow);
-          f.currentBloom = idx < 4 ? 0.9 : 0.2;
+          f.currentBloom = idx < 4 ? 0.92 : 0.25;
         });
 
         const butterflyColors = [
@@ -1812,7 +1771,6 @@
           timer: 90 + i * 28
         }));
 
-        // Fallback 2D Koi Pond if WebGL is disabled
         const fallbackKoi = Array.from({ length: 5 }, (_, i) => ({
           ang: (i / 5) * Math.PI * 2,
           rad: 45 + (i % 3) * 32,
@@ -1861,14 +1819,14 @@
 
         function computeRapidBloom(progress, flower) {
           if (prefersReducedMotion) return 0.95;
-          if (progress <= flower.start || progress >= flower.end) return 0.22;
+          if (progress <= flower.start || progress >= flower.end) return 0.25;
           if (progress < flower.openStart) {
             const t = (progress - flower.start) / (flower.openStart - flower.start);
-            return 0.22 + 0.78 * (t * t * (3 - 2 * t));
+            return 0.25 + 0.75 * (t * t * (3 - 2 * t));
           }
           if (progress <= flower.openEnd) return 1.0;
           const t = (progress - flower.openEnd) / (flower.end - flower.openEnd);
-          return 1.0 - 0.78 * (t * t * (3 - 2 * t));
+          return 1.0 - 0.75 * (t * t * (3 - 2 * t));
         }
 
         function drawButterfly(bf) {
@@ -2033,8 +1991,8 @@
           lotusGarden.forEach((f) => {
             const target = computeRapidBloom(scrollProgress, f);
             f.currentBloom += (target - f.currentBloom) * 0.22;
-            const scale = (f.size / 64) * (0.35 + f.currentBloom * 0.65);
-            const drawSize = 240 * scale;
+            const scale = (f.size / 68) * (0.38 + f.currentBloom * 0.62);
+            const drawSize = 260 * scale;
 
             ctx.save();
             ctx.translate(f.rx * w, f.ry * h);
@@ -2058,7 +2016,6 @@
         renderAll();
       }
 
-      /* 5. ATMOSPHERE THEME SWITCHER */
       const themeButtons = document.querySelectorAll('.theme-btn');
       function applyAtmosphere(mode) {
         document.body.classList.remove('theme-lagoon', 'theme-ballroom');
@@ -2078,7 +2035,6 @@
         btn.addEventListener('click', () => applyAtmosphere(btn.dataset.theme));
       });
 
-      /* 6. MOBILE MENU */
       const mobileMenuBtn = document.getElementById('mobile-menu-btn');
       const navLinks = document.getElementById('nav-links');
       mobileMenuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
@@ -2086,14 +2042,13 @@
         link.addEventListener('click', () => navLinks.classList.remove('open'));
       });
 
-      /* 7. INTERACTIVE TERMINAL */
       const termOutput = document.getElementById('terminal-output');
       const termInput = document.getElementById('terminal-input');
 
       const commands = {
         help: 'Commands: <span class="term-cmd">career</span>, <span class="term-cmd">security</span>, <span class="term-cmd">projects</span>, <span class="term-cmd">clear</span>',
-        career: 'Selected Role: Application Security (AppSec) Engineer (FinTech). Explored: FinTech AppSec, Game Security & Anti-Cheat, IoT Security.',
-        security: 'Focus: TLS 1.3, API signing (HMAC), OAuth 2.0/JWT, OWASP Top 10 & MASVS, Zero Trust Architecture, Post-Quantum Cryptography.',
+        career: 'Selected Role: Application Security (AppSec) Engineer (FinTech). Explored: FinTech AppSec, Game Security & Anti Cheat, IoT Security.',
+        security: 'Basics: HTTPS/TLS keeps data encrypted, strong logins & MFA protect accounts, input validation stops bad data, and Zero Trust checks every request.',
         projects: 'Evidence: Currency Exchange XML Web App, Java Distributed Library System, FireSentrix IoT Robotics, NexG GodamLah 2.0.'
       };
 
