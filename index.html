@@ -1845,7 +1845,7 @@
         const vid = vCard.querySelector('video');
         if (SITE.youtubeId) {
           const f = document.createElement('iframe');
-          f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(SITE.youtubeId);
+          f.src = 'https://www.youtube.com/embed/' + encodeURIComponent(SITE.youtubeId);
           f.title = 'Video resume'; f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'; f.allowFullscreen = true; f.loading = 'lazy';
           vid.replaceWith(f);
         } else {
